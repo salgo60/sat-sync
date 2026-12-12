@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T04:38:02.748697Z",
+  "generatedAt": "2026-12-12T04:37:06.351280Z",
   "source": "https://overpass-api.de/api/interpreter",
   "query": "[out:json][timeout:180];nwr[\"ref:stockholmarchipelagotrail\"];out tags center;",
   "overpassTurboUrl": "https://overpass-turbo.eu/?Q=%5Bout%3Ajson%5D%5Btimeout%3A180%5D%3Bnwr%5B%22ref%3Astockholmarchipelagotrail%22%5D%3Bout%20tags%20center%3B",
@@ -2942,12 +2942,6 @@
               "directUrl": "https://commons.wikimedia.org/wiki/Category:Ut%C3%B6_camping_grillplats"
             },
             {
-              "value": "Category:Östemar_grillplats_gamla",
-              "count": 2,
-              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wikimedia_commons%3DCategory%3A%C3%96stemar_grillplats_gamla?uselang=sv",
-              "directUrl": "https://commons.wikimedia.org/wiki/Category:%C3%96stemar_grillplats_gamla"
-            },
-            {
               "value": "Category:Grillplats_Grinda_tältplatsen",
               "count": 1,
               "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wikimedia_commons%3DCategory%3AGrillplats_Grinda_t%C3%A4ltplatsen?uselang=sv",
@@ -2964,6 +2958,12 @@
               "count": 1,
               "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wikimedia_commons%3DCategory%3AGrillplats_Grinda_Sea_Lodge?uselang=sv",
               "directUrl": "https://commons.wikimedia.org/wiki/Category:Grillplats_Grinda_Sea_Lodge"
+            },
+            {
+              "value": "Category:Grillplats_Ålö_storsand_3",
+              "count": 1,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wikimedia_commons%3DCategory%3AGrillplats_%C3%85l%C3%B6_storsand_3?uselang=sv",
+              "directUrl": "https://commons.wikimedia.org/wiki/Category:Grillplats_%C3%85l%C3%B6_storsand_3"
             }
           ]
         },
@@ -35951,13 +35951,13 @@
         "seasonal": "no",
         "website": "https://grillplatser.nu/Grillplats/Visa/Ostermar-1",
         "wikidata": "Q134082140",
-        "wikimedia_commons": "Category:Östemar_grillplats_gamla"
+        "wikimedia_commons": "Category:Östemar grillplats gamla"
       },
       "tagValueUrls": {
         "image": "https://commons.wikimedia.org/wiki/File:SATN%C3%A5ttar%C3%B6_2025_april_%C3%96stemar_grillplats_gamla.jpg",
         "ref:stockholmarchipelagotrail": "https://map.stockholmarchipelagotrail.com/?sat:poi:e9267",
         "website": "https://grillplatser.nu/Grillplats/Visa/Ostermar-1",
-        "wikimedia_commons": "https://commons.wikimedia.org/wiki/Category:%C3%96stemar_grillplats_gamla"
+        "wikimedia_commons": "https://commons.wikimedia.org/wiki/Category:%C3%96stemar%20grillplats%20gamla"
       }
     },
     {
