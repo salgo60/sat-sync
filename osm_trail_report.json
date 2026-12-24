@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T04:29:24.292105Z",
+  "generatedAt": "2026-12-24T04:31:55.443925Z",
   "source": "https://overpass-api.de/api/interpreter",
   "query": "[out:json][timeout:300];\nrelation(19012437)->.super;\nrelation(r.super)->.sections;\n(.super;.sections;way(r.sections);node(r.sections););\nout body center;",
   "overpassTurboUrl": "https://overpass-turbo.eu/?Q=%5Bout%3Ajson%5D%5Btimeout%3A300%5D%3B%0Arelation%2819012437%29-%3E.super%3B%0Arelation%28r.super%29-%3E.sections%3B%0A%28.super%3B.sections%3Bway%28r.sections%29%3Bnode%28r.sections%29%3B%29%3B%0Aout%20body%20center%3B",
@@ -120,11 +120,11 @@
     ]
   },
   "sectionCount": 20,
-  "totalMemberships": 816,
-  "uniqueSegmentCount": 770,
+  "totalMemberships": 817,
+  "uniqueSegmentCount": 771,
   "duplicateMemberships": 46,
   "segmentTypes": {
-    "way": 768,
+    "way": 769,
     "node": 2
   },
   "featureKeys": [
@@ -147,13 +147,13 @@
   "tagStats": [
     {
       "key": "highway",
-      "count": 767,
+      "count": 768,
       "percent": 99.6,
       "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:highway?uselang=sv",
       "topValues": [
         {
           "value": "path",
-          "count": 322,
+          "count": 323,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:highway%3Dpath?uselang=sv",
           "directUrl": null
         },
@@ -204,7 +204,7 @@
     {
       "key": "surface",
       "count": 707,
-      "percent": 91.8,
+      "percent": 91.7,
       "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:surface?uselang=sv",
       "topValues": [
         {
@@ -260,7 +260,7 @@
     {
       "key": "image",
       "count": 701,
-      "percent": 91.0,
+      "percent": 90.9,
       "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:image?uselang=sv",
       "topValues": [
         {
@@ -315,13 +315,13 @@
     },
     {
       "key": "trail_visibility",
-      "count": 692,
+      "count": 693,
       "percent": 89.9,
       "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:trail_visibility?uselang=sv",
       "topValues": [
         {
           "value": "good",
-          "count": 551,
+          "count": 552,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:trail_visibility%3Dgood?uselang=sv",
           "directUrl": null
         },
@@ -371,13 +371,13 @@
     },
     {
       "key": "image:license",
-      "count": 679,
+      "count": 680,
       "percent": 88.2,
       "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:image:license?uselang=sv",
       "topValues": [
         {
           "value": "CC0",
-          "count": 381,
+          "count": 382,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image:license%3DCC0?uselang=sv",
           "directUrl": null
         },
@@ -415,13 +415,13 @@
     },
     {
       "key": "foot",
-      "count": 666,
+      "count": 667,
       "percent": 86.5,
       "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:foot?uselang=sv",
       "topValues": [
         {
           "value": "designated",
-          "count": 639,
+          "count": 640,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:foot%3Ddesignated?uselang=sv",
           "directUrl": null
         },
@@ -441,13 +441,13 @@
     },
     {
       "key": "sac_scale",
-      "count": 645,
+      "count": 646,
       "percent": 83.8,
       "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:sac_scale?uselang=sv",
       "topValues": [
         {
           "value": "hiking",
-          "count": 633,
+          "count": 634,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:sac_scale%3Dhiking?uselang=sv",
           "directUrl": null
         },
@@ -529,8 +529,8 @@
     },
     {
       "key": "trailblazed",
-      "count": 284,
-      "percent": 36.9,
+      "count": 285,
+      "percent": 37.0,
       "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:trailblazed?uselang=sv",
       "topValues": [
         {
@@ -541,7 +541,7 @@
         },
         {
           "value": "no",
-          "count": 97,
+          "count": 98,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:trailblazed%3Dno?uselang=sv",
           "directUrl": null
         },
@@ -586,7 +586,7 @@
     {
       "key": "name",
       "count": 206,
-      "percent": 26.8,
+      "percent": 26.7,
       "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:name?uselang=sv",
       "topValues": [
         {
@@ -908,7 +908,7 @@
     {
       "key": "lanes",
       "count": 62,
-      "percent": 8.1,
+      "percent": 8.0,
       "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:lanes?uselang=sv",
       "topValues": [
         {
@@ -928,7 +928,7 @@
     {
       "key": "ref",
       "count": 52,
-      "percent": 6.8,
+      "percent": 6.7,
       "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:ref?uselang=sv",
       "topValues": [
         {
@@ -14747,8 +14747,8 @@
       "name": "SAT Etapp Furusund",
       "satRef": "",
       "distance": "7.2 km",
-      "memberCount": 45,
-      "wayCount": 45,
+      "memberCount": 46,
+      "wayCount": 46,
       "nodeCount": 0,
       "tags": [
         {
@@ -14868,36 +14868,36 @@
       ],
       "featureCoverage": {
         "highway": {
-          "count": 45,
+          "count": 46,
           "percent": 100.0
         },
         "foot": {
-          "count": 28,
-          "percent": 62.2
+          "count": 29,
+          "percent": 63.0
         },
         "surface": {
           "count": 45,
-          "percent": 100.0
+          "percent": 97.8
         },
         "smoothness": {
           "count": 2,
-          "percent": 4.4
+          "percent": 4.3
         },
         "tracktype": {
           "count": 4,
-          "percent": 8.9
+          "percent": 8.7
         },
         "sac_scale": {
-          "count": 36,
-          "percent": 80.0
+          "count": 37,
+          "percent": 80.4
         },
         "trail_visibility": {
-          "count": 43,
-          "percent": 95.6
+          "count": 44,
+          "percent": 95.7
         },
         "width": {
           "count": 26,
-          "percent": 57.8
+          "percent": 56.5
         },
         "incline": {
           "count": 1,
@@ -14913,11 +14913,11 @@
         },
         "image": {
           "count": 41,
-          "percent": 91.1
+          "percent": 89.1
         },
         "image:license": {
-          "count": 40,
-          "percent": 88.9
+          "count": 41,
+          "percent": 89.1
         },
         "wikimedia_commons": {
           "count": 0,
@@ -14931,7 +14931,7 @@
       "tagStats": [
         {
           "key": "highway",
-          "count": 45,
+          "count": 46,
           "percent": 100.0,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:highway?uselang=sv",
           "topValues": [
@@ -14943,7 +14943,7 @@
             },
             {
               "value": "path",
-              "count": 16,
+              "count": 17,
               "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:highway%3Dpath?uselang=sv",
               "directUrl": null
             },
@@ -14982,7 +14982,7 @@
         {
           "key": "surface",
           "count": 45,
-          "percent": 100.0,
+          "percent": 97.8,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:surface?uselang=sv",
           "topValues": [
             {
@@ -15031,13 +15031,13 @@
         },
         {
           "key": "trail_visibility",
-          "count": 43,
-          "percent": 95.6,
+          "count": 44,
+          "percent": 95.7,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:trail_visibility?uselang=sv",
           "topValues": [
             {
               "value": "good",
-              "count": 37,
+              "count": 38,
               "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:trail_visibility%3Dgood?uselang=sv",
               "directUrl": null
             },
@@ -15064,7 +15064,7 @@
         {
           "key": "image",
           "count": 41,
-          "percent": 91.1,
+          "percent": 89.1,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:image?uselang=sv",
           "topValues": [
             {
@@ -15119,13 +15119,13 @@
         },
         {
           "key": "image:license",
-          "count": 40,
-          "percent": 88.9,
+          "count": 41,
+          "percent": 89.1,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:image:license?uselang=sv",
           "topValues": [
             {
               "value": "CC0",
-              "count": 27,
+              "count": 28,
               "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image:license%3DCC0?uselang=sv",
               "directUrl": null
             },
@@ -15139,13 +15139,13 @@
         },
         {
           "key": "trailblazed",
-          "count": 40,
-          "percent": 88.9,
+          "count": 41,
+          "percent": 89.1,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:trailblazed?uselang=sv",
           "topValues": [
             {
               "value": "no",
-              "count": 39,
+              "count": 40,
               "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:trailblazed%3Dno?uselang=sv",
               "directUrl": null
             },
@@ -15159,13 +15159,13 @@
         },
         {
           "key": "sac_scale",
-          "count": 36,
-          "percent": 80.0,
+          "count": 37,
+          "percent": 80.4,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:sac_scale?uselang=sv",
           "topValues": [
             {
               "value": "hiking",
-              "count": 36,
+              "count": 37,
               "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:sac_scale%3Dhiking?uselang=sv",
               "directUrl": null
             }
@@ -15173,13 +15173,13 @@
         },
         {
           "key": "foot",
-          "count": 28,
-          "percent": 62.2,
+          "count": 29,
+          "percent": 63.0,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:foot?uselang=sv",
           "topValues": [
             {
               "value": "designated",
-              "count": 28,
+              "count": 29,
               "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:foot%3Ddesignated?uselang=sv",
               "directUrl": null
             }
@@ -15188,7 +15188,7 @@
         {
           "key": "name",
           "count": 28,
-          "percent": 62.2,
+          "percent": 60.9,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:name?uselang=sv",
           "topValues": [
             {
@@ -15244,7 +15244,7 @@
         {
           "key": "width",
           "count": 26,
-          "percent": 57.8,
+          "percent": 56.5,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:width?uselang=sv",
           "topValues": [
             {
@@ -15300,7 +15300,7 @@
         {
           "key": "maxspeed",
           "count": 13,
-          "percent": 28.9,
+          "percent": 28.3,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:maxspeed?uselang=sv",
           "topValues": [
             {
@@ -15320,7 +15320,7 @@
         {
           "key": "lane_markings",
           "count": 6,
-          "percent": 13.3,
+          "percent": 13.0,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:lane_markings?uselang=sv",
           "topValues": [
             {
@@ -15334,7 +15334,7 @@
         {
           "key": "oneway",
           "count": 4,
-          "percent": 8.9,
+          "percent": 8.7,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:oneway?uselang=sv",
           "topValues": [
             {
@@ -15348,7 +15348,7 @@
         {
           "key": "tracktype",
           "count": 4,
-          "percent": 8.9,
+          "percent": 8.7,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:tracktype?uselang=sv",
           "topValues": [
             {
@@ -15362,7 +15362,7 @@
         {
           "key": "ref",
           "count": 3,
-          "percent": 6.7,
+          "percent": 6.5,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:ref?uselang=sv",
           "topValues": [
             {
@@ -15382,7 +15382,7 @@
         {
           "key": "reg_ref",
           "count": 2,
-          "percent": 4.4,
+          "percent": 4.3,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:reg_ref?uselang=sv",
           "topValues": [
             {
@@ -15396,7 +15396,7 @@
         {
           "key": "smoothness",
           "count": 2,
-          "percent": 4.4,
+          "percent": 4.3,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:smoothness?uselang=sv",
           "topValues": [
             {
@@ -16131,6 +16131,20 @@
           "osmType": "way",
           "osmId": 1379164674,
           "osmUrl": "https://www.openstreetmap.org/way/1379164674",
+          "role": "",
+          "tags": {
+            "foot": "designated",
+            "highway": "path",
+            "image:license": "CC0",
+            "sac_scale": "hiking",
+            "trail_visibility": "good",
+            "trailblazed": "no"
+          }
+        },
+        {
+          "osmType": "way",
+          "osmId": 1596742765,
+          "osmUrl": "https://www.openstreetmap.org/way/1596742765",
           "role": "",
           "tags": {
             "foot": "designated",
@@ -37845,6 +37859,22 @@
       "osmType": "way",
       "osmId": 1379164674,
       "osmUrl": "https://www.openstreetmap.org/way/1379164674",
+      "sections": [
+        19016187
+      ],
+      "tags": {
+        "foot": "designated",
+        "highway": "path",
+        "image:license": "CC0",
+        "sac_scale": "hiking",
+        "trail_visibility": "good",
+        "trailblazed": "no"
+      }
+    },
+    {
+      "osmType": "way",
+      "osmId": 1596742765,
+      "osmUrl": "https://www.openstreetmap.org/way/1596742765",
       "sections": [
         19016187
       ],
