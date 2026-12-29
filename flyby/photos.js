@@ -55,6 +55,7 @@ async function loadPhotos(x,extra=false){
 }
 function refreshPictures(x){
  if(stage!==x)return
+ if(mode==='segment'&&$('#wayImage')){let p=atlas(x).items.find(v=>v.ways.includes(activeWay));if(p)$('#wayImage').innerHTML=viewImage(p)+attribution(p)}
  updatePins()
  if(mode=='gallery')renderPhotos();if(flying&&!playing&&!mode)near(true)
 }
@@ -64,8 +65,8 @@ function updatePins(){
  if(photoPins)atlas().items.forEach((p,i)=>{if(p.src&&p.a&&stage.path.some(a=>dist(a,p.a)<500))data.features.push(point(p.a,{i}))})
  if(map.getSource('photos')){map.getSource('photos').setData(data);return}
  map.addSource('photos',{type:'geojson',data})
- map.addLayer({id:'photos',type:'circle',source:'photos',paint:{'circle-radius':7,'circle-color':'#ffaf53','circle-stroke-color':'white','circle-stroke-width':1.7}},'cursor')
- map.on('click','photos',ev=>openPhoto(+ev.features[0].properties.i))
+ map.addLayer({id:'photos',type:'circle',source:'photos',paint:{'circle-radius':7,'circle-color':'#cb95ff','circle-stroke-color':'white','circle-stroke-width':1.7}},'cursor')
+ map.on('click','photos',ev=>{if(!segmentHit(ev))openPhoto(+ev.features[0].properties.i)})
 }
 function attribution(p){
  return '<div class="fine">'+(p.author?esc(p.author)+' · '+(p.lic?link(p.lic,p.license):esc(p.license))+' · ':'')+link(commons+'File:'+e(p.file.replaceAll(' ','_')),'Commons')+'</div>'
@@ -82,8 +83,8 @@ function photoCard(i){
 function openPhoto(i){
  let p=atlas().items[i];if(!p)return
  if(playing)toggle()
- mode='picture';photoActive=i;panel.hidden=false
- box(stage.title,btn("show('gallery')",'← '+T('Atlas','Bildatlas'))+'<div class="bigphoto">'+photoCard(i)+'</div>'+(p.a||p.ways.some(id=>atlas().paths.get(id)?.length)?btn('visitPhoto('+i+')',ic('pin')+T('Nearest trail point','Närmaste ledpunkt'),'primary'):''))
+ mode='picture';markWay();photoActive=i;panel.hidden=false
+ box(stage.title,btn("show('gallery')",'← '+T('Atlas','Bildatlas'))+'<div class="bigphoto">'+photoCard(i)+'</div>'+relatedWays(p)+(p.a||p.ways.some(id=>atlas().paths.get(id)?.length)?btn('visitPhoto('+i+')',ic('pin')+T('Nearest trail point','Närmaste ledpunkt'),'primary'):''))
 }
 function visitPhoto(i){
  let p=atlas().items[i],way=p.ways.map(id=>atlas().paths.get(id)).find(v=>v?.length),a=p.a||way[Math.floor(way.length/2)]
@@ -108,6 +109,6 @@ function renderPhotos(){
  let root=$('#segmentGallery');if(!root)return
  let d=atlas(),items=d.items,geo=items.filter(p=>p.a&&p.src),ways=items.filter(p=>p.ways.length),count=ways.reduce((n,p)=>n+p.ways.length,0)
  let chosen=photoTab=='geo'?geo:ways
- root.innerHTML='<p><b>'+count+' / '+stage.segments.length+'</b> '+T('segments with a Commons filename','segment med Commons-filnamn')+' · '+ways.length+' '+T('distinct files','unika filer')+'</p><div class="row">'+btn("showPhotos('ways')",'OSM '+ways.length,photoTab=='ways'?'active':'')+btn("showPhotos('geo')",T('Geotagged ','Geotaggade ')+geo.length,photoTab=='geo'?'active':'')+btn("showPhotos('poi')",'POI',photoTab=='poi'?'active':'')+'</div><p class="fine">'+T('Orange dots mark photo coordinates. Nearby photos may show other subjects.','Orange punkter visar bildkoordinater. Bilder i närheten kan ha andra motiv.')+'</p><div class="row">'+btn('photoPins=!photoPins;updatePins();renderPhotos()',photoPins?T('Hide dots','Dölj punkter'):T('Show dots','Visa punkter'))+btn("photoTab='geo';loadPhotos(stage,true);renderPhotos()",d.geo?'…':T('More near here','Fler härifrån'))+'</div><p class="fine">'+esc(d.state)+'</p>'+(photoTab==='poi'?'':'<div class="grid">'+chosen.slice().sort((a,b)=>Number(!!b.src)-Number(!!a.src)).map(p=>photoCard(items.indexOf(p))).join('')+'</div>')
+ root.innerHTML='<p><b>'+count+' / '+stage.segments.length+'</b> '+T('segments with a Commons filename','segment med Commons-filnamn')+' · '+ways.length+' '+T('distinct files','unika filer')+'</p><div class="row">'+btn("showPhotos('ways')",'OSM '+ways.length,photoTab=='ways'?'active':'')+btn("showPhotos('geo')",T('Geotagged ','Geotaggade ')+geo.length,photoTab=='geo'?'active':'')+btn("showPhotos('poi')",'POI',photoTab=='poi'?'active':'')+'</div><p class="fine">'+T('Purple dots mark photo coordinates. Nearby photos may show other subjects.','Lila punkter visar bildkoordinater. Bilder i närheten kan ha andra motiv.')+'</p><div class="row">'+btn('photoPins=!photoPins;updatePins();renderPhotos()',photoPins?T('Hide dots','Dölj punkter'):T('Show dots','Visa punkter'))+btn("photoTab='geo';loadPhotos(stage,true);renderPhotos()",d.geo?'…':T('More near here','Fler härifrån'))+'</div><p class="fine">'+esc(d.state)+'</p>'+(photoTab==='poi'?'':'<div class="grid">'+chosen.slice().sort((a,b)=>Number(!!b.src)-Number(!!a.src)).map(p=>photoCard(items.indexOf(p))).join('')+'</div>')
  $('#poiPhotos').hidden=photoTab!='poi'
 }

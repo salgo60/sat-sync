@@ -16,7 +16,7 @@ async function loadOSM(x){if(x.real||done.has(x.slug))return;done.add(x.slug)
 try{let data=await get('https://overpass-api.de/api/interpreter?data='+e('[out:json][timeout:16];rel('+x.osm_relation+');out geom;')).catch(async()=>{
 let d=await get('https://api.openstreetmap.org/api/0.6/relation/'+x.osm_relation+'/full.json'),items=new Map(d.elements.map(f=>[f.type+f.id,f])),r=items.get('relation'+x.osm_relation)
 for(let m of r.members)if(m.type=='way')m.geometry=items.get('way'+m.ref).nodes.map(n=>items.get('node'+n))
-return {elements:[r]}});let rel=data.elements.find(r=>r.id==x.osm_relation);rememberWays(x,rel);let ways=rel.members.filter(m=>m.type=='way'&&m.role!='alternative').map(m=>m.geometry.map(v=>[v.lon,v.lat]));if(!ways.length)return
+return {elements:[r]}});let rel=data.elements.find(r=>r.id==x.osm_relation);rememberWays(x,rel);ingestMembers(rel);let ways=rel.members.filter(m=>m.type=='way'&&m.role!='alternative').map(m=>m.geometry.map(v=>[v.lon,v.lat]));if(!ways.length)return
 let a=ways.shift().slice();while(ways.length){let found=false;for(let i=0;i<ways.length;i++){let b=ways[i];if(dist(a.at(-1),b.at(-1))<.2)b.reverse();if(dist(a.at(-1),b[0])<.2)a.push(...b.slice(1));else{if(dist(a[0],b[0])<.2)b.reverse();if(dist(a[0],b.at(-1))<.2)a.unshift(...b.slice(0,-1));else continue}ways.splice(i,1);found=true;break}if(!found)throw Error('order')}
 if(dist(a.at(-1),x.path[0])<dist(a[0],x.path[0]))a.reverse();x.real=a;if(stage===x&&flying){let here=pos();route(a,'OSM');let j=a.reduce((best,p,i)=>dist(here,p)<dist(here,a[best])?i:best,0);at=len[j];paint(true);update()}}catch{done.delete(x.slug)}}
 const sparql=q=>get('https://query.wikidata.org/sparql?format=json&query='+e(q))
@@ -28,7 +28,7 @@ function detail(id){selected=id;show('detail');url()}
 function box(title,body){panel.innerHTML='<div class="between"><h2>'+title+'</h2>'+circle('closePane()','close','Close')+'</div>'+body;panel.scrollTop=0;hydrate()}
 const labels={stages:['Stages','Etapper'],gallery:['Photo atlas','Bildatlas'],guide:['Trail Guide','Ledguide'],plan:['Plan Your Journey','Planera resan'],places:['Along the trail','Längs leden'],audit:['Open Data Audit','Open Data Audit'],about:['Sources & credits','Källor och licenser'],menu:['SAT FlyBy','SAT FlyBy']}
 function row(p){return '<div class="item">'+btn("detail('"+p.id+"')",ic('pin')+esc(nm(p)))+'<p class="fine">'+esc(p.c)+'</p>'+sources(p)+'</div>'}
-function show(m){mode=m;panel.hidden=false;if(playing)toggle();if(m!='detail')selected='';let title=m=='detail'?'':T(...labels[m]),a=places(stage),path=stage.slug,top=options(),html=''
+function show(m){mode=m;markWay();panel.hidden=false;if(playing)toggle();if(m!='detail')selected='';let title=m=='detail'?'':T(...labels[m]),a=places(stage),path=stage.slug,top=options(),html=''
 if(m=='menu')html=Object.keys(labels).filter(k=>k!='menu').map(k=>'<p>'+nav(k,T(...labels[k]))+'</p>').join('')
 if(m=='stages')html=S.map((x,i)=>'<div class="item"><div class="between">'+btn('go('+i+',true)',ic('play')+pad(i+1)+' '+x.title)+'<span>'+x.distance_km+' km</span></div><p>'+link(sat(x.sat_id),x.sat_id)+link(osm+'relation/'+x.osm_relation,'OSM')+link(wd+x.wikidata_q,'Wikidata')+'</p></div>').join('')
 if(m=='places')html=top+'<input placeholder="'+T('Search places','Sök platser')+'" oninput="filterList(this.value)"><section>'+a.map(row).join('')+'</section>'

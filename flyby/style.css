@@ -10,3 +10,19 @@
 #compass svg{width:21px;height:21px}
 @media(max-height:700px){.tools{top:80px;grid-template-columns:repeat(2,1fr);gap:4px;padding:5px}.near{max-height:calc(100dvh - 335px)}}
 @media(max-height:510px){.near{display:none}.tools{top:70px;grid-template-columns:repeat(3,1fr)}.dock{bottom:22px;padding:7px}.dock input{margin:4px 0}.dock .fine button{padding:3px}#compass{bottom:calc(100% + 5px)}}
+#layerBar,#layerStats{position:absolute;right:0;display:flex;align-items:center;gap:6px;bottom:calc(100% + 10px)}
+#layerBar button,#layerStats{background:#071d2cf0;color:white;box-shadow:0 2px 6px #0002;font-size:13px;padding:11px 14px}
+#layerStats{bottom:calc(100% + 61px);border-radius:8px;font-size:11px;padding:4px 9px;white-space:pre}
+#layerStats:empty{display:none}
+.orange{--dot:#ff922b}.cyan{--dot:#10edff}.pink{--dot:#ff4cac}.purple{--dot:#cb95ff}
+.chip:before,.layerRow:before{content:'';background:var(--dot);border-radius:50%;width:11px;height:11px;border:1px solid white}
+.chip[aria-pressed=false]:before,.layerRow[aria-pressed=false]:before{background:none;border-color:var(--dot)}
+.chip[aria-pressed=true],.layerRow[aria-pressed=true]{border-color:var(--dot)}
+#layerBar button:hover{background:#325167}.layerRow{width:100%;margin:4px 0;justify-content:flex-start}.layerRow b{margin-left:auto}
+.listItem{width:100%;justify-content:flex-start;margin:3px 0;font-size:13px;border-radius:10px}
+#wayImage img{height:auto;max-height:245px;object-fit:contain;background:#031722;margin-top:12px}
+.wayHead{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}.wayHead b{background:#20495a;color:#7bf4ff;font-size:13px;padding:5px 10px;border-radius:10px}
+.osmTags div{display:grid;grid-template-columns:42% 1fr;border-top:1px solid #ffffff24;padding:8px 0;gap:9px;overflow-wrap:anywhere;align-items:center}
+.osmTags dt{color:#c3dce2;font-size:13px}.osmTags small{display:block;color:#9eb3bd;letter-spacing:0;text-transform:none;font-weight:400}.osmTags dd{margin:0;font:13px/1.45 monospace}
+.licenseNote{color:#ffcb84;font-size:13px}aside summary{padding:10px 0;color:#e3ffac}
+@media(max-width:650px){#layerBar{bottom:calc(100% + 58px);width:100%;justify-content:space-between;gap:3px}#layerBar button{padding:9px 7px;font-size:12px;gap:4px}#layerStats{bottom:calc(100% + 17px);font-size:10px;max-width:62%;white-space:normal}#compass{font-size:12px;padding:8px}.near{max-height:calc(100dvh - 370px)}}
