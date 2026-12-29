@@ -1,9 +1,13 @@
 # SAT Sync
-* live [SAT](https://salgo60.github.io/sat-sync/sat_poi_dashboard.html?lang=sv&lat=59.30516&lon=18.49823&z=8)
-* [OSM-egenskaper per kategori](https://salgo60.github.io/sat-sync/sat_osm_ref_report.html)
-* [OSM-egenskaper på leden](https://salgo60.github.io/sat-sync/sat_osm_trail_report.html)
-* [Hiking use cases: current support, gaps and priorities](https://salgo60.github.io/sat-sync/sat_use_cases.html?lang=en)
-* [Evergreen identity findings pilot](https://salgo60.github.io/sat-sync/evergreen_report.html)
+* live [SAT POI](https://salgo60.github.io/sat-sync/sat_poi_dashboard.html?lang=sv&lat=59.30516&lon=18.49823&z=8)
+   * [OSM-egenskaper per kategori](https://salgo60.github.io/sat-sync/sat_osm_ref_report.html)
+   * [OSM-egenskaper på leden](https://salgo60.github.io/sat-sync/sat_osm_trail_report.html)
+   * [Hiking use cases: current support, gaps and priorities](https://salgo60.github.io/sat-sync/sat_use_cases.html?lang=en)
+   * [Evergreen identity findings pilot](https://salgo60.github.io/sat-sync/evergreen_report.html)
+* [SAT Fly By](https://salgo60.github.io/sat-sync/flyby/#lang=sv&stage=grinda)
+
+<img width="1597" height="919" alt="image" src="https://github.com/user-attachments/assets/07e6edde-d3b3-4236-afea-5abe46023a4f" />
+
 
 Both OSM reports have an **English / Svenska** button and support `?lang=en`
 and `?lang=sv` (Swedish by default). Switching languages preserves active filters
