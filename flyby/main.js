@@ -1,6 +1,6 @@
 function asset(f){return window.pictures?.[f]||f}
 const $=q=>document.querySelector(q),S=DB.s,P=DB.points,O=DB.os,params=new URLSearchParams(location.hash.slice(1)),e=encodeURIComponent,esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),sat=id=>'https://map.stockholmarchipelagotrail.com/?id='+e(id),osm='https://www.openstreetmap.org/',wd='https://www.wikidata.org/wiki/',commons='https://commons.wikimedia.org/wiki/',link=(url,name)=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(name)+' ↗</a>',sync='https://salgo60.github.io/sat-sync/',T=(a,b)=>sv?b:a,btn=(f,t,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>',dist=(a,b)=>Math.hypot((a[0]-b[0])*111195*Math.cos((a[1]+b[1])*Math.PI/360),(a[1]-b[1])*111195),pad=n=>String(n).padStart(2,0),panel=$('aside')
-let sv=params.get('lang')==='sv',stage=S.find(x=>x.slug===params.get('stage')||x.sat_id===params.get('id'))||S[9],flying=false,playing=false,at=0,speed=1,three=true,track=[],len=[],total=0,map,mode='',nearby=[],selected='',bearing=0,zoom=15.3,frame=0,last=0,source='SAT',base=false
+let sv=params.get('lang')==='sv',stage=S.find(x=>x.slug===params.get('stage')||x.sat_id===params.get('id'))||S[9],flying=false,playing=false,at=0,speed=1,three=params.get('view')!=='2d',north=params.get('north')==='1',track=[],len=[],total=0,map,mode='',nearby=[],selected='',bearing=0,zoom=15.3,frame=0,last=0,source='SAT',base=false
 const paths={play:'M6 4L20 12 6 20Z',pause:'M7 5V19M17 5V19',map:'M2 5L9 2 15 5 22 2V19L15 22 9 19 2 22ZM9 2V19M15 5V22',boat:'M2 17L4 12 12 9 20 12 22 17M6 11V5H18V11M12 5V2M2 20Q5 17 9 20T16 20T22 20',audit:'M3 19V10M10 19V5M17 19V13M1 22H22',right:'M5 12H19M13 6L19 12 13 18',left:'M19 12H5M11 6L5 12 11 18',close:'M5 5L19 19M19 5L5 19',menu:'M3 6H21M3 12H21M3 18H21',share:'M5 10V21H19V10M12 14V2M7 7L12 2 17 7',photo:'M2 6H7L9 3H15L17 6H22V20H2ZM16 13A4 4 0 1 1 8 13A4 4 0 1 1 16 13',pin:'M12 22Q-3 6 12 2Q27 6 12 22M14 9A2 2 0 1 1 10 9A2 2 0 1 1 14 9',star:'M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z',logo:'M20 3L14 21 10 14 3 10ZM10 14L20 3M12 2A10 10 0 1 0 22 12'}
 function ic(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(k=='pause'?4:1.75)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'}
 const circle=(f,k,l)=>'<button class="circle" aria-label="'+l+'" title="'+l+'" onclick="'+f+'">'+(paths[k]?ic(k):k)+'</button>',nav=(k,n)=>btn("show('"+k+"')",n),nm=p=>(sv?p.n:p.en||p.n)||p.c,st=()=>T('Stage','Etapp'),credit=(im,c)=>link(commons+'File:'+im,c?c[0]:'Commons')+' '+(c?link('https://creativecommons.org/'+c[1]+'/',c[1].replace('licenses/','CC ').replace('publicdomain/zero/1.0','CC0').toUpperCase()):T('See original for credit','Se original för upphov'))
@@ -17,31 +17,58 @@ function slide(n){$('.strip').scrollBy({left:n*($('.tile').offsetWidth+15),behav
 function language(){sv=!sv;render();if(mode=="picture")openPhoto(photoActive);else if(mode)show(mode);url()}
 function home(){playing=flying=false;closePane();document.body.classList.remove('flying');url()}
 function closePane(){panel.hidden=true;mode='';selected='';url()}
-function url(){try{history.replaceState(null,'','#lang='+(sv?'sv':'en')+(flying?'&stage='+stage.slug+'&m='+Math.round(at):'')+(selected?'&poi='+e(selected):''))}catch{}}
+function url(){try{history.replaceState(null,'','#lang='+(sv?'sv':'en')+(flying?'&stage='+stage.slug+'&m='+Math.round(at)+(north?'&north=1':'')+(three?'':'&view=2d'):'')+(selected?'&poi='+e(selected):''))}catch{}}
 async function share(){url();try{await navigator.clipboard.writeText(location.href);$('#toast').textContent=T('Link copied','Länk kopierad');setTimeout(()=>$('#toast').textContent='',1900)}catch{prompt('URL',location.href)}}
 function controls(){
-$('#controls').innerHTML='<div class="tools glass">'+circle('dimension()',three?'2D':'3D','2D / 3D')+circle('scaleBy(1)','+','Zoom in')+circle('scaleBy(-1)','−','Zoom out')+circle("show(\'places\')",'pin','POI')+circle("show(\'gallery\')",'photo','Commons')+circle('share()','share','URL')+'</div><div class="glass near"></div><div class="glass dock"><div class="between"><select aria-label="Stage" onchange="go(+this.value,playing)">'+S.map((x,i)=>'<option value="'+i+'" '+(x===stage?'selected':'')+'>'+pad(i+1)+' · '+x.title+'</option>').join('')+'</select><div class="row">'+circle('step(-1)','left','Previous')+'<button id="play" class="primary circle" onclick="toggle()" aria-label="Play / pause"></button>'+circle('step(1)','right','Next')+btn('pace()',speed+'×','circle pace')+'</div></div><input aria-label="km" type="range" min="0" max="10000" oninput="seek(this.value/10000)"><div class="between fine"><b id="km"></b><span id="src"></span>'+btn("show(\'stages\')",st()+' '+pad(stage.order)+' / 20','plain')+'</div></div><div class="source">© '+link(osm+'copyright','OpenStreetMap')+' · SAT CC BY 4.0 · Esri World Imagery / Maxar, Earthstar Geographics · AWS Terrain Tiles</div>'
-update();near(true)
+$('#controls').innerHTML='<div class="tools glass">'+circle('dimension()',three?'2D':'3D','2D / 3D')+circle('scaleBy(1)','+','Zoom in')+circle('scaleBy(-1)','−','Zoom out')+circle("show(\'places\')",'pin','POI')+circle("show(\'gallery\')",'photo','Commons')+circle('share()','share','URL')+'</div><div class="glass near"></div><div class="glass dock"><button id="compass" onclick="orientNorth()" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L19 21L12 17L5 21Z" fill="currentColor"/><path d="M12 1V17L5 21Z" fill="#699f9b"/></svg><span></span></button><div class="between"><select aria-label="Stage" onchange="go(+this.value,playing)">'+S.map((x,i)=>'<option value="'+i+'" '+(x===stage?'selected':'')+'>'+pad(i+1)+' · '+x.title+'</option>').join('')+'</select><div class="row">'+circle('step(-1)','left','Previous')+'<button id="play" class="primary circle" onclick="toggle()" aria-label="Play / pause"></button>'+circle('step(1)','right','Next')+btn('pace()',speed+'×','circle pace')+'</div></div><input aria-label="km" type="range" min="0" max="10000" oninput="seek(this.value/10000)"><div class="between fine"><b id="km"></b><span id="src"></span>'+btn("show(\'stages\')",st()+' '+pad(stage.order)+' / 20','plain')+'</div></div><div class="source">© '+link(osm+'copyright','OpenStreetMap')+' · SAT CC BY 4.0 · Esri World Imagery / Maxar, Earthstar Geographics · AWS Terrain Tiles</div>'
+update();near(true);syncCompass()
 }
 function scaleBy(d){zoom=Math.max(11,Math.min(17,zoom+d*.65));if(map)map.easeTo({zoom,duration:450});else draw()}
-function dimension(){three=!three;controls();if(map)map.easeTo({pitch:three?62:0,bearing:three?bearing:0,duration:750});else draw()}
+function cameraBearing(){return north||!three?0:bearing}
+function needle(){
+ if(!flying)return
+ const el=$('#compass svg')
+ if(el)el.style.transform='rotate('+(-(map&&base?map.getBearing():cameraBearing()))+'deg)'
+}
+function syncCompass(){
+ const b=$('#compass')
+ b.setAttribute('aria-pressed',String(north))
+ b.title=north?T('Follow the trail direction','Följ ledens riktning'):T('Pause and face north','Pausa och visa norr uppåt')
+ $('#compass span').textContent=T('North up','Norr upp')+(north?' ✓':'')
+ if(map){
+  if(north||!three){map.dragRotate.disable();map.touchZoomRotate.disableRotation();map.keyboard.disableRotation?.()}
+  else{map.dragRotate.enable();map.touchZoomRotate.enableRotation();map.keyboard.enableRotation?.()}
+ }
+ needle()
+}
+function orientNorth(){
+ if(!north&&playing)toggle()
+ north=!north
+ if(!north)three=true
+ if(map)map.stop()
+ controls();url()
+ if(map)map.easeTo({bearing:cameraBearing(),pitch:three?62:0,duration:500})
+ if(!base)draw()
+}
+function dimension(){three=!three;controls();url();if(map)map.easeTo({pitch:three?62:0,bearing:cameraBearing(),duration:750});if(!base)draw()}
 function pace(){speed=({1:2,2:4,4:.5,'0.5':1})[speed]||1;$('.pace').textContent=speed+'×'}
-function update(){$('#play').innerHTML=ic(playing?'pause':'play');$('.dock input').value=at/total*10000;$('#km').textContent=(at/1000).toFixed(2)+' / '+(total/1000).toFixed(2)+' km';$('#src').textContent=source}
+function update(){needle();let play=$('#play'),action=playing?'pause':'play'
+if(play.dataset.action!==action){play.dataset.action=action;play.innerHTML=ic(action);play.title=playing?T('Pause','Pausa'):T('Play','Spela');play.setAttribute('aria-label',play.title)}$('.dock input').value=at/total*10000;$('#km').textContent=(at/1000).toFixed(2)+' / '+(total/1000).toFixed(2)+' km';$('#src').textContent=source}
 function step(n){go((stage.order-1+n+20)%20,playing)}
 function route(path,src,m=0){track=path;source=src;len=[0];for(let i=1;i<path.length;i++)len.push(len[i-1]+dist(path[i],path[i-1]));total=len.at(-1);at=Math.min(m,total);bearing=heading()}
 function pos(m=at){let i=1;while(i<len.length-1&&len[i]<m)i++;let t=Math.max(0,Math.min(1,(m-len[i-1])/(len[i]-len[i-1]||1)));return track[i].map((x,k)=>track[i-1][k]*(1-t)+x*t)}
 function heading(){let a=pos(at-75),b=pos(at+160);return Math.atan2((b[0]-a[0])*.51,b[1]-a[1])*180/Math.PI}
-function go(i,play=false,m=0){closePane();stage=S[i];flying=true;playing=play;document.body.classList.add('flying');window.scrollTo(0,0);route(stage.real||stage.path,stage.real?'OSM':'SAT',m);nearby=places(stage);zoom=play?15.3:overview();controls();url();initMap();paint(true);last=performance.now();cancelAnimationFrame(frame);frame=requestAnimationFrame(tick);loadOSM(stage);wiki(stage);loadPhotos(stage);updatePins()}
+function go(i,play=false,m=0){closePane();stage=S[i];flying=true;playing=play;document.body.classList.add('flying');window.scrollTo(0,0);route(stage.real||stage.path,stage.real?'OSM':'SAT',m);nearby=places(stage);zoom=play||m>0?15.3:overview();controls();url();initMap();paint(true);last=performance.now();cancelAnimationFrame(frame);frame=requestAnimationFrame(tick);loadOSM(stage);wiki(stage);loadPhotos(stage);updatePins()}
 function overview(){let d=Math.max(...track.map(p=>dist(p,[stage.lon,stage.lat])));return Math.max(10,Math.min(15,Math.log2(39500*Math.min(innerWidth,innerHeight)/(d*3))))}
-function toggle(){if(!flying)return;if(at>=total)at=0;playing=!playing;if(playing){zoom=Math.max(zoom,15);last=performance.now()}else url();update()}
+function toggle(){if(!flying)return;if(at>=total)at=0;playing=!playing;if(playing){if(!north)zoom=Math.max(zoom,15);last=performance.now()}else url();update()}
 function seek(t){at=t*total;bearing=heading();paint();update();near(true);url()}
 function tick(now){if(!flying)return;let dt=Math.min(.09,(now-last)/1000);last=now;if(playing&&!document.hidden){at=Math.min(total,at+dt*speed*55);bearing+=((heading()-bearing+5400+180)%360-180)*dt*1.1;if(at>=total){playing=false;url()}paint();update();near()}frame=requestAnimationFrame(tick)}
 let prevNear='',nextNear=0
 function near(force=false){if(!force&&performance.now()<nextNear)return;nextNear=performance.now()+450;let a=pos();if(playing&&(!atlas().retryAt||Date.now()>atlas().retryAt)&&(!atlas().center||dist(a,atlas().center)>800)){atlas().retryAt=Date.now()+14000;loadPhotos(stage,true)}let pick=choosePicture(a);if(pick>=0){if(force||prevNear!=="photo"+pick)showNearbyPhoto(pick);return}let v=nearby.filter(p=>p.c!='toilet').sort((x,y)=>dist(a,x.a)-dist(a,y.a)),p=v.find(x=>x.credit&&dist(x.a,a)<240)||v.find(x=>x.im&&dist(x.a,a)<300)||v[0];if(!p)return;if(force||prevNear!==p.id){prevNear=p.id;$('.near').innerHTML='<small>'+stage.title+' · <span id="metres"></span></small>'+btn("detail('"+p.id+"')",photo(p)+'<b>'+esc(nm(p))+'</b>','plain')+(p.im?'<div>'+credit(p.im,p.credit)+'</div>':'');hydrate()}$('#metres').textContent=Math.round(dist(p.a,a))+' m'}
-function draw(){let c=$('#fallback'),w=c.width=innerWidth,h=c.height=innerHeight,g=c.getContext('2d'),a=pos(),k=2**zoom/39500,theta=three?-bearing*Math.PI/180:0
+function draw(){let c=$('#fallback'),w=c.width=innerWidth,h=c.height=innerHeight,g=c.getContext('2d'),a=pos(),k=2**zoom/39500,theta=-cameraBearing()*Math.PI/180
 function xy(p){let x=(p[0]-a[0])*57000*k,y=(p[1]-a[1])*111195*k,l=x*Math.cos(theta)+y*Math.sin(theta),v=y*Math.cos(theta)-x*Math.sin(theta),f=three?Math.max(.15,1+v/h):1;return [w/2+l/f,h*.51-v*(three?.59:1)/f]}
 g.fillStyle='#092b39';g.fillRect(0,0,w,h);g.lineWidth=1;g.strokeStyle='#174452';for(let i=0;i<Math.max(w,h);i+=55){g.beginPath();g.moveTo(i,0);g.lineTo(i,h);g.moveTo(0,i);g.lineTo(w,i);g.stroke()}for(let f of DB.res.features){for(let poly of f.geometry.type=='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates){if(!poly[0].some(p=>dist(p,a)<6500))continue;g.beginPath();for(let ring of poly){g.moveTo(...xy(ring[0]));for(let v of ring)g.lineTo(...xy(v));g.closePath()}g.fillStyle='#13514c';g.fill('evenodd');g.strokeStyle='#217167';g.stroke()}}g.beginPath();track.forEach(p=>g.lineTo(...xy(p)));g.strokeStyle='#d7ff70';g.lineWidth=4;g.stroke();for(let p of nearby){g.beginPath();g.arc(...xy(p.a),4,0,7);g.fillStyle='#73daff';g.fill()}if(photoPins)for(let p of atlas().items){if(p.a&&p.src){g.fillStyle='#ffaf53';g.beginPath();g.arc(...xy(p.a),6,0,7);g.fill()}}g.fillStyle='white';g.beginPath();g.arc(...xy(a),9,0,7);g.fill();g.fillText(T('Trail · green = protected areas · satellite offline','Spår · grönt = skyddad natur · satellitkarta saknas'),15,h-175)}
-function paint(reset=false){if(!map||!base)draw();if(!map)return;if(reset&&map.getSource('trail'))layers();let a=pos();if(map.getSource('cursor'))map.getSource('cursor').setData(point(a));map.jumpTo({center:reset&&!playing&&!at?[stage.lon,stage.lat]:a,zoom,pitch:three?62:0,bearing:three?bearing:0})}
+function paint(reset=false){if(!map||!base)draw();if(!map)return;if(reset&&map.getSource('trail'))layers();let a=pos();if(map.getSource('cursor'))map.getSource('cursor').setData(point(a));map.jumpTo({center:reset&&!playing&&!at?[stage.lon,stage.lat]:a,zoom,pitch:three?62:0,bearing:cameraBearing()})}
 const point=(coordinates,properties={})=>({type:'Feature',properties,geometry:{type:'Point',coordinates}})
 function layers(){let line={type:'Feature',properties:{},geometry:{type:'LineString',coordinates:track}},pts={type:'FeatureCollection',features:nearby.map(x=>point(x.a,{id:x.id}))};if(map.getSource('trail')){map.getSource('trail').setData(line);map.getSource('poi').setData(pts);return}
 for(let [id,data] of Object.entries({trail:line,poi:pts,cursor:point(pos())}))map.addSource(id,{type:'geojson',data})
@@ -51,6 +78,6 @@ map.on('click','poi',ev=>detail(ev.features[0].properties.id))}
 let started=false
 function initMap(){if(started)return;started=true;let script=document.createElement('script'),root='https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.';script.src=root+'js';document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="'+root+'css">');script.onload=()=>{try{map=new maplibregl.Map({container:'map',center:pos(),zoom,attributionControl:false,style:{version:8,sources:{sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18},dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:14}},layers:[{id:'sea',type:'background',paint:{'background-color':'#073348'}},{id:'aerial',source:'sat',type:'raster',paint:{'raster-saturation':.23}}]}})
 map.on('sourcedata',v=>{if(v.sourceId=='sat'&&(v.tile?.state=='loaded'||v.sourceDataType=='content'&&v.tile)){base=true;$('#fallback').hidden=true}})
-map.on('style.load',()=>{layers();updatePins();paint(true);map.setTerrain({source:'dem',exaggeration:1.45})});map.on('zoomend',()=>zoom=map.getZoom());map.on('dragstart',()=>{if(playing)toggle()})}catch(err){map=null;draw()}};document.head.append(script)}
+map.on('rotate',needle);map.on('style.load',()=>{if(flying)syncCompass();layers();updatePins();paint(true);map.setTerrain({source:'dem',exaggeration:1.45})});map.on('zoomend',()=>zoom=map.getZoom());map.on('dragstart',()=>{if(playing)toggle()})}catch(err){map=null;draw()}};document.head.append(script)}
 addEventListener('keydown',v=>{if(v.key=='Escape')closePane();if(v.code=='Space'&&v.target===document.body&&flying){v.preventDefault();toggle()}})
 addEventListener('resize',()=>{if(flying&&!base)draw()})
