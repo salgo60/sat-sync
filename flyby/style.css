@@ -72,3 +72,6 @@ aside>.between:first-child h2{min-width:0;overflow-wrap:anywhere;line-height:1.1
 
 /* Grillplatser.nu layer — gold marker and legend. */
 .gold{--dot:#ffda65}.grillChip:before,.layerRow.gold:before{content:'♨';display:inline-grid;place-items:center;font:bold 10px sans-serif;color:#14232d;flex-shrink:0}.grillChip[aria-pressed=false]:before,.layerRow.gold[aria-pressed=false]:before{color:#ffda65}#grillLayerInfo details{margin:6px 0 12px}#grillLayerInfo .listItem{white-space:normal;text-align:left} @media(max-width:950px){#layerBar .grillChip{display:none}}
+
+/* Mapillary layer: dark green linked features, mint green verified panoramas. */
+.mapiGreen{--dot:#21c980}.mapiChip:before,.layerRow.mapiGreen:before{content:'M';display:inline-grid;place-items:center;font:bold 10px sans-serif;color:#14232d;flex-shrink:0}.mapiChip[aria-pressed=false]:before,.layerRow.mapiGreen[aria-pressed=false]:before{color:#21c980}.mapiKey{display:inline-block;width:10px;height:10px;background:#21c980;border-radius:50%;border:1px solid #163b2b}.mapiKey.pano{background:#a2ffb5}#mapiLayerInfo details{margin:6px 0 12px}#mapiLayerInfo .listItem{white-space:normal;text-align:left}.mapiForm{display:grid;gap:8px}.mapiForm label{font-size:.85em}.mapiForm input{min-width:0;width:100%;box-sizing:border-box}@media(max-width:1100px){#layerBar .mapiChip{display:none}}

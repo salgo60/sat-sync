@@ -1,0 +1,223 @@
+// Mapillary image references from Wiki­data (CC0) and OpenStreetMap (ODbL).
+// A referenced feature's location is not a camera location. Only Graph API
+// results with is_pano=true are represented as confirmed 360° photographs.
+const MAPI_RADIUS=500, MAPI_LIMIT=2000, MAPI_LIST_LIMIT=100
+const mapiApp='https://www.mapillary.com/app/'
+const mapiId=v=>typeof v==='string'&&/^[0-9]{1,25}$/.test(v)
+const mapiQ=v=>/^Q[1-9]\d*$/.test(v||'')
+let mapiUnresolved=false
+let mapiPending=mapiId(params.get('mapillaryid'))?params.get('mapillaryid'):''
+let mapiOn=params.get('mapillary')==='1'||!!mapiPending,mapiSelected=''
+const mapiState={osm:'idle',wd:'idle'},mapiGroups=new Map(),mapiSearch=new Map()
+let mapiPlaces=[]
+const mapiImage=id=>mapiApp+'?focus=photo&pKey='+e(id)
+const mapiCoverage=s=>mapiApp+'?lat='+s.lat+'&lng='+s.lon+'&z=15'
+function mapiNear(a){
+ // Reuse the same 500 m point-to-trail-line test as Grillplatser.nu.
+ return grillNear(a)
+}
+function mapiGroup(id){
+ if(!mapiId(id))return null
+ if(!mapiGroups.has(id))mapiGroups.set(id,{id,refs:new Map(),camera:null})
+ return mapiGroups.get(id)
+}
+function mapiRef(id,r){
+ const g=mapiGroup(id);if(!g)return
+ const k=r.source+'/'+r.ref+'/'+(r.a?r.a.join(','):'')
+ g.refs.set(k,r)
+}
+function mapiOSM(elements){
+ for(const el of elements){
+  const t=el.tags||{},a=el.type==='node'?[el.lon,el.lat]:[el.center?.lon,el.center?.lat]
+  if(!['node','way','relation'].includes(el.type)||!Number.isSafeInteger(el.id))continue
+  for(const id of String(t.mapillary||'').split(';').map(x=>x.trim())){
+   mapiRef(id,{source:'OSM',ref:el.type+'/'+el.id,name:t.name||t['name:sv']||'',a:validWikiCoords(a)?a:null,q:mapiQ(t.wikidata)?t.wikidata:null})
+  }
+ }
+}
+function mapiWD(rows){
+ for(const b of rows){
+  const q=b.item?.value?.split('/').pop(),id=b.id?.value
+  if(!mapiId(id)||!mapiQ(q))continue
+  let a=wikiCoords(b.coord?.value)
+  if(!a){
+   const same=[...P,...O].filter(p=>p.q===q&&validWikiCoords(p.a))
+   if(same.length&&same.every(p=>dist(p.a,same[0].a)<25))a=same[0].a
+  }
+  mapiRef(id,{source:'Wikidata',ref:q,a,name:b.label?.value||'',q})
+ }
+}
+function mapiReconcile(){
+ const rows=[]
+ for(const g of mapiGroups.values()){
+  const refs=[...g.refs.values()]
+  const anchors=refs.filter(r=>r.a).map(r=>({...r,near:mapiNear(r.a)})).filter(r=>r.near)
+  // Prefer a real camera coordinate when discovered, otherwise a source feature.
+  anchors.sort((a,b)=>(a.source==='OSM'?0:1)-(b.source==='OSM'?0:1)||a.near.d-b.near.d||a.ref.localeCompare(b.ref))
+  const cam=g.camera,cn=cam&&mapiNear(cam.a)
+  const anchor=anchors[0],near=cn||anchor?.near,a=cn?cam.a:anchor?.a
+  if(!near||!a)continue
+  const gap=Math.max(0,...anchors.map(x=>dist(x.a,a)))
+  rows.push({...g,refs,anchor,a,stage:near.stage,d:near.d,cameraPosition:!!cn,gap,
+    name:anchor?.name||refs.find(r=>r.name)?.name||'Mapillary '+g.id})
+ }
+ mapiPlaces=rows.sort((a,b)=>a.stage.order-b.stage.order||a.d-b.d||a.id.localeCompare(b.id))
+}
+function mapiStatus(){
+ const states=Object.values(mapiState),n=mapiPlaces.length,panos=mapiPlaces.filter(p=>p.cameraPosition&&p.camera?.pano===true).length
+ return n.toLocaleString(locale())+' '+T('Mapillary images','Mapillary-bilder')+(panos?' · '+panos+' 360°':'')+
+ (states.includes('loading')?' · '+T('Loading…','Läser in…'):'')+(states.includes('error')?' · '+T('Partial results','Delresultat'):'')
+}
+function mapiLabel(){return 'Mapillary · '+mapiPlaces.length.toLocaleString(locale())}
+function mapiStateMark(k){return {done:'✓',error:'!',loading:'…',idle:'–'}[mapiState[k]]}
+function mapiSearchStatus(){
+ const st=mapiSearch.get(stage.slug)
+ if(!st)return ''
+ if(st.state==='loading')return T('Searching for 360° images…','Söker efter 360°-bilder…')
+ if(st.state==='error')return T('Mapillary API unavailable. Check your client token and try again.','Mapillary API otillgängligt. Kontrollera klienttoken och försök igen.')
+ return st.count+' '+T('confirmed 360° images within 500 m','verifierade 360°-bilder inom 500 m')+(st.partial?' · '+T('Partial results','Delresultat'):'')
+}
+function mapiLayerUI(){
+ const badge=panel.querySelector('[data-mapi-layer-label]');if(badge)badge.textContent=mapiLabel()
+ const el=$('#mapiLayerInfo');if(!el)return
+ if(!mapiOn){el.innerHTML='';return}
+ // Do not discard a token someone is currently typing when another source finishes.
+ const input=el.querySelector('input[name=mapiToken]')
+ const typing=input===document.activeElement&&input?.value
+ if(typing)return
+ const opened=el.querySelector('details')?.open
+ const local=mapiPlaces.filter(p=>p.stage.slug===stage.slug),shown=local.slice(0,MAPI_LIST_LIMIT)
+ const other=mapiPlaces.filter(p=>p.stage.slug!==stage.slug)
+ const unresolved=mapiUnresolved&&mapiPending?'<p>'+link(mapiImage(mapiPending),T('Open shared Mapillary image','Öppna delad Mapillary-bild'))+' · '+esc(T('Position not found in linked sources.','Position saknas i de länkade källorna.'))+'</p>':''
+ el.innerHTML='<p class="fine">'+esc(mapiStatus())+'<br>'+link(wd+'Property:P1947','Wikidata · P1947')+' '+mapiStateMark('wd')+' · '+link('https://taginfo.openstreetmap.org/keys/mapillary','OSM · mapillary')+' '+mapiStateMark('osm')+(Object.values(mapiState).includes('error')?' · '+btn('startMapillary(true)',T('Retry','Försök igen'),'plain'):'')+'</p>'+
+ '<p class="fine">'+esc(T('Within 500 m of the trail line. Linked feature coordinates do not identify the camera position.','Inom 500 m från ledlinjen. Länkade objektkoordinater är inte kamerapositioner.'))+'</p>'+
+ '<p>'+link(mapiCoverage(stage),T('Explore Mapillary coverage on','Utforska Mapillarys täckning på')+' '+stage.title)+'</p>'+unresolved+
+ '<p class="fine"><span class="mapiKey"></span> '+esc(T('Linked image','Länkad bild'))+' · <span class="mapiKey pano"></span> '+esc(T('Confirmed panorama','Verifierat panorama'))+'</p>'+
+ '<details '+(opened?'open':'')+'><summary>'+esc(stage.title)+' · '+local.length+' '+T('Mapillary images','Mapillary-bilder')+'</summary>'+
+ shown.map(p=>btn("openMapillary('"+p.id+"',true)",(p.cameraPosition?'360° · ':'')+esc(p.name)+' · '+Math.round(p.d)+' m','listItem')).join('')+
+ (local.length>shown.length?'<p class="fine">'+esc(T('Showing first 100; all are on the map.','Visar de första 100; alla finns på kartan.'))+'</p>':'')+
+ '</details>'+
+ (other.length?'<details><summary>'+T('Other stages','Övriga etapper')+' ('+other.length+')</summary>'+S.filter(s=>s!==stage).map(s=>{const n=other.filter(p=>p.stage===s).length;return n?btn('go('+(s.order-1)+');layerList()',esc(s.title)+' · '+n,'listItem'):''}).join('')+'</details>':'')+
+ '<div class="item"><h3>360° · '+esc(stage.title)+'</h3><p class="fine">'+esc(T('Search the Mapillary API for confirmed panoramic images on this stage. A Mapillary client access token is required; it is sent only to Mapillary and not saved.','Sök verifierade panoramabilder på aktuell etapp via Mapillarys API. En Mapillary-klienttoken krävs; den skickas endast till Mapillary och sparas inte.'))+'</p>'+
+ '<form class="mapiForm" onsubmit="event.preventDefault();searchMapillary360(this.elements.mapiToken.value);this.reset()"><label for="mapiToken">'+esc(T('Client access token','Klienttoken'))+'</label><input id="mapiToken" name="mapiToken" type="password" autocomplete="off" required placeholder="Mapillary client token"><button class="primary" type="submit" '+(mapiSearch.get(stage.slug)?.state==='loading'?'disabled':'')+'>'+T('Find 360° images','Hitta 360°-bilder')+'</button></form>'+
+ '<p class="fine">'+esc(mapiSearchStatus())+' · '+link('https://www.mapillary.com/developer/api-documentation/',T('Mapillary API documentation','Mapillary API-dokumentation'))+'</p></div>'
+}
+function mapiRefresh(){
+ mapiReconcile();redrawMapillary()
+ if(mapiOn&&mapiPending&&mapiPlaces.some(p=>p.id===mapiPending)){
+  const id=mapiPending;mapiPending='';mapiUnresolved=false;openMapillary(id,true)
+ }else if(mapiOn&&mapiPending&&!mapiUnresolved&&Object.values(mapiState).every(s=>s==='done'||s==='error')){mapiUnresolved=true;if(!mode)layerList(true);else mapiLayerUI()}
+ if(mapiOn&&mode==='mapillary'&&mapiSelected&&mapiPlaces.some(p=>p.id===mapiSelected))openMapillary(mapiSelected)
+}
+function mapiBounds(){
+ return [Math.min(...grillStageBounds.map(b=>b.minX))-.02,Math.min(...grillStageBounds.map(b=>b.minY))-.01,Math.max(...grillStageBounds.map(b=>b.maxX))+.02,Math.max(...grillStageBounds.map(b=>b.maxY))+.01]
+}
+async function loadMapillaryRefs(k){
+ mapiState[k]='loading';redrawMapillary()
+ try{
+  const [w,s,east,n]=mapiBounds()
+  if(k==='osm'){
+   const q='[out:json][timeout:25];nwr["mapillary"]('+[s,w,n,east].map(x=>x.toFixed(5)).join(',')+');out center;'
+   const r=await get('https://overpass-api.de/api/interpreter?data='+e(q)).catch(()=>get('https://overpass.kumi.systems/api/interpreter?data='+e(q)))
+   if(!Array.isArray(r.elements)||r.remark)throw Error('Incomplete Overpass response')
+   mapiOSM(r.elements)
+  }else{
+   // Query geographic coordinates and SAT-linked items (including those lacking P625).
+   const q='SELECT DISTINCT ?item ?id ?coord ?label WHERE { { SERVICE wikibase:box { ?item wdt:P625 ?coord . bd:serviceParam wikibase:cornerSouthWest "Point('+w+' '+s+')"^^geo:wktLiteral ; wikibase:cornerNorthEast "Point('+east+' '+n+')"^^geo:wktLiteral . } ?item wdt:P1947 ?id . } UNION { ?item wdt:P14545 ?sat ; wdt:P1947 ?id . OPTIONAL{?item wdt:P625 ?coord} } OPTIONAL{?item rdfs:label ?label FILTER(LANG(?label)="sv")} }'
+   const r=await sparql(q)
+   if(!Array.isArray(r.results?.bindings))throw Error('Missing WD bindings')
+   mapiWD(r.results.bindings)
+  }
+  mapiState[k]='done'
+ }catch{mapiState[k]='error'}finally{mapiRefresh()}
+}
+function startMapillary(retry=false){
+ if(!mapiOn)return
+ for(const k of ['osm','wd'])if(mapiState[k]==='idle'||mapiState[k]==='error'&&retry)loadMapillaryRefs(k)
+ redrawMapillary()
+}
+function toggleMapillary(){
+ mapiOn=!mapiOn
+ if(!mapiOn){mapiPending='';mapiUnresolved=false;if(mode==='mapillary')closePane()}
+ redrawMapillary();url();if(mode==='layers')layerList()
+ if(mapiOn)startMapillary(true)
+}
+// Each bbox is below the Mapillary API's 0.01 square degree limit.
+// Search only the explicitly chosen stage; request only panoramic images.
+function mapiBoxes(s){
+ const b=grillStageBounds.find(b=>b.s===s)
+ if(!b)return []
+ const xPad=MAPI_RADIUS/(111195*Math.cos(s.lat*Math.PI/180)),yPad=MAPI_RADIUS/111195
+ const w=b.minX-xPad,east=b.maxX+xPad,south=b.minY-yPad,n=b.maxY+yPad,boxes=[]
+ for(let x=w;x<east;x+=.07)for(let y=south;y<n;y+=.07)boxes.push([x,y,Math.min(east,x+.07),Math.min(n,y+.07)].map(v=>v.toFixed(6)))
+ return boxes
+}
+async function searchMapillary360(token){
+ token=String(token||'').trim();if(!token)return
+ const section=stage,key=section.slug
+ if(mapiSearch.get(key)?.state==='loading')return
+ mapiSearch.set(key,{state:'loading'});mapiLayerUI()
+ const ids=new Set(),boxes=mapiBoxes(section);let failures=0,partial=false
+ for(const b of boxes){
+  try{
+   const q=new URLSearchParams({bbox:b.join(','),fields:'id,geometry,computed_geometry,is_pano,captured_at',is_pano:'true',limit:String(MAPI_LIMIT)})
+   const r=await fetch('https://graph.mapillary.com/images?'+q,{headers:{Authorization:'OAuth '+token},signal:AbortSignal.timeout(20000),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
+   if(!r.ok)throw Error('Mapillary API')
+   const result=await r.json();if(!Array.isArray(result.data))throw Error('Mapillary data')
+   if(result.data.length>=MAPI_LIMIT||result.paging?.next)partial=true
+   for(const p of result.data){
+    const id=typeof p.id==='string'?p.id:Number.isSafeInteger(p.id)?String(p.id):''
+    const a=p.computed_geometry?.coordinates||p.geometry?.coordinates
+    if(!mapiId(id)||p.is_pano!==true||!validWikiCoords(a))continue
+    const near=mapiNear(a);if(!near||near.stage!==section)continue
+    const g=mapiGroup(id);g.camera={a,pano:true,captured:Number.isFinite(p.captured_at)?p.captured_at:null,source:p.computed_geometry?'Mapillary computed_geometry':'Mapillary geometry'}
+    ids.add(id)
+   }
+  }catch{failures++}
+  if(boxes.length>1)await delay(400)
+ }
+ mapiSearch.set(key,{state:failures===boxes.length?'error':'done',count:ids.size,partial:partial||failures>0})
+ mapiRefresh()
+}
+function openMapillary(id,focus=false){
+ const p=mapiPlaces.find(x=>x.id===id);if(!p)return
+ if(playing)toggle()
+ mapiOn=true;mapiSelected=id;mapiPending='';mapiUnresolved=false;wikiSelected='';wikiPending='';grillSelected='';grillPending='';selected='';mode='mapillary';panel.hidden=false;markWay();url()
+ const refs=p.refs.map(r=>'<p>'+link(r.source==='OSM'?osm+r.ref:wd+r.ref,r.source+' '+r.ref)+(r.name?' · '+esc(r.name):'')+'</p>').join('')
+ const camera=p.cameraPosition
+ box(esc(p.name),btn('layerList()','← '+T('Layers','Lager'))+
+ '<p class="fine">'+esc(p.stage.title)+' · '+Math.round(p.d)+' m '+esc(T('from the trail','från leden'))+' · '+esc(T('Straight-line distance','Fågelvägen'))+'</p>'+
+ '<p>'+link(mapiImage(id),camera?'360° · '+T('View in Mapillary','Visa i Mapillary'):T('Open image in Mapillary','Öppna bilden i Mapillary'))+'</p>'+
+ '<p class="fine">'+esc(camera?T('Confirmed panorama · camera position','Verifierat panorama · kameraposition'):T('Linked image · panorama status unknown; marker shows the linked feature, not the camera.','Länkad bild · 360°-status okänd; markören visar det länkade objektet, inte kameran.'))+'</p>'+
+ '<p class="fine">'+esc(T('Coordinate source','Koordinatkälla'))+': '+esc(camera?p.camera.source:p.anchor?.source||'')+' · '+p.a[1].toFixed(5)+', '+p.a[0].toFixed(5)+'</p>'+
+ (camera&&p.camera.captured?'<p class="fine">'+esc(T('Captured','Fotograferad'))+': '+esc(new Date(p.camera.captured).toLocaleDateString(locale()))+'</p>':'')+
+ (p.gap>100?'<p class="licenseNote">'+esc(T('Linked source positions differ by up to','Länkade källpositioner skiljer sig med upp till'))+' '+Math.round(p.gap)+' m</p>':'')+
+ '<div class="item">'+refs+link(wd+'Property:P1947','P1947')+' · '+link('https://wiki.openstreetmap.org/wiki/Key:mapillary','mapillary')+'</div>'+
+ '<p>'+link(mapiCoverage(p.stage),T('Explore local imagery','Utforska närliggande bilder'))+'</p><p class="fine">'+esc(T('Photos, authors and usage rights are displayed in Mapillary.','Bilder, upphovspersoner och användningsvillkor visas i Mapillary.'))+'</p>'+
+ '<div class="row">'+btn("focusMapillary('"+id+"')",ic('pin')+T('Nearest trail point','Närmaste ledpunkt'),'primary')+btn('share()',ic('share')+' URL')+'</div>')
+ if(focus)focusFeature(p.a)
+}
+function focusMapillary(id){
+ const p=mapiPlaces.find(x=>x.id===id);if(!p)return
+ go(p.stage.order-1);const j=track.reduce((k,v,i)=>dist(v,p.a)<dist(track[k],p.a)?i:k,0);zoom=16;seek(len[j]/total);openMapillary(id)
+}
+function redrawMapillary(){
+ layerUI();mapiLayerUI();if(flying&&!base)draw()
+ if(!map?.getSource('cursor'))return
+ const data={type:'FeatureCollection',features:mapiOn?mapiPlaces.map(p=>point(p.a,{id:p.id,pano:p.cameraPosition?1:0})):[]}
+ if(map.getSource('mapi-points'))map.getSource('mapi-points').setData(data)
+ else map.addSource('mapi-points',{type:'geojson',data})
+ if(!map.getLayer('mapi-points')){
+  map.addLayer({id:'mapi-points',type:'circle',source:'mapi-points',paint:{'circle-color':['case',['==',['get','pano'],1],'#a2ffb5','#21c980'],'circle-stroke-color':'#163b2b','circle-stroke-width':2,'circle-radius':['interpolate',['linear'],['zoom'],8,3,14,6,18,8]}})
+  map.on('mouseenter','mapi-points',()=>map.getCanvas().style.cursor='pointer')
+  map.on('mouseleave','mapi-points',()=>map.getCanvas().style.cursor='')
+ }
+}
+function mapillaryHit(ev){return mapiOn&&map?.getLayer('mapi-points')?map.queryRenderedFeatures(ev.point,{layers:['mapi-points']})[0]:null}
+function canvasMapillary(g,xy){
+ if(!mapiOn)return
+ for(const p of mapiPlaces){let [x,y]=xy(p.a);if(x<0||y<0||x>innerWidth||y>innerHeight)continue
+  g.save();g.beginPath();g.arc(x,y,p.cameraPosition?8:6,0,Math.PI*2);g.fillStyle=p.cameraPosition?'#a2ffb5':'#21c980';g.fill();g.strokeStyle='#163b2b';g.lineWidth=2;g.stroke();g.restore()
+  canvasHits.push({x,y,cb:()=>openMapillary(p.id)})
+ }
+}
