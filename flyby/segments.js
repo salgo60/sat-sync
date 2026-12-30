@@ -179,7 +179,7 @@ function openAccess(i,focus=false){
 }
 function markWay(){if(map?.getLayer('selected-way'))map.setFilter('selected-way',['==',['get','way'],mode==='segment'?activeWay:-1])}
 function redrawSegments(){
- layerUI();geometryStatus();refreshCharacters()
+ layerUI();geometryStatus();refreshCharacters();mapiSnapshot()
  if(mode==='segment'&&$('#wayInfo')){let info=$('#wayInfo'),expanded=info.querySelector('.rawTags')?.open;info.innerHTML=wayInfo(activeWay);if(expanded&&info.querySelector('.rawTags'))info.querySelector('.rawTags').open=true}
  if(flying&&!base)draw()
  if(!map?.getSource('cursor'))return

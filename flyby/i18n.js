@@ -1,11 +1,13 @@
-// SAT FlyBy v1.4.0 — local UI translations, no external translation service.
+// SAT FlyBy v1.4.1 — local UI translations, no external translation service.
 // English keys are the existing source strings; Swedish stays in T() call sites.
 // Values below use this order: de, fr, fi, no (Bokmål), nl, zh (Simplified).
-const FLYBY_VERSION='1.4.0'
+const FLYBY_VERSION='1.4.1'
 const RELEASE_NOTES='https://github.com/salgo60/Stockholm_Archipelago_Trail/issues/535'
 const LANGS={en:{name:'English',locale:'en-GB',wiki:'en'},sv:{name:'Svenska',locale:'sv-SE',wiki:'sv'},de:{name:'Deutsch',locale:'de-DE',wiki:'de'},fr:{name:'Français',locale:'fr-FR',wiki:'fr'},fi:{name:'Suomi',locale:'fi-FI',wiki:'fi'},no:{name:'Norsk bokmål',locale:'nb-NO',wiki:'no'},nl:{name:'Nederlands',locale:'nl-NL',wiki:'nl'},zh:{name:'简体中文',locale:'zh-CN',wiki:'zh'}}
 const LOCALE_COLUMNS=['de','fr','fi','no','nl','zh']
 const LANG_TEXT={
+"linked images from the local OSM tag snapshot":["verknüpfte Bilder aus dem lokalen OSM-Tag-Snapshot","images liées du snapshot local des tags OSM","linkitettyä kuvaa paikallisesta OSM-tunnistevedoksesta","lenkede bilder fra lokalt OSM-taggsnapshot","gekoppelde beelden uit lokale OSM-tagsnapshot","张来自本地 OSM 标签快照的关联图像"],
+"OSM tag snapshot · 29 Dec 2026":["OSM-Tag-Snapshot · 29. Dez. 2026","Snapshot OSM · 29 déc. 2026","OSM-tunnistevedos · 29.12.2026","OSM-taggsnapshot · 29. des. 2026","OSM-tagsnapshot · 29 dec. 2026","OSM 标签快照 · 2026-12-29"],
 "Mapillary images":["Mapillary-Bilder","images Mapillary","Mapillary-kuvaa","Mapillary-bilder","Mapillary-beelden","Mapillary 图像"],
 "Searching for 360° images…":["Suche nach 360°-Bildern…","Recherche d’images à 360°…","Etsitään 360°-kuvia…","Søker etter 360°-bilder…","Zoekt naar 360°-beelden…","正在搜索 360° 图像…"],
 "Mapillary API unavailable. Check your client token and try again.":["Mapillary-API nicht verfügbar. Client-Token prüfen und erneut versuchen.","API Mapillary indisponible. Vérifiez le jeton client et réessayez.","Mapillary-rajapinta ei ole käytettävissä. Tarkista asiakastunnus ja yritä uudelleen.","Mapillary-API utilgjengelig. Sjekk klienttokenet og prøv igjen.","Mapillary-API niet beschikbaar. Controleer het clienttoken en probeer opnieuw.","Mapillary API 不可用。请检查客户端令牌并重试。"],
