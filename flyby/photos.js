@@ -23,7 +23,7 @@ function acceptPage(x,page,onlyGeo=false){
  let author=clean(m.Artist?.value),license=m.LicenseShortName?.value,lic=m.LicenseUrl?.value
  let d=atlas(x),p=d.items.find(v=>v.file===file)
  if(!p&&(!onlyGeo||!a||!x.path.some(v=>dist(v,a)<150)))return
- if(!ii?.thumburl||!author||!license||!/^https:\/\/upload\.wikimedia\.org\//.test(ii.thumburl))return
+ if(!ii?.thumburl||!author||!license||!/^https:\/\/(?:upload|thumb)\.wikimedia\.org\//.test(ii.thumburl))return
  if(!p){p={file,ways:[]};d.items.push(p)}
  Object.assign(p,{a:a||p.a,author,license,lic:/^https?:\/\//.test(lic)?lic:p.lic,src:p.src||ii.thumburl})
 }
@@ -55,7 +55,7 @@ async function loadPhotos(x,extra=false){
 }
 function refreshPictures(x){
  if(stage!==x)return
- if(mode==='segment'&&$('#wayImage')){let p=atlas(x).items.find(v=>v.ways.includes(activeWay));if(p)$('#wayImage').innerHTML=viewImage(p)+attribution(p)}
+ if(mode==='segment'&&$('#wayImage')){let p=atlas(x).items.find(v=>v.ways.includes(activeWay));$('#wayImage').innerHTML=wayPhoto(activeWay,p)}
  updatePins()
  if(mode=='gallery')renderPhotos();if(flying&&!playing&&!mode)near(true)
 }

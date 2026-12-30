@@ -77,14 +77,79 @@ function geometryStatus(){
 }
 function wayButton(id){let w=wayTags[id];return btn('openWay('+id+',true)',(w.wheelchair==='yes'?'♿ ':'')+esc(stageFor(id)?.title)+' · '+id+' · '+esc(w.surface||w.highway||'–'),'listItem')}
 function fullExtent(){closePane();if(map)map.fitBounds([[17.83,58.71],[19.17,59.88]],{bearing:0,pitch:0,padding:{top:105,left:40,right:50,bottom:200},duration:850})}
-const highlights={wheelchair:['Wheelchair','Rullstol'],width:['Width','Bredd'],surface:['Surface','Underlag'],smoothness:['Smoothness','Jämnhet'],highway:['Way type','Vägtyp'],foot:['On foot','Till fots'],tracktype:['Track grade','Vägstandard'],sac_scale:['Difficulty','Svårighetsgrad'],trail_visibility:['Visibility','Synlighet'],trailblazed:['Markering','Ledmarkering']}
-function tagTable(t){
- let rows=[...Object.keys(highlights),...Object.keys(t).filter(k=>!highlights[k])].filter(k=>t[k]!==undefined)
- return '<dl class="osmTags">'+rows.map(k=>'<div><dt>'+esc(highlights[k]?T(...highlights[k]):k)+(highlights[k]?'<small>'+esc(k)+'</small>':'')+'</dt><dd>'+(/^https?:\/\//i.test(t[k])?link(t[k],t[k]):esc(t[k]))+'</dd></div>').join('')+'</dl>'
+// The OSM Wiki explains the tag; the photo illustrates the documented value, not this segment.
+// Sources are curated by exact value (never silently map ambiguous or misspelled tags to another value).
+const osmWiki='https://wiki.openstreetmap.org/wiki/'
+const highlights={wheelchair:['Wheelchair','Rullstol'],surface:['Surface','Underlag'],highway:['Way type','Vägtyp'],foot:['On foot','Till fots'],width:['Width','Bredd'],smoothness:['Smoothness','Jämnhet'],tracktype:['Track grade','Vägstandard'],sac_scale:['Difficulty','Svårighetsgrad'],trail_visibility:['Visibility','Synlighet'],trailblazed:['Trail marking','Ledmarkering']}
+const tagLabels={
+ wheelchair:{yes:['Wheelchair accessible','Rullstolstillgänglig'],no:['Not wheelchair accessible','Ej rullstolstillgänglig'],limited:['Limited accessibility','Begränsad tillgänglighet']},
+ surface:{compacted:['Compacted gravel','Packat grus'],gravel:['Gravel','Grus'],fine_gravel:['Fine gravel (loose)','Fint, löst grus'],asphalt:['Asphalt','Asfalt'],ground:['Natural ground','Naturligt markunderlag'],dirt:['Bare earth','Jord'],earth:['Earth','Jord'],unpaved:['Unpaved','Obelagt'],grass:['Grass','Gräs'],wood:['Wood','Trä'],rock:['Rock','Sten / berg'],bare_rock:['Bare rock','Berghäll'],sand:['Sand','Sand'],concrete:['Concrete','Betong'],cement:['Cement','Cement'],forest_floor:['Forest floor','Skogsmark'],pebblestone:['Pebbles','Rundad småsten'],unhewn_cobblestone:['Unhewn cobblestone','Obearbetad kullersten']},
+ highway:{path:['Path','Stig'],track:['Track','Enklare väg'],footway:['Footway','Gångväg'],service:['Service road','Serviceväg'],residential:['Residential road','Bostadsgata'],unclassified:['Minor road','Mindre väg'],tertiary:['Tertiary road','Tertiär väg'],secondary:['Secondary road','Sekundär väg'],steps:['Steps','Trappor']},
+ foot:{designated:['Designated for pedestrians','Avsedd för fotgängare'],yes:['Walking permitted','Gång tillåten'],permissive:['Walking permitted by owner','Gång tillåten av markägaren'],no:['Walking prohibited','Gång förbjuden']},
+ sac_scale:{hiking:['Hiking','Vandring'],mountain_hiking:['Mountain hiking','Bergsvandring'],demanding_mountain_hiking:['Demanding mountain hiking','Krävande bergsvandring']},
+ trail_visibility:{excellent:['Excellent','Utmärkt'],good:['Good','God'],intermediate:['Intermediate','Måttlig'],bad:['Bad','Dålig'],very_bad:['Very bad','Mycket dålig'],no:['Not visible','Inte synlig']},
+ trailblazed:{symbols:['Marked with symbols','Markerad med symboler'],poles:['Marked with poles','Markerad med stolpar'],yes:['Marked','Markerad'],no:['Not marked','Ej markerad']},
+ smoothness:{excellent:['Excellent','Utmärkt'],very_good:['Very good','Mycket god'],good:['Good','God'],intermediate:['Intermediate','Måttlig'],bad:['Bad','Dålig'],very_bad:['Very bad','Mycket dålig'],horrible:['Horrible','Mycket svår'],very_horrible:['Very horrible','Extremt svår'],impassable:['Impassable','Ofarbar']},
+ tracktype:{grade1:['Grade 1','Klass 1'],grade2:['Grade 2','Klass 2'],grade3:['Grade 3','Klass 3'],grade4:['Grade 4','Klass 4'],grade5:['Grade 5','Klass 5']}
+}
+// Exact OSM Wiki data-item images; filenames, creators and licences checked on the file pages.
+// Static lightweight thumbnails avoid per-segment API requests and remain cacheable.
+const tagExamples={
+ 'surface=compacted':['Compacted_forest_track_no1.jpg','0/06','960','Lukie.80','CC BY-SA 4.0','licenses/by-sa/4.0'],
+ 'surface=gravel':['Štěrková_cesta_u_Pláštíku.jpg','b/b5','330','ŠJů','CC BY-SA 3.0','licenses/by-sa/3.0'],
+ 'surface=fine_gravel':['Fine_gravel_path_in_Voltino,_Zagreb.jpg','c/ce','330','Mnalis','CC BY-SA 4.0','licenses/by-sa/4.0'],
+ 'surface=rock':['Cascade_canyon_trail_teton_20190713_095423_1.jpg','b/b2','330','G. Edward Johnson','CC BY 3.0','licenses/by/3.0'],
+ 'surface=ground':['Gfp-florida-big-shaols-state-park-forest-trail.jpg','c/c6','330','Yinan Chen','Public domain',null],
+ 'surface=grass':['Grass_path_on_field_20160719.jpg','f/f2','330','Santeri Viinamäki','CC BY-SA 4.0','licenses/by-sa/4.0'],
+ 'surface=wood':['Bridge-path-straight-wooden_(24029070260).jpg','8/85','330','www.Pixel.la Free Stock Photos','CC0','publicdomain/zero/1.0'],
+ 'trailblazed=symbols':['SAT_symbol_band.jpg','3/39','250','Salgo60','CC0','publicdomain/zero/1.0']
+}
+function wikiKey(k){return osmWiki+'Key:'+e(k)+'?uselang='+(sv?'sv':'en')}
+function wikiValue(k,v){
+ // The key page is authoritative for trailblazed, trail_visibility and sac_scale values.
+ if(['trailblazed','trail_visibility','sac_scale','smoothness','tracktype'].includes(k))return wikiKey(k)
+ return osmWiki+'Tag:'+e(k)+'='+e(v)+'?uselang='+(sv?'sv':'en')
+}
+function exampleImage(k,v){
+ let ex=tagExamples[k+'='+v];if(!ex)return ''
+ let [file,hash,size,author,license,lic]=ex,encoded=e(file),original=commons+'File:'+encoded
+ let src='https://thumb.wikimedia.org/wikipedia/commons/thumb/'+hash+'/'+encoded+'/'+size+'px-'+encoded
+ let satExample=k==='trailblazed'
+ let caption=satExample?T('SAT marking · example from Arholma','SAT-markering · exempel från Arholma'):T('Example · OSM Wiki (not this segment)','Exempel · OSM Wiki (inte segmentfoto)')
+ return '<figure class="tagExample"><a href="'+esc(original)+'" target="_blank" rel="noopener"><img src="'+esc(src)+'" loading="lazy" decoding="async" alt="'+esc(caption)+'" onerror="this.hidden=true"></a><figcaption>'+esc(caption)+'<span>'+link(original,author)+' · '+(lic?link('https://creativecommons.org/'+lic+'/',license):link(original,license))+'</span>'+(satExample?'<span>'+link(wd+'Q131318799#P18','Wikidata · P18')+'</span>':'')+'</figcaption></figure>'
+}
+function tagValue(k,v,examples){
+ let labels=Object.hasOwn(tagLabels,k)?tagLabels[k]:null, label=labels&&Object.hasOwn(labels,v)?labels[v]:null
+ if(label)return '<strong>'+esc(T(...label))+'</strong><span class="tagRaw">'+link(wikiValue(k,v),v)+'</span>'+(examples?exampleImage(k,v):'')
+ if(/^https?:\/\//i.test(v))return link(v,k==='image'?T('Open image source','Öppna bildkälla'):v)
+ return '<span class="tagUntranslated">'+esc(v)+'</span>'
+}
+function tagTable(t,{segment=false}={}){
+ let primary=Object.keys(highlights).filter(k=>t[k]!==undefined),other=Object.keys(t).filter(k=>!Object.hasOwn(highlights,k))
+ const makeRows=keys=>'<dl class="osmTags">'+keys.map(k=>'<div><dt>'+esc(highlights[k]?T(...highlights[k]):k)+(highlights[k]?'<small>'+link(wikiKey(k),k)+'</small>':'<small>'+link(wikiKey(k),'OSM Wiki')+'</small>')+'</dt><dd>'+tagValue(k,t[k],segment)+'</dd></div>').join('')+'</dl>'
+ if(!segment)return makeRows([...primary,...other])
+ return makeRows(primary)+(other.length?'<details class="rawTags"><summary>'+T('Additional OSM tags','Övriga OSM-taggar')+' ('+other.length+')</summary>'+makeRows(other)+'</details>':'')
+}
+// For raw CC0 OSM image tags, a thumbnail can be shown immediately while Commons metadata loads.
+// All other photographs require the existing verified Commons attribution.
+function linkedWayPreview(id,p){
+ let t=wayTags[id],raw=t?.image
+ if(!p?.file||!/^cc-?0$/i.test(t?.['image:license']||'')||!raw)return ''
+ let m=raw.match(/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/([0-9a-f]\/\w{2})\/([^/?#]+)$/i)
+ if(m)return 'https://thumb.wikimedia.org/wikipedia/commons/thumb/'+m[1]+'/'+m[2]+'/960px-'+m[2]
+ if(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/i.test(raw))return commons+'Special:FilePath/'+e(p.file.replaceAll(' ','_'))+'?width=500'
+ return ''
+}
+function wayPhoto(id,p){
+ if(!p)return wayTags[id]?.image?'<p class="fine">'+link(wayTags[id].image,T('Photo linked in OSM','Bild länkad i OSM'))+'</p>':''
+ let src=p.src||linkedWayPreview(id,p)
+ let preview=src?'<img loading="lazy" decoding="async" src="'+esc(src)+'" alt="'+esc(p.file)+'" onerror="this.hidden=true">':'<p class="fine">'+T('Preview unavailable · open the original','Förhandsvisning saknas · öppna originalet')+'</p>'
+ return '<section class="segmentPhoto"><h3>'+T('Photo linked to this segment in OSM','Foto länkat till segmentet i OSM')+'</h3>'+preview+attribution(p)+(!p.author&&src?'<p class="fine">'+T('CC0 according to the OSM tag · check the original file','CC0 enligt OSM-taggen · se originalfilen')+'</p>':'')+'</section>'
 }
 function wayInfo(id){
  let t=wayTags[id],seg=segmentMap.get(id)
- return '<div class="wayHead">'+link(osm+'way/'+id,'OSM way '+id)+(seg?' · '+Math.round(seg.length)+' m':'')+(t.wheelchair==='yes'?'<b>♿ wheelchair=yes</b>':'')+'</div>'+(seg?'<p class="fine">'+T('Midpoint','Mittpunkt')+' · '+link(osm+'?mlat='+seg.a[1]+'&mlon='+seg.a[0]+'#map=19/'+seg.a[1]+'/'+seg.a[0],seg.a[1].toFixed(6)+', '+seg.a[0].toFixed(6))+'</p>':'<p class="fine">'+T('Geometry unavailable','Geometri saknas för tillfället')+'</p>')+tagTable(t)+(t['image:license']==='CC-9'?'<p class="licenseNote">'+T('CC-9 is the raw OSM value. Check the original file on Commons for the licence.','CC-9 är råvärdet i OSM. Se originalfilen på Commons för bildens licens.')+'</p>':'')
+ let coords=seg?'#map=19/'+seg.a[1]+'/'+seg.a[0]:''
+ return '<div class="wayHead">'+link(osm+'way/'+id+coords,'OSM way '+id)+(seg?' · '+Math.round(seg.length)+' m':'')+(t.wheelchair==='yes'?'<b>♿ wheelchair=yes</b>':'')+'</div>'+(seg?'<p class="fine">'+T('Midpoint','Mittpunkt')+' · '+link(osm+'?mlat='+seg.a[1]+'&mlon='+seg.a[0]+coords,seg.a[1].toFixed(6)+', '+seg.a[0].toFixed(6))+'</p>':'<p class="fine">'+T('Geometry unavailable','Geometri saknas för tillfället')+'</p>')+tagTable(t,{segment:true})+(t['image:license']==='CC-9'?'<p class="licenseNote">'+T('CC-9 is the raw OSM value. Check the original file on Commons for the licence.','CC-9 är råvärdet i OSM. Se originalfilen på Commons för bildens licens.')+'</p>':'')
 }
 function relatedWays(p){
  let a=p.ways.filter(id=>wayTags[id])
@@ -98,7 +163,7 @@ function openWay(id,focus=false){
  if(!flying||stage!==x)go(x.order-1)
  activeWay=id;mode='segment';panel.hidden=false;selected='';url()
  let p=atlas(x).items.find(v=>v.ways.includes(id))
- box(x.title,btn('layerList()','← '+T('Layers','Lager'))+'<div id="wayImage">'+(p?viewImage(p)+attribution(p):'')+'</div><h3>'+T('Trail properties','Ledegenskaper')+'</h3><section id="wayInfo">'+wayInfo(id)+'</section>'+btn('share()',ic('share')+' URL'))
+ box(x.title,btn('layerList()','← '+T('Layers','Lager'))+'<div id="wayImage">'+wayPhoto(id,p)+'</div><h3>'+T('Trail properties','Ledegenskaper')+'</h3><section id="wayInfo">'+wayInfo(id)+'</section>'+btn('share()',ic('share')+' URL'))
  if(focus)focusFeature(segmentMap.get(id)?.a)
  markWay()
 }
@@ -112,7 +177,7 @@ function openAccess(i,focus=false){
 function markWay(){if(map?.getLayer('selected-way'))map.setFilter('selected-way',['==',['get','way'],mode==='segment'?activeWay:-1])}
 function redrawSegments(){
  layerUI();geometryStatus();refreshCharacters()
- if(mode==='segment'&&$('#wayInfo'))$('#wayInfo').innerHTML=wayInfo(activeWay)
+ if(mode==='segment'&&$('#wayInfo')){let info=$('#wayInfo'),expanded=info.querySelector('.rawTags')?.open;info.innerHTML=wayInfo(activeWay);if(expanded&&info.querySelector('.rawTags'))info.querySelector('.rawTags').open=true}
  if(flying&&!base)draw()
  if(!map?.getSource('cursor'))return
  let lines=[],mids=[],places=[]

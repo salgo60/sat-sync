@@ -34,3 +34,23 @@ nav a{font-size:14px;font-weight:550;color:inherit;text-decoration:none;padding:
 .red{--dot:#ff5362}#reportNotice{position:fixed;z-index:11;top:88px;left:50%;transform:translateX(-50%);max-width:92vw;width:max-content;background:#092531f5;border:1px solid #ffffff3b;border-radius:16px;box-shadow:0 12px 40px #00131e80;padding:13px 15px;backdrop-filter:blur(16px)}.reportNoticeInner{display:flex;align-items:center;gap:12px}.reportNoticeInner .circle{width:30px;height:30px}.reportNoticeIcon{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#c9ff70;color:#0c2e23;font-weight:800}.reportStatus{padding:14px;background:#532b36;border:1px solid #d9747a55;border-radius:12px;font-weight:650}.reportStatus.reportClear{background:#1c433b;color:#d7ff70;border-color:#94d47b55}@media(max-width:650px){#layerBar .reportsChip{display:none}#reportNotice{top:72px}}
 
 .reportNoticeIcon.warning{background:#ffcb84;color:#4f2914}
+
+/* Readable OSM segment facts with independently sourced illustrations. */
+.osmTags{margin:12px 0}
+.osmTags div{grid-template-columns:minmax(0,39%) minmax(0,1fr);align-items:start;padding:12px 0}
+.osmTags dt{font-size:14px;line-height:1.35}
+.osmTags dt small{margin-top:3px}
+.osmTags dd{font:14px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;min-width:0}
+.osmTags dd strong{display:block;font-weight:650;font-size:15px}
+.osmTags .tagRaw{display:block;margin-top:3px;font:12px/1.4 monospace}
+.osmTags .tagUntranslated{font:13px/1.4 monospace}
+.osmTags a{overflow-wrap:anywhere}
+.tagExample{margin:9px 0 0;max-width:210px}
+.tagExample img{height:auto;max-height:145px;object-fit:contain;object-position:left center;border-radius:8px;margin:0 0 4px;background:#061721}
+.tagExample figcaption{font-size:11px;color:#bad0d8;line-height:1.35}
+.tagExample figcaption span{display:block;margin-top:3px}
+.tagExample figcaption a{font-size:11px}
+.rawTags{border-top:1px solid #ffffff24;margin:6px 0 16px}
+.rawTags summary{font-size:13px}
+.segmentPhoto h3{margin:14px 0 8px;font-size:15px}
+.segmentPhoto img{height:auto;max-height:260px;object-fit:contain;background:#05151f}
