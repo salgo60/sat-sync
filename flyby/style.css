@@ -26,3 +26,5 @@
 .osmTags dt{color:#c3dce2;font-size:13px}.osmTags small{display:block;color:#9eb3bd;letter-spacing:0;text-transform:none;font-weight:400}.osmTags dd{margin:0;font:13px/1.45 monospace}
 .licenseNote{color:#ffcb84;font-size:13px}aside summary{padding:10px 0;color:#e3ffac}
 @media(max-width:650px){#layerBar{bottom:calc(100% + 58px);width:100%;justify-content:space-between;gap:3px}#layerBar button{padding:9px 7px;font-size:12px;gap:4px}#layerStats{bottom:calc(100% + 17px);font-size:10px;max-width:62%;white-space:normal}#compass{font-size:12px;padding:8px}.near{max-height:calc(100dvh - 370px)}}
+
+nav a{font-size:14px;font-weight:550;color:inherit;text-decoration:none;padding:9px;white-space:nowrap}nav a:hover{text-decoration:underline}@media(max-width:1050px){nav a{font-size:13px}}@media(max-width:990px){nav button,nav a{padding:7px}}
