@@ -69,7 +69,7 @@ function changeLayer(key){
 }
 function stageFor(id){return S.find(s=>s.segments.some(v=>v[0]==id))}
 // Use the ordered OSM relation members in the stage snapshot, not numeric way IDs.
-function segmentSequence(x=stage){return [...new Set(x.segments.map(v=>+v[0]).filter(id=>wayTags[id]))]}
+function segmentSequence(x=stage){const ids=[...new Set(x.segments.map(v=>+v[0]).filter(id=>wayTags[id]))];return reverse?ids.reverse():ids}
 function segmentNavigation(x,id){
  const ids=segmentSequence(x),i=ids.indexOf(+id)
  const control=(delta,key,label,disabled,primary=false)=>'<button class="'+(primary?'primary segmentNext':'circle')+'" onclick="moveSegment('+delta+')" title="'+esc(label)+'" aria-label="'+esc(label)+'" '+(disabled?'disabled':'')+'>'+(primary?esc(label):'')+ic(key)+'</button>'
