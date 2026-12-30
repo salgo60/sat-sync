@@ -66,7 +66,7 @@ function updatePins(){
  if(map.getSource('photos')){map.getSource('photos').setData(data);return}
  map.addSource('photos',{type:'geojson',data})
  map.addLayer({id:'photos',type:'circle',source:'photos',paint:{'circle-radius':7,'circle-color':'#cb95ff','circle-stroke-color':'white','circle-stroke-width':1.7}},'cursor')
- map.on('click','photos',ev=>{if(!segmentHit(ev))openPhoto(+ev.features[0].properties.i)})
+ map.on('click','photos',ev=>{if(!reportHit(ev)&&!segmentHit(ev))openPhoto(+ev.features[0].properties.i)})
 }
 function attribution(p){
  return '<div class="fine">'+(p.author?esc(p.author)+' · '+(p.lic?link(p.lic,p.license):esc(p.license))+' · ':'')+link(commons+'File:'+e(p.file.replaceAll(' ','_')),'Commons')+'</div>'
