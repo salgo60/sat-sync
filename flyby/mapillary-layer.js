@@ -12,6 +12,51 @@ const mapiState={osm:'idle',wd:'idle'},mapiGroups=new Map(),mapiSearch=new Map()
 let mapiPlaces=[], mapiSnapshotSize=-1, mapiPoiSeeded=false
 const mapiImage=id=>mapiApp+'?focus=photo&pKey='+e(id)
 const mapiCoverage=s=>mapiApp+'?lat='+s.lat+'&lng='+s.lon+'&z=15'
+
+// Embed only on explicit user action; no token, no automatic third-party request.
+// Mapillary's photo-only embed handles both ordinary photos and panoramic views.
+function mapillaryIds(v){return [...new Set(String(v||'').split(';').map(x=>x.trim()).filter(mapiId))]}
+function mapillaryViewer(id){
+ if(!mapiId(id))return ''
+ return '<div class="mapiViewer" data-image-key="'+esc(id)+'"><div class="row mapiViewerActions"><button type="button" class="primary" onclick="loadMapillaryViewer(this)">'+ic('photo')+esc(T('View interactive image','Visa interaktiv bild'))+'</button>'+link(mapiImage(id),T('Open in Mapillary','Öppna i Mapillary'))+'</div><p class="fine">'+esc(T('Mapillary image ID','Mapillary bild-ID'))+': '+esc(id)+' · '+esc(T('Drag to look around if this is a 360° panorama.','Dra i bilden för att se dig omkring om den är ett 360°-panorama.'))+'</p></div>'
+}
+function loadMapillaryViewer(button){
+ const host=button.closest('.mapiViewer'),id=host?.dataset.imageKey
+ if(!host||!mapiId(id)||host.querySelector('iframe'))return
+ const frame=document.createElement('iframe')
+ frame.title='Mapillary '+id
+ frame.className='mapiEmbed'
+ frame.setAttribute('allowfullscreen','')
+ frame.setAttribute('allow','fullscreen')
+ frame.setAttribute('referrerpolicy','no-referrer')
+ frame.setAttribute('loading','lazy')
+ frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox')
+ frame.src='https://www.mapillary.com/embed?image_key='+e(id)+'&style=photo'
+ host.append(frame);button.textContent=T('Hide image','Dölj bilden')
+ button.onclick=()=>{frame.remove();button.innerHTML=ic('photo')+esc(T('View interactive image','Visa interaktiv bild'));button.onclick=()=>loadMapillaryViewer(button)}
+}
+function linkedMapillaryIds(refs){
+ const wanted=new Set(refs.filter(Boolean)),ids=new Set()
+ for(const g of mapiGroups.values())if([...g.refs.values()].some(r=>wanted.has(r.ref)))ids.add(g.id)
+ for(const p of MAPILLARY_POI_SNAPSHOT.objects)if(wanted.has(p.type+'/'+p.id))for(const id of mapillaryIds(p.mapillary))ids.add(id)
+ return [...ids]
+}
+function wayMapillary(id){
+ const ids=[...new Set([...mapillaryIds(wayTags[id]?.mapillary),...linkedMapillaryIds(['way/'+id])])]
+ if(!ids.length)return ''
+ return '<section class="mapiLinked"><h3>Mapillary · '+esc(T('Images linked to the segment','Bilder länkade till segmentet'))+'</h3>'+ids.map(mapillaryViewer).join('')+'<p class="fine">'+esc(T('Image references from OSM mapillary tags. The viewer is loaded from Mapillary when you click.','Bildreferenser från OSM:s mapillary-taggar. Visaren laddas från Mapillary när du klickar.'))+'</p></section>'
+}
+function poiMapillary(p){
+ const o=obj(p),refs=[p.osm,o?.osm].filter(Boolean).map(x=>x.replace(':','/')).concat([p.q,o?.q].filter(Boolean))
+ const ids=linkedMapillaryIds(refs)
+ return ids.length?'<section class="mapiLinked"><h3>Mapillary</h3>'+ids.map(mapillaryViewer).join('')+'</section>':''
+}
+function findMapillaryImage(value){
+ const id=String(value||'').trim();if(!mapiId(id))return
+ if(mapiPlaces.some(p=>p.id===id)){openMapillary(id,true);return}
+ mapiOn=true;mapiPending=id;mapiUnresolved=true;layerList(true);url();startMapillary()
+}
+
 function mapiNear(a){
  // Reuse the same 500 m point-to-trail-line test as Grillplatser.nu.
  return grillNear(a)
@@ -121,13 +166,14 @@ function mapiLayerUI(){
  const opened=el.querySelector('details')?.open
  const local=mapiPlaces.filter(p=>p.stage.slug===stage.slug),shown=local.slice(0,MAPI_LIST_LIMIT)
  const other=mapiPlaces.filter(p=>p.stage.slug!==stage.slug)
- const unresolved=mapiUnresolved&&mapiPending?'<p>'+link(mapiImage(mapiPending),T('Open shared Mapillary image','Öppna delad Mapillary-bild'))+' · '+esc(T('Position not found in linked sources.','Position saknas i de länkade källorna.'))+'</p>':''
+ const unresolved=mapiUnresolved&&mapiPending?'<div class="item"><p>'+esc(T('Position not found in linked sources.','Position saknas i de länkade källorna.'))+'</p>'+mapillaryViewer(mapiPending)+'</div>':''
  el.innerHTML='<p class="fine">'+esc(mapiStatus())+'<br>'+link(wd+'Property:P1947','Wikidata · P1947')+' '+mapiStateMark('wd')+' · '+link('https://taginfo.openstreetmap.org/keys/mapillary','OSM · mapillary')+' '+mapiStateMark('osm')+'<br>'+mapiPlaces.filter(p=>p.refs.some(r=>r.snapshot)).length+' '+esc(T('linked images from the local OSM tag snapshot','länkade bilder från lokal OSM-taggsnapshot'))+' · '+link(MAPILLARY_POI_SNAPSHOT.source,T('POI report','POI-rapport'))+(Object.values(mapiState).includes('error')?' · '+btn('startMapillary(true)',T('Retry','Försök igen'),'plain'):'')+'</p>'+
  '<p class="fine">'+esc(T('Within 500 m of the trail line. Linked feature coordinates do not identify the camera position.','Inom 500 m från ledlinjen. Länkade objektkoordinater är inte kamerapositioner.'))+'</p>'+
  '<p>'+link(mapiCoverage(stage),T('Explore Mapillary coverage on','Utforska Mapillarys täckning på')+' '+stage.title)+'</p>'+unresolved+
+ '<form class="mapiLookup" onsubmit="event.preventDefault();findMapillaryImage(this.elements.imageId.value)"><label for="mapiLookupId">'+esc(T('Find by Mapillary image ID','Sök på Mapillary bild-ID'))+'</label><div class="row"><input id="mapiLookupId" name="imageId" type="text" inputmode="numeric" pattern="[0-9]{1,25}" required placeholder="1245314494002294"><button type="submit">'+esc(T('Find image','Sök bild'))+'</button></div></form>'+
  '<p class="fine"><span class="mapiKey"></span> '+esc(T('Linked image','Länkad bild'))+' · <span class="mapiKey pano"></span> '+esc(T('Confirmed panorama','Verifierat panorama'))+'</p>'+
  '<details '+(opened?'open':'')+'><summary>'+esc(stage.title)+' · '+local.length+' '+T('Mapillary images','Mapillary-bilder')+'</summary>'+
- shown.map(p=>btn("openMapillary('"+p.id+"',true)",(p.cameraPosition?'360° · ':'')+esc(p.name)+' · '+Math.round(p.d)+' m','listItem')).join('')+
+ shown.map(p=>btn("openMapillary('"+p.id+"',true)",(p.cameraPosition?'360° · ':'')+esc(p.name)+(p.name.includes(p.id)?'':' · '+esc(p.id))+' · '+Math.round(p.d)+' m','listItem')).join('')+
  (local.length>shown.length?'<p class="fine">'+esc(T('Showing first 100; all are on the map.','Visar de första 100; alla finns på kartan.'))+'</p>':'')+
  '</details>'+
  (other.length?'<details><summary>'+T('Other stages','Övriga etapper')+' ('+other.length+')</summary>'+S.filter(s=>s!==stage).map(s=>{const n=other.filter(p=>p.stage===s).length;return n?btn('go('+(s.order-1)+');layerList()',esc(s.title)+' · '+n,'listItem'):''}).join('')+'</details>':'')+
@@ -140,7 +186,7 @@ function mapiRefresh(){
  if(mapiOn&&mapiPending&&mapiPlaces.some(p=>p.id===mapiPending)){
   const id=mapiPending;mapiPending='';mapiUnresolved=false;openMapillary(id,true)
  }else if(mapiOn&&mapiPending&&!mapiUnresolved&&Object.values(mapiState).every(s=>s==='done'||s==='error')){mapiUnresolved=true;if(!mode)layerList(true);else mapiLayerUI()}
- if(mapiOn&&mode==='mapillary'&&mapiSelected&&mapiPlaces.some(p=>p.id===mapiSelected))openMapillary(mapiSelected)
+ if(mapiOn&&mode==='mapillary'&&mapiSelected&&mapiPlaces.some(p=>p.id===mapiSelected)&&!panel.querySelector('.mapiEmbed'))openMapillary(mapiSelected)
 }
 function mapiBounds(){
  return [Math.min(...grillStageBounds.map(b=>b.minX))-.02,Math.min(...grillStageBounds.map(b=>b.minY))-.01,Math.max(...grillStageBounds.map(b=>b.maxX))+.02,Math.max(...grillStageBounds.map(b=>b.maxY))+.01]
@@ -227,7 +273,7 @@ function openMapillary(id,focus=false){
  const camera=p.cameraPosition
  box(esc(p.name),btn('layerList()','← '+T('Layers','Lager'))+
  '<p class="fine">'+esc(p.stage.title)+' · '+Math.round(p.d)+' m '+esc(T('from the trail','från leden'))+' · '+esc(T('Straight-line distance','Fågelvägen'))+'</p>'+
- '<p>'+link(mapiImage(id),camera?'360° · '+T('View in Mapillary','Visa i Mapillary'):T('Open image in Mapillary','Öppna bilden i Mapillary'))+'</p>'+
+ mapillaryViewer(id)+
  '<p class="fine">'+esc(camera?T('Confirmed panorama · camera position','Verifierat panorama · kameraposition'):T('Linked image · panorama status unknown; marker shows the linked feature, not the camera.','Länkad bild · 360°-status okänd; markören visar det länkade objektet, inte kameran.'))+'</p>'+
  '<p class="fine">'+esc(T('Coordinate source','Koordinatkälla'))+': '+esc(camera?p.camera.source:p.anchor?.snapshot?'OSM · '+p.anchor.snapshot:p.anchor?.source||'')+' · '+p.a[1].toFixed(5)+', '+p.a[0].toFixed(5)+'</p>'+
  (camera&&p.camera.captured?'<p class="fine">'+esc(T('Captured','Fotograferad'))+': '+esc(new Date(p.camera.captured).toLocaleDateString(locale()))+'</p>':'')+

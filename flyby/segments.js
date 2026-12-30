@@ -122,6 +122,7 @@ function exampleImage(k,v){
  return '<figure class="tagExample"><a href="'+esc(original)+'" target="_blank" rel="noopener"><img src="'+esc(src)+'" loading="lazy" decoding="async" alt="'+esc(caption)+'" onerror="this.hidden=true"></a><figcaption>'+esc(caption)+'<span>'+link(original,author)+' · '+(lic?link('https://creativecommons.org/'+lic+'/',license):link(original,license))+'</span>'+(satExample?'<span>'+link(wd+'Q131318799#P18','Wikidata · P18')+'</span>':'')+'</figcaption></figure>'
 }
 function tagValue(k,v,examples){
+ if(k==='mapillary'){const ids=mapillaryIds(v);if(ids.length)return ids.map(id=>link(mapiImage(id),id)).join(' · ')}
  let labels=Object.hasOwn(tagLabels,k)?tagLabels[k]:null, label=labels&&Object.hasOwn(labels,v)?labels[v]:null
  if(label)return '<strong>'+esc(T(...label))+'</strong><span class="tagRaw">'+link(wikiValue(k,v),v)+'</span>'+(examples?exampleImage(k,v):'')
  if(/^https?:\/\//i.test(v))return link(v,k==='image'?T('Open image source','Öppna bildkälla'):v)
@@ -166,7 +167,7 @@ function openWay(id,focus=false){
  if(!flying||stage!==x)go(x.order-1)
  activeWay=id;mode='segment';panel.hidden=false;selected='';url()
  let p=atlas(x).items.find(v=>v.ways.includes(id))
- box(x.title,btn('layerList()','← '+T('Layers','Lager'))+'<div id="wayImage">'+wayPhoto(id,p)+'</div><h3>'+T('Trail properties','Ledegenskaper')+'</h3><section id="wayInfo">'+wayInfo(id)+'</section>'+btn('share()',ic('share')+' URL'))
+ box(x.title,btn('layerList()','← '+T('Layers','Lager'))+wayMapillary(id)+'<div id="wayImage">'+wayPhoto(id,p)+'</div><h3>'+T('Trail properties','Ledegenskaper')+'</h3><section id="wayInfo">'+wayInfo(id)+'</section>'+btn('share()',ic('share')+' URL'))
  if(focus)focusFeature(segmentMap.get(id)?.a)
  markWay()
 }

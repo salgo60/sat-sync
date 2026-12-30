@@ -1,11 +1,21 @@
-// SAT FlyBy v1.4.2 — local UI translations, no external translation service.
+// SAT FlyBy v1.5.0 — local UI translations, no external translation service.
 // English keys are the existing source strings; Swedish stays in T() call sites.
 // Values below use this order: de, fr, fi, no (Bokmål), nl, zh (Simplified).
-const FLYBY_VERSION='1.4.2'
+const FLYBY_VERSION='1.5.0'
 const RELEASE_NOTES='https://github.com/salgo60/Stockholm_Archipelago_Trail/issues/535'
 const LANGS={en:{name:'English',locale:'en-GB',wiki:'en'},sv:{name:'Svenska',locale:'sv-SE',wiki:'sv'},de:{name:'Deutsch',locale:'de-DE',wiki:'de'},fr:{name:'Français',locale:'fr-FR',wiki:'fr'},fi:{name:'Suomi',locale:'fi-FI',wiki:'fi'},no:{name:'Norsk bokmål',locale:'nb-NO',wiki:'no'},nl:{name:'Nederlands',locale:'nl-NL',wiki:'nl'},zh:{name:'简体中文',locale:'zh-CN',wiki:'zh'}}
 const LOCALE_COLUMNS=['de','fr','fi','no','nl','zh']
 const LANG_TEXT={
+"View interactive image":["Interaktives Bild anzeigen","Afficher l’image interactive","Näytä interaktiivinen kuva","Vis interaktivt bilde","Interactief beeld tonen","查看交互图像"],
+"Open in Mapillary":["In Mapillary öffnen","Ouvrir dans Mapillary","Avaa Mapillaryssa","Åpne i Mapillary","Open in Mapillary","在 Mapillary 中打开"],
+"Mapillary image ID":["Mapillary-Bild-ID","ID d’image Mapillary","Mapillary-kuvatunnus","Mapillary-bilde-ID","Mapillary-beeld-ID","Mapillary 图像 ID"],
+"Drag to look around if this is a 360° panorama.":["Bei einem 360°-Panorama zum Umsehen ziehen.","S’il s’agit d’un panorama à 360°, faites glisser pour regarder autour de vous.","Jos kuva on 360°-panoraama, katsele ympärillesi vetämällä.","Dra i bildet for å se deg rundt hvis det er et 360°-panorama.","Sleep om rond te kijken als dit een 360°-panorama is.","如果是 360° 全景图像，请拖动查看周围。"],
+"Hide image":["Bild ausblenden","Masquer l’image","Piilota kuva","Skjul bildet","Beeld verbergen","隐藏图像"],
+"Images linked to the segment":["Mit dem Segment verknüpfte Bilder","Images liées au segment","Osuuteen linkitetyt kuvat","Bilder lenket til segmentet","Beelden gekoppeld aan het segment","链接到此路段的图像"],
+"Image references from OSM mapillary tags. The viewer is loaded from Mapillary when you click.":["Bildreferenzen aus OSM-mapillary-Tags. Die Anzeige wird erst beim Klick von Mapillary geladen.","Références d’images issues des tags mapillary d’OSM. La visionneuse Mapillary se charge au clic.","Kuvaviitteet OSM:n mapillary-tunnisteista. Katselin ladataan Mapillarysta napsautettaessa.","Bildereferanser fra OSMs mapillary-tagger. Viseren lastes fra Mapillary ved klikk.","Beeldverwijzingen uit OSM-mapillary-tags. De viewer laadt pas na een klik vanuit Mapillary.","图像引用来自 OSM 的 mapillary 标签。点击后才从 Mapillary 加载查看器。"],
+"Find by Mapillary image ID":["Nach Mapillary-Bild-ID suchen","Rechercher par ID d’image Mapillary","Etsi Mapillary-kuvatunnuksella","Søk etter Mapillary-bilde-ID","Zoek op Mapillary-beeld-ID","按 Mapillary 图像 ID 查找"],
+"Find image":["Bild suchen","Rechercher l’image","Etsi kuva","Finn bilde","Zoek beeld","查找图像"],
+
 "OSM tag snapshot":["OSM-Tag-Snapshot","Snapshot OSM","OSM-tunnistevedos","OSM-taggsnapshot","OSM-tagsnapshot","OSM 标签快照"],
 "POI report":["POI-Bericht","Rapport POI","POI-raportti","POI-rapport","POI-rapport","兴趣点报告"],
 "linked images from the local OSM tag snapshot":["verknüpfte Bilder aus dem lokalen OSM-Tag-Snapshot","images liées du snapshot local des tags OSM","linkitettyä kuvaa paikallisesta OSM-tunnistevedoksesta","lenkede bilder fra lokalt OSM-taggsnapshot","gekoppelde beelden uit lokale OSM-tagsnapshot","张来自本地 OSM 标签快照的关联图像"],
