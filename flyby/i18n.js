@@ -1,11 +1,19 @@
-// SAT FlyBy v1.2.0 — local UI translations, no external translation service.
+// SAT FlyBy v1.3.0 — local UI translations, no external translation service.
 // English keys are the existing source strings; Swedish stays in T() call sites.
 // Values below use this order: de, fr, fi, no (Bokmål), nl, zh (Simplified).
-const FLYBY_VERSION='1.2.0'
+const FLYBY_VERSION='1.3.0'
 const RELEASE_NOTES='https://github.com/salgo60/Stockholm_Archipelago_Trail/issues/535'
 const LANGS={en:{name:'English',locale:'en-GB',wiki:'en'},sv:{name:'Svenska',locale:'sv-SE',wiki:'sv'},de:{name:'Deutsch',locale:'de-DE',wiki:'de'},fr:{name:'Français',locale:'fr-FR',wiki:'fr'},fi:{name:'Suomi',locale:'fi-FI',wiki:'fi'},no:{name:'Norsk bokmål',locale:'nb-NO',wiki:'no'},nl:{name:'Nederlands',locale:'nl-NL',wiki:'nl'},zh:{name:'简体中文',locale:'zh-CN',wiki:'zh'}}
 const LOCALE_COLUMNS=['de','fr','fi','no','nl','zh']
 const LANG_TEXT={
+"Grillplatser.nu places":["Grillplatser.nu-Plätze","lieux Grillplatser.nu","Grillplatser.nu-kohdetta","Grillplatser.nu-steder","Grillplatser.nu-locaties","个 Grillplatser.nu 地点"],
+"Loading…":["Wird geladen…","Chargement…","Ladataan…","Laster…","Laden…","正在加载…"],
+"Partial results":["Teilergebnisse","Résultats partiels","Osittaiset tulokset","Delresultater","Gedeeltelijke resultaten","部分结果"],
+"Within 500 m of the trail line, straight-line distance. Not a walking route.":["Innerhalb von 500 m zur Weglinie (Luftlinie). Keine Gehroute.","À moins de 500 m du tracé du sentier, à vol d’oiseau. Pas un itinéraire pédestre.","500 m:n sisällä reittiviivasta linnuntietä. Ei kävelyreitti.","Innen 500 m fra rutelinjen i luftlinje. Ikke en gangrute.","Binnen 500 m van de routelijn, hemelsbreed. Geen wandelroute.","距步道线直线距离 500 米以内，并非步行路线。"],
+"from the trail":["vom Weg","du sentier","reitiltä","fra stien","van het pad","距步道"],
+"Straight-line distance":["Luftlinie","Distance à vol d’oiseau","Linnuntie","Luftlinje","Hemelsbreed","直线距离"],
+"Source coordinates differ. Check the original sources.":["Die Quellkoordinaten weichen ab. Prüfe die Originalquellen.","Les coordonnées des sources diffèrent. Consultez les sources originales.","Lähteiden koordinaatit eroavat. Tarkista alkuperäiset lähteet.","Kildenes koordinater avviker. Sjekk originalkildene.","De broncoördinaten verschillen. Controleer de oorspronkelijke bronnen.","来源坐标不一致，请核对原始来源。"],
+"Check facilities, access and local fire restrictions at the original sources.":["Ausstattung, Zugang und örtliche Feuerbeschränkungen in den Originalquellen prüfen.","Vérifiez les équipements, l’accès et les restrictions locales de feu dans les sources originales.","Tarkista varusteet, pääsy ja paikalliset tulentekorajoitukset alkuperäisistä lähteistä.","Sjekk utstyr, tilgang og lokale ildrestriksjoner i originalkildene.","Controleer voorzieningen, toegang en lokale vuurbeperkingen bij de oorspronkelijke bronnen.","请在原始来源核实设施、通行条件和当地用火限制。"],
 "Wikipedia items on map":["Wikipedia-Objekte auf der Karte","objets Wikipédia sur la carte","Wikipedia-kohdetta kartalla","Wikipedia-objekter på kartet","Wikipedia-objecten op de kaart","个维基百科对象在地图上"],
 "Loading Wikipedia items…":["Wikipedia-Objekte werden geladen…","Chargement des objets Wikipédia…","Ladataan Wikipedia-kohteita…","Laster Wikipedia-objekter…","Wikipedia-objecten laden…","正在加载维基百科对象…"],
 "Wikidata unavailable · partial results":["Wikidata nicht verfügbar · Teilergebnisse","Wikidata indisponible · résultats partiels","Wikidata ei käytettävissä · osittaiset tulokset","Wikidata utilgjengelig · delresultater","Wikidata niet beschikbaar · gedeeltelijke resultaten","Wikidata 不可用 · 部分结果"],

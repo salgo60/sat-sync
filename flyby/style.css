@@ -69,3 +69,6 @@ aside>.between:first-child h2{min-width:0;overflow-wrap:anywhere;line-height:1.1
 
 /* Wikipedia layer: white W markers and matching legend. */
 .white{--dot:#f8f6ec}.wikiChip:before,.layerRow.white:before{content:'W';display:inline-grid;place-items:center;font:bold 10px Georgia,serif;color:#14232d;flex-shrink:0}.wikiChip[aria-pressed=false]:before,.layerRow.white[aria-pressed=false]:before{color:#f8f6ec}#wikiLayerInfo details{margin:6px 0 12px}#wikiLayerInfo .listItem{white-space:normal;text-align:left} @media(max-width:650px){#layerBar .wikiChip{display:none}}
+
+/* Grillplatser.nu layer — gold marker and legend. */
+.gold{--dot:#ffda65}.grillChip:before,.layerRow.gold:before{content:'♨';display:inline-grid;place-items:center;font:bold 10px sans-serif;color:#14232d;flex-shrink:0}.grillChip[aria-pressed=false]:before,.layerRow.gold[aria-pressed=false]:before{color:#ffda65}#grillLayerInfo details{margin:6px 0 12px}#grillLayerInfo .listItem{white-space:normal;text-align:left} @media(max-width:950px){#layerBar .grillChip{display:none}}

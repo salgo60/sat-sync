@@ -44,19 +44,20 @@ async function fillMissing(){
  }
  }finally{loadingAll=false;redrawSegments()}
 }
-function layerURL(){return (dots?'':'&dots=0')+(wheel?'&wheel=1':'')+(wheelPOI?'&access=1':'')+(reportsOn?'&reports=1':'')+(wikiOn?'&wiki=1':'')+((mode==='detail'&&wikiSelected||wikiPending)?'&wikidata='+e(mode==='detail'&&wikiSelected||wikiPending):'')+(mode==='segment'?'&way='+activeWay:mode==='access'?'&place='+accessPlaces[activePlace].osm:'')}
+function layerURL(){return (dots?'':'&dots=0')+(wheel?'&wheel=1':'')+(wheelPOI?'&access=1':'')+(reportsOn?'&reports=1':'')+(wikiOn?'&wiki=1':'')+(grillOn?'&grill=1':'')+((mode==='grill'&&grillSelected||grillPending)?'&grillid='+e(mode==='grill'&&grillSelected||grillPending):'')+((mode==='detail'&&wikiSelected||wikiPending)?'&wikidata='+e(mode==='detail'&&wikiSelected||wikiPending):'')+(mode==='segment'?'&way='+activeWay:mode==='access'?'&place='+accessPlaces[activePlace].osm:'')}
 function layerUI(){
  let bar=$('#layerBar');if(!bar)return
  let n=segmentMap.size,y=yesIds.filter(id=>segmentMap.has(id)).length
  let chip=(key,active,name,color)=>'<button aria-pressed="'+active+'" onclick="changeLayer(\''+key+'\')" class="chip '+color+'">'+name+'</button>'
- bar.innerHTML=chip('dots',dots,T('Segments','Segment'),'orange')+chip('wheel',wheel,'♿ '+T('Trail','Led'),'cyan')+chip('poi',wheelPOI,'♿ POI','pink')+chip('reports',reportsOn,T('Reports','Problem'),'reportsChip red')+chip('wiki',wikiOn,'Wikipedia','white wikiChip')+btn("layerList()",T('Layers','Lager'),'moreLayers')
+ bar.innerHTML=chip('dots',dots,T('Segments','Segment'),'orange')+chip('wheel',wheel,'♿ '+T('Trail','Led'),'cyan')+chip('poi',wheelPOI,'♿ POI','pink')+chip('reports',reportsOn,T('Reports','Problem'),'reportsChip red')+chip('wiki',wikiOn,'Wikipedia','white wikiChip')+chip('grill',grillOn,'Grillplatser.nu','gold grillChip')+btn("layerList()",T('Layers','Lager'),'moreLayers')
  let stats=$('#layerStats')
- if(stats)stats.textContent=(dots?n+'/'+routeIds.length+' '+T('segments','segment')+'  ':'')+(wheel?' · '+y+'/'+yesIds.length+' wheelchair=yes  ':'')+(wheelPOI?' · '+accessPlaces.length+' POI':'')+(reportsOn?' · '+reportStatusText():'')+(wikiOn?' · '+wikiLayerStatus():'')
+ if(stats)stats.textContent=(dots?n+'/'+routeIds.length+' '+T('segments','segment')+'  ':'')+(wheel?' · '+y+'/'+yesIds.length+' wheelchair=yes  ':'')+(wheelPOI?' · '+accessPlaces.length+' POI':'')+(reportsOn?' · '+reportStatusText():'')+(wikiOn?' · '+wikiLayerStatus():'')+(grillOn?' · '+grillStatus():'')
  let state=$('#layerReportState');if(state)state.textContent=reportStatusText()
 }
 function changeLayer(key){
  if(key==='reports')return toggleReports()
  if(key==='wiki')return toggleWikiLayer()
+ if(key==='grill')return toggleGrillLayer()
  if(key==='dots')dots=!dots
  if(key==='wheel')wheel=!wheel
  if(key==='poi')wheelPOI=!wheelPOI
@@ -67,10 +68,10 @@ function changeLayer(key){
 function stageFor(id){return S.find(s=>s.segments.some(v=>v[0]==id))}
 function layerList(){
  if(playing)toggle()
- mode='layers';panel.hidden=false;selected='';wikiSelected='';wikiPending='';url()
+ mode='layers';panel.hidden=false;selected='';wikiSelected='';wikiPending='';grillSelected='';grillPending='';url()
  const opt=(key,label,value,cls)=>'<button class="layerRow '+cls+'" aria-pressed="'+value+'" onclick="changeLayer(\''+key+'\')">'+label+'<b>'+(value?'✓':'○')+'</b></button>'
- box(T('Map layers','Kartlager'),opt('dots',T('Segment midpoints','Segmentens mittpunkter'),dots,'orange')+opt('wheel',T('Trail','Led')+' · wheelchair=yes · '+yesIds.length,wheel,'cyan')+opt('poi','POI · wheelchair=yes · '+accessPlaces.length,wheelPOI,'pink')+opt('photos',T('Photo locations','Bildkoordinater'),photoPins,'purple')+opt('reports',reportLabel(),reportsOn,'red')+opt('wiki','<span data-wiki-layer-label>'+esc(wikiLayerLabel())+'</span>',wikiOn,'white')+'<div id="wikiLayerInfo"></div>'+(reportsOn?'<p><span id="layerReportState">'+esc(reportStatusText())+'</span> · '+nav('reports',T('View reports','Visa rapporter'))+'</p>':'')+'<p class="fine">'+T('OSM tags · 29 Dec 2026. A tagged place or segment does not guarantee a continuous accessible route.','OSM-taggar · 29 dec 2026. En märkt plats eller delsträcka garanterar inte en sammanhängande tillgänglig väg.')+'</p><p id="geoStatus"></p>'+btn('fullExtent()',T('Show entire trail','Visa hela leden'))+'<h3>'+stage.title+'</h3>'+stage.segments.filter(([id])=>wayTags[id]).map(([id])=>wayButton(id)).join('')+'<details><summary>♿ '+T('All segments','Alla segment')+' ('+yesIds.length+')</summary>'+yesIds.map(wayButton).join('')+'</details><details><summary>♿ POI ('+accessPlaces.length+')</summary>'+accessPlaces.map((v,i)=>btn('openAccess('+i+',true)',esc(v.name)+' · '+v.osm,'listItem')).join('')+'</details>')
- geometryStatus();wikiLayerUI()
+ box(T('Map layers','Kartlager'),opt('dots',T('Segment midpoints','Segmentens mittpunkter'),dots,'orange')+opt('wheel',T('Trail','Led')+' · wheelchair=yes · '+yesIds.length,wheel,'cyan')+opt('poi','POI · wheelchair=yes · '+accessPlaces.length,wheelPOI,'pink')+opt('photos',T('Photo locations','Bildkoordinater'),photoPins,'purple')+opt('reports',reportLabel(),reportsOn,'red')+opt('wiki','<span data-wiki-layer-label>'+esc(wikiLayerLabel())+'</span>',wikiOn,'white')+'<div id="wikiLayerInfo"></div>'+opt('grill','<span data-grill-layer-label>'+esc(grillLayerLabel())+'</span>',grillOn,'gold')+'<div id="grillLayerInfo"></div>'+(reportsOn?'<p><span id="layerReportState">'+esc(reportStatusText())+'</span> · '+nav('reports',T('View reports','Visa rapporter'))+'</p>':'')+'<p class="fine">'+T('OSM tags · 29 Dec 2026. A tagged place or segment does not guarantee a continuous accessible route.','OSM-taggar · 29 dec 2026. En märkt plats eller delsträcka garanterar inte en sammanhängande tillgänglig väg.')+'</p><p id="geoStatus"></p>'+btn('fullExtent()',T('Show entire trail','Visa hela leden'))+'<h3>'+stage.title+'</h3>'+stage.segments.filter(([id])=>wayTags[id]).map(([id])=>wayButton(id)).join('')+'<details><summary>♿ '+T('All segments','Alla segment')+' ('+yesIds.length+')</summary>'+yesIds.map(wayButton).join('')+'</details><details><summary>♿ POI ('+accessPlaces.length+')</summary>'+accessPlaces.map((v,i)=>btn('openAccess('+i+',true)',esc(v.name)+' · '+v.osm,'listItem')).join('')+'</details>')
+ geometryStatus();wikiLayerUI();grillLayerUI()
 }
 function geometryStatus(){
  let el=$('#geoStatus');if(!el)return
@@ -200,7 +201,7 @@ function redrawSegments(){
  map.on('mouseleave',id,()=>map.getCanvas().style.cursor='')
  }
  map.on('click',ev=>{
- let rep=reportHit(ev);if(rep){openReport(rep.properties.id);return}let wh=wikiHit(ev);if(wh){openWikiPoint(wh.properties.q);return}let hit=segmentHit(ev);if(!hit)return
+ let rep=reportHit(ev);if(rep){openReport(rep.properties.id);return}let gh=grillHit(ev);if(gh){openGrill(gh.properties.id);return}let wh=wikiHit(ev);if(wh){openWikiPoint(wh.properties.q);return}let hit=segmentHit(ev);if(!hit)return
  if(hit.layer.id==='accessPoints')openAccess(+hit.properties.i);else openWay(+hit.properties.way)
  })
  }
