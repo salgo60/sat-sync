@@ -1,11 +1,18 @@
-// SAT FlyBy v1.1.0 — local UI translations, no external translation service.
+// SAT FlyBy v1.2.0 — local UI translations, no external translation service.
 // English keys are the existing source strings; Swedish stays in T() call sites.
 // Values below use this order: de, fr, fi, no (Bokmål), nl, zh (Simplified).
-const FLYBY_VERSION='1.1.0'
+const FLYBY_VERSION='1.2.0'
 const RELEASE_NOTES='https://github.com/salgo60/Stockholm_Archipelago_Trail/issues/535'
 const LANGS={en:{name:'English',locale:'en-GB',wiki:'en'},sv:{name:'Svenska',locale:'sv-SE',wiki:'sv'},de:{name:'Deutsch',locale:'de-DE',wiki:'de'},fr:{name:'Français',locale:'fr-FR',wiki:'fr'},fi:{name:'Suomi',locale:'fi-FI',wiki:'fi'},no:{name:'Norsk bokmål',locale:'nb-NO',wiki:'no'},nl:{name:'Nederlands',locale:'nl-NL',wiki:'nl'},zh:{name:'简体中文',locale:'zh-CN',wiki:'zh'}}
 const LOCALE_COLUMNS=['de','fr','fi','no','nl','zh']
 const LANG_TEXT={
+"Wikipedia items on map":["Wikipedia-Objekte auf der Karte","objets Wikipédia sur la carte","Wikipedia-kohdetta kartalla","Wikipedia-objekter på kartet","Wikipedia-objecten op de kaart","个维基百科对象在地图上"],
+"Loading Wikipedia items…":["Wikipedia-Objekte werden geladen…","Chargement des objets Wikipédia…","Ladataan Wikipedia-kohteita…","Laster Wikipedia-objekter…","Wikipedia-objecten laden…","正在加载维基百科对象…"],
+"Wikidata unavailable · partial results":["Wikidata nicht verfügbar · Teilergebnisse","Wikidata indisponible · résultats partiels","Wikidata ei käytettävissä · osittaiset tulokset","Wikidata utilgjengelig · delresultater","Wikidata niet beschikbaar · gedeeltelijke resultaten","Wikidata 不可用 · 部分结果"],
+"No Wikipedia items found":["Keine Wikipedia-Objekte gefunden","Aucun objet Wikipédia trouvé","Wikipedia-kohteita ei löytynyt","Ingen Wikipedia-objekter funnet","Geen Wikipedia-objecten gevonden","未找到维基百科对象"],
+"Wikipedia items":["Wikipedia-Objekte","Objets Wikipédia","Wikipedia-kohteet","Wikipedia-objekter","Wikipedia-objecten","维基百科对象"],
+"No coordinates":["Keine Koordinaten","Sans coordonnées","Ei koordinaatteja","Ingen koordinater","Geen coördinaten","无坐标"],
+"Coordinate source":["Koordinatenquelle","Source des coordonnées","Koordinaattien lähde","Koordinatkilde","Bron van coördinaten","坐标来源"],
  "Stage": [
   "Etappe",
   "Étape",

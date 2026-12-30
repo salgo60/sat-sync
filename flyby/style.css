@@ -66,3 +66,6 @@ aside>.between:first-child h2{min-width:0;overflow-wrap:anywhere;line-height:1.1
 .wikiExcerpt p{margin:7px 0;line-height:1.55;white-space:pre-line}
 .wikiExcerpt .fine{font-size:11px}
 @media(max-width:480px){.languageSelect{max-width:108px;padding:7px}.panelTools .languageSelect{max-width:94px}.panelTools .circle{width:34px;height:34px}aside>.between:first-child h2{font-size:23px}.brand{font-size:19px}}
+
+/* Wikipedia layer: white W markers and matching legend. */
+.white{--dot:#f8f6ec}.wikiChip:before,.layerRow.white:before{content:'W';display:inline-grid;place-items:center;font:bold 10px Georgia,serif;color:#14232d;flex-shrink:0}.wikiChip[aria-pressed=false]:before,.layerRow.white[aria-pressed=false]:before{color:#f8f6ec}#wikiLayerInfo details{margin:6px 0 12px}#wikiLayerInfo .listItem{white-space:normal;text-align:left} @media(max-width:650px){#layerBar .wikiChip{display:none}}
