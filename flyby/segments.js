@@ -109,7 +109,7 @@ function openAccess(i,focus=false){
 }
 function markWay(){if(map?.getLayer('selected-way'))map.setFilter('selected-way',['==',['get','way'],mode==='segment'?activeWay:-1])}
 function redrawSegments(){
- layerUI();geometryStatus()
+ layerUI();geometryStatus();refreshCharacters()
  if(mode==='segment'&&$('#wayInfo'))$('#wayInfo').innerHTML=wayInfo(activeWay)
  if(flying&&!base)draw()
  if(!map?.getSource('cursor'))return
