@@ -1,11 +1,13 @@
 // SAT FlyBy v1.6.0 — local UI translations, no external translation service.
 // English keys are the existing source strings; Swedish stays in T() call sites.
 // Values below use this order: de, fr, fi, no (Bokmål), nl, zh (Simplified).
-const FLYBY_VERSION='1.6.0'
+const FLYBY_VERSION='1.6.1'
 const RELEASE_NOTES='https://github.com/salgo60/Stockholm_Archipelago_Trail/issues/535'
 const LANGS={en:{name:'English',locale:'en-GB',wiki:'en'},sv:{name:'Svenska',locale:'sv-SE',wiki:'sv'},de:{name:'Deutsch',locale:'de-DE',wiki:'de'},fr:{name:'Français',locale:'fr-FR',wiki:'fr'},fi:{name:'Suomi',locale:'fi-FI',wiki:'fi'},no:{name:'Norsk bokmål',locale:'nb-NO',wiki:'no'},nl:{name:'Nederlands',locale:'nl-NL',wiki:'nl'},zh:{name:'简体中文',locale:'zh-CN',wiki:'zh'}}
 const LOCALE_COLUMNS=['de','fr','fi','no','nl','zh']
 const LANG_TEXT={
+"Next segment":["Nächster Abschnitt","Segment suivant","Seuraava osuus","Neste segment","Volgend segment","下一路段"],
+"Previous segment":["Vorheriger Abschnitt","Segment précédent","Edellinen osuus","Forrige segment","Vorig segment","上一路段"],
 "All POI":["Alle POI","Tous les POI","Kaikki POI","Alle POI","Alle POI","所有兴趣点"],
 "Follow on map":["Auf Karte folgen","Suivre sur la carte","Seuraa kartalla","Følg på kartet","Volgen op kaart","在地图上跟随"],
 "Camera position":["Kameraposition","Position de la caméra","Kameran sijainti","Kameraposisjon","Camerapositie","相机位置"],

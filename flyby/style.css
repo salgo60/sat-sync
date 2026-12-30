@@ -93,3 +93,6 @@ aside>.between:first-child h2{min-width:0;overflow-wrap:anywhere;line-height:1.1
 .mapiSyncControls label{display:flex;gap:6px;align-items:center;font-size:.85em}.mapiSyncControls .mapiFollowCheck{width:auto;margin:0;accent-color:#13df96}
 .mapiCurrentKey{display:inline-block;width:15px;height:15px;border-radius:50%;border:2px solid white;background:#13df96;box-shadow:0 0 0 3px #142b21;margin:0 6px 0 3px;vertical-align:middle}
 .mapiCurrentStatus{overflow-wrap:anywhere}
+
+/* Segment navigation follows the stage's ordered OSM way list. */
+.segmentNav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 12px}.segmentStep{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.segmentCounter{font-size:12px;color:#b8cbd1;white-space:nowrap;font-variant-numeric:tabular-nums}.segmentStep .circle{width:38px;height:38px}.segmentStep .segmentNext{padding:10px 13px;white-space:normal;line-height:1.2}.segmentStep button:disabled{opacity:.42;cursor:default;pointer-events:none}.segmentStep button svg{flex-shrink:0}@media(max-width:480px){.segmentNav{gap:7px}.segmentStep{gap:5px}.segmentCounter{font-size:11px}.segmentStep .segmentNext{padding:9px 10px}.segmentStep .circle{width:34px;height:34px}}

@@ -1,6 +1,6 @@
 // OSM reference snapshot 2026-12-29. Geometry comes from OSM, never from photo locations.
 const segmentMap=new Map(),routeIds=Object.keys(wayTags).map(Number),yesIds=routeIds.filter(id=>wayTags[id].wheelchair==='yes')
-let dots=params.get('dots')!=='0',wheel=params.get('wheel')==='1',wheelPOI=params.get('access')==='1',activeWay=0,activePlace=-1,bulkState='',loadingAll=false,canvasHits=[]
+let dots=params.get('dots')!=='0',wheel=params.get('wheel')==='1',wheelPOI=params.get('access')==='1',activeWay=0,wayNavPending=0,activePlace=-1,bulkState='',loadingAll=false,canvasHits=[]
 function midpoint(line){
  let ds=line.slice(1).map((p,i)=>dist(line[i],p)),length=ds.reduce((a,b)=>a+b,0),left=length/2
  for(let i=0;i<ds.length;i++){
@@ -68,6 +68,36 @@ function changeLayer(key){
  if(mode==='layers')layerList()
 }
 function stageFor(id){return S.find(s=>s.segments.some(v=>v[0]==id))}
+// Use the ordered OSM relation members in the stage snapshot, not numeric way IDs.
+function segmentSequence(x=stage){return [...new Set(x.segments.map(v=>+v[0]).filter(id=>wayTags[id]))]}
+function segmentNavigation(x,id){
+ const ids=segmentSequence(x),i=ids.indexOf(+id)
+ const control=(delta,key,label,disabled,primary=false)=>'<button class="'+(primary?'primary segmentNext':'circle')+'" onclick="moveSegment('+delta+')" title="'+esc(label)+'" aria-label="'+esc(label)+'" '+(disabled?'disabled':'')+'>'+(primary?esc(label):'')+ic(key)+'</button>'
+ return '<div class="segmentNav">'+btn('layerList()','← '+T('Layers','Lager'))+'<div class="segmentStep">'+(i>=0?'<span class="segmentCounter" aria-label="'+esc(T('Segment','Segment'))+'">'+(i+1)+' / '+ids.length+'</span>':'')+control(-1,'left',T('Previous segment','Föregående segment'),i<=0)+control(1,'right',T('Next segment','Nästa segment'),i<0||i===ids.length-1,true)+'</div></div>'
+}
+function moveSegment(delta){
+ if(mode!=='segment')return
+ const ids=segmentSequence(stage),i=ids.indexOf(+activeWay),target=ids[i+delta]
+ if(i<0||!target)return
+ openWay(target)
+ jumpToSegment(target)
+}
+function jumpToSegment(id){
+ if(mode!=='segment'||activeWay!==id)return
+ const p=segmentMap.get(id)?.a
+ if(!p||track.length<2||!total){wayNavPending=id;return}
+ wayNavPending=0
+ // Project the selected segment midpoint onto the flyby route; update route progress as well as the map.
+ const scale=111195*Math.cos(p[1]*Math.PI/180),ky=111195
+ let best=Infinity,metre=0
+ for(let i=1;i<track.length;i++){
+  const x=(track[i-1][0]-p[0])*scale,y=(track[i-1][1]-p[1])*ky
+  const dx=(track[i][0]-track[i-1][0])*scale,dy=(track[i][1]-track[i-1][1])*ky,den=dx*dx+dy*dy
+  const t=den?Math.max(0,Math.min(1,-(x*dx+y*dy)/den)):0,d=Math.hypot(x+t*dx,y+t*dy)
+  if(d<best){best=d;metre=len[i-1]+t*(len[i]-len[i-1])}
+ }
+ zoom=Math.max(16,zoom);seek(Math.max(0,Math.min(1,metre/total)));focusFeature(p)
+}
 function layerList(preserveMapillary=false){
  if(playing)toggle()
  mode='layers';panel.hidden=false;selected='';wikiSelected='';wikiPending='';grillSelected='';grillPending='';mapiSelected='';if(!preserveMapillary&&!mapiUnresolved)mapiPending='';url()
@@ -164,11 +194,11 @@ function focusFeature(a){if(!map||!a)return;map.easeTo({center:a,zoom:Math.max(1
 function openWay(id,focus=false){
  if(!wayTags[id])return
  if(playing)toggle()
- let x=stageFor(id)||stage
+ let x=stage.segments.some(v=>+v[0]===+id)?stage:stageFor(id)||stage
  if(!flying||stage!==x)go(x.order-1)
- activeWay=id;mode='segment';panel.hidden=false;selected='';url()
+ wayNavPending=0;activeWay=+id;mode='segment';panel.hidden=false;selected='';url()
  let p=atlas(x).items.find(v=>v.ways.includes(id))
- box(x.title,btn('layerList()','← '+T('Layers','Lager'))+wayMapillary(id)+'<div id="wayImage">'+wayPhoto(id,p)+'</div><h3>'+T('Trail properties','Ledegenskaper')+'</h3><section id="wayInfo">'+wayInfo(id)+'</section>'+btn('share()',ic('share')+' URL'))
+ box(x.title,segmentNavigation(x,id)+wayMapillary(id)+'<div id="wayImage">'+wayPhoto(id,p)+'</div><h3>'+T('Trail properties','Ledegenskaper')+'</h3><section id="wayInfo">'+wayInfo(id)+'</section>'+btn('share()',ic('share')+' URL'))
  if(focus)focusFeature(segmentMap.get(id)?.a)
  markWay()
 }
@@ -182,6 +212,7 @@ function openAccess(i,focus=false){
 function markWay(){if(map?.getLayer('selected-way'))map.setFilter('selected-way',['==',['get','way'],mode==='segment'?activeWay:-1])}
 function redrawSegments(){
  layerUI();geometryStatus();refreshCharacters();mapiSnapshot()
+ if(wayNavPending&&mode==='segment'&&activeWay===wayNavPending&&segmentMap.has(wayNavPending))jumpToSegment(wayNavPending)
  if(mode==='segment'&&$('#wayInfo')){let info=$('#wayInfo'),expanded=info.querySelector('.rawTags')?.open;info.innerHTML=wayInfo(activeWay);if(expanded&&info.querySelector('.rawTags'))info.querySelector('.rawTags').open=true}
  if(flying&&!base)draw()
  if(!map?.getSource('cursor'))return
