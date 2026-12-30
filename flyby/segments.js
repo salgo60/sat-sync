@@ -104,11 +104,11 @@ const tagExamples={
  'surface=wood':['Bridge-path-straight-wooden_(24029070260).jpg','8/85','330','www.Pixel.la Free Stock Photos','CC0','publicdomain/zero/1.0'],
  'trailblazed=symbols':['SAT_symbol_band.jpg','3/39','250','Salgo60','CC0','publicdomain/zero/1.0']
 }
-function wikiKey(k){return osmWiki+'Key:'+e(k)+'?uselang='+(sv?'sv':'en')}
+function wikiKey(k){return osmWiki+'Key:'+e(k)+'?uselang='+wikiLanguage()}
 function wikiValue(k,v){
  // The key page is authoritative for trailblazed, trail_visibility and sac_scale values.
  if(['trailblazed','trail_visibility','sac_scale','smoothness','tracktype'].includes(k))return wikiKey(k)
- return osmWiki+'Tag:'+e(k)+'='+e(v)+'?uselang='+(sv?'sv':'en')
+ return osmWiki+'Tag:'+e(k)+'='+e(v)+'?uselang='+wikiLanguage()
 }
 function exampleImage(k,v){
  let ex=tagExamples[k+'='+v];if(!ex)return ''
@@ -171,7 +171,7 @@ function openAccess(i,focus=false){
  let v=accessPlaces[i];if(!v)return
  if(playing)toggle()
  activePlace=i;mode='access';panel.hidden=false;selected='';url();markWay()
- box(esc(v.name),btn('layerList()','← '+T('Layers','Lager'))+'<div class="wayHead">'+link(osm+v.osm,'OSM '+v.osm)+'<b>♿ wheelchair=yes</b></div><p>'+esc(v.cat)+' · '+v.a[1].toFixed(5)+', '+v.a[0].toFixed(5)+'</p>'+(v.t.wikidata?link(wd+v.t.wikidata,'Wikidata'):'')+tagTable(v.t)+btn('share()',ic('share')+' URL'))
+ box(esc(v.name),btn('layerList()','← '+T('Layers','Lager'))+'<div class="wayHead">'+link(osm+v.osm,'OSM '+v.osm)+'<b>♿ wheelchair=yes</b></div><p>'+esc(categoryLabel(v.cat))+' · '+v.a[1].toFixed(5)+', '+v.a[0].toFixed(5)+'</p>'+(v.t.wikidata?link(wd+v.t.wikidata,'Wikidata'):'')+tagTable(v.t)+btn('share()',ic('share')+' URL'))
  if(focus)focusFeature(v.a)
 }
 function markWay(){if(map?.getLayer('selected-way'))map.setFilter('selected-way',['==',['get','way'],mode==='segment'?activeWay:-1])}

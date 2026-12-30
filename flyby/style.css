@@ -54,3 +54,15 @@ nav a{font-size:14px;font-weight:550;color:inherit;text-decoration:none;padding:
 .rawTags summary{font-size:13px}
 .segmentPhoto h3{margin:14px 0 8px;font-size:15px}
 .segmentPhoto img{height:auto;max-height:260px;object-fit:contain;background:#05151f}
+
+/* Release 1.1.0: compact, native-language selector in header and open panels. */
+.releaseVersion{display:block;color:#b8cbd1;font:10px/1.1 monospace;letter-spacing:0;text-transform:none;text-align:left;margin-top:3px}
+.languageSelect{max-width:145px;width:auto;padding:8px 12px;font-size:13px;background:#102e3d;color:#fff;cursor:pointer}
+.panelTools{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.panelTools .languageSelect{max-width:112px;margin:0;padding:7px 8px;border-radius:20px;font-size:12px}
+aside>.between:first-child h2{min-width:0;overflow-wrap:anywhere;line-height:1.13}
+.wikiExcerpt{padding:10px 0 4px;margin:5px 0 12px;border-top:1px solid #ffffff25}
+.wikiExcerpt h3{margin:0 0 8px;font-size:16px}
+.wikiExcerpt p{margin:7px 0;line-height:1.55;white-space:pre-line}
+.wikiExcerpt .fine{font-size:11px}
+@media(max-width:480px){.languageSelect{max-width:108px;padding:7px}.panelTools .languageSelect{max-width:94px}.panelTools .circle{width:34px;height:34px}aside>.between:first-child h2{font-size:23px}.brand{font-size:19px}}

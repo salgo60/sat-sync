@@ -23,7 +23,7 @@ function parseReportMap(d){
 }
 async function reportFetch(u){let r=await fetch(u,{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 async function reportCollection(){
- let u=reportAPI+'&lang='+(sv?'sv':'en'),items=[],seen=new Set()
+ let u=reportAPI+'&lang='+(lang==='sv'?'sv':'en'),items=[],seen=new Set()
  while(u){
   let parsed=new URL(u,reportHost);if(parsed.origin!==reportHost||parsed.pathname!=='/api/reports'||seen.has(parsed.href)||seen.size>=100)throw Error('Invalid report pagination')
   seen.add(parsed.href);let d=await reportFetch(parsed.href)
@@ -42,7 +42,7 @@ function reportNotice(show=true){
  clearTimeout(reportNotifyTimer)
  el.hidden=!show
  if(!show)return
- el.innerHTML='<div class="reportNoticeInner"><div class="reportNoticeIcon '+(reportStatus==='ready'&&!reportItems.length?'clear':'warning')+'">'+(reportStatus==='ready'&&!reportItems.length?'✓':'!')+'</div><div><b>'+esc(reportStatusText())+'</b><div class="fine">'+(reportStatus==='ready'?T('SAT checked','SAT kontrollerat')+' '+new Date(reportChecked).toLocaleTimeString(sv?'sv-SE':'en-GB',{hour:'2-digit',minute:'2-digit'}):link(reportAPI,T('Check source','Kontrollera källan')))+'</div>'+((reportStatus==='ready'&&reportItems.length)?btn("show('reports')",T('View reports','Visa rapporter'),'plain'):'')+'</div>'+circle('reportNotice(false)','close',T('Close','Stäng'))+'</div>'
+ el.innerHTML='<div class="reportNoticeInner"><div class="reportNoticeIcon '+(reportStatus==='ready'&&!reportItems.length?'clear':'warning')+'">'+(reportStatus==='ready'&&!reportItems.length?'✓':'!')+'</div><div><b>'+esc(reportStatusText())+'</b><div class="fine">'+(reportStatus==='ready'?T('SAT checked','SAT kontrollerat')+' '+new Date(reportChecked).toLocaleTimeString(locale(),{hour:'2-digit',minute:'2-digit'}):link(reportAPI,T('Check source','Kontrollera källan')))+'</div>'+((reportStatus==='ready'&&reportItems.length)?btn("show('reports')",T('View reports','Visa rapporter'),'plain'):'')+'</div>'+circle('reportNotice(false)','close',T('Close','Stäng'))+'</div>'
  reportNotifyTimer=setTimeout(()=>{el.hidden=true},6500)
 }
 async function refreshReports(notify=false){
@@ -105,7 +105,7 @@ function reportItemHTML(r){
 function reportPanelHTML(){
  let status='<div class="reportStatus '+(reportStatus==='ready'&&!reportItems.length?'reportClear':'')+'">'+esc(reportStatusText())+'</div>'
  let match=reportSelected&&reportItems.find(r=>(reportID(r.id)||reportID(r.satId)||reportID(r['@id']))===reportSelected)
- return status+(reportStatus==='ready'?'<p class="fine">'+T('Checked at','Kontrollerat')+' '+new Date(reportChecked).toLocaleString(sv?'sv-SE':'en-GB')+'</p>':'')+(reportStatus==='ready'&&reportItems.length&&reportMapStatus==='error'?'<p class="fine">'+T('Map geometry unavailable; list still available.','Kartgeometri saknas för tillfället; listan är tillgänglig.')+'</p>':'')+(match?btn("openReport('')",T('All active reports','Alla aktiva rapporter'))+reportItemHTML(match):reportItems.map(reportItemHTML).join(''))+'<div class="row">'+btn('refreshReports(true)',T('Refresh','Uppdatera'))+link(reportHost+'/report?status=open',T('Open at SAT','Öppna hos SAT'))+'</div><p class="fine">'+link(reportAPI,'JSON · open')+' · '+link(reportHost+'/api/reports?status=all&limit=100','JSON · all')+' · '+link(reportMapAPI,'GeoJSON')+' · '+link(reportHost+'/data-sources',T('Source & terms','Källa och villkor'))+'</p><p class="fine">'+T('Published SAT reports only. An empty list does not guarantee that the trail is free from obstacles.','Endast publicerade SAT-rapporter. En tom lista är ingen garanti för att leden är fri från hinder.')+'</p>'
+ return status+(reportStatus==='ready'?'<p class="fine">'+T('Checked at','Kontrollerat')+' '+new Date(reportChecked).toLocaleString(locale())+'</p>':'')+(reportStatus==='ready'&&reportItems.length&&reportMapStatus==='error'?'<p class="fine">'+T('Map geometry unavailable; list still available.','Kartgeometri saknas för tillfället; listan är tillgänglig.')+'</p>':'')+(match?btn("openReport('')",T('All active reports','Alla aktiva rapporter'))+reportItemHTML(match):reportItems.map(reportItemHTML).join(''))+'<div class="row">'+btn('refreshReports(true)',T('Refresh','Uppdatera'))+link(reportHost+'/report?status=open',T('Open at SAT','Öppna hos SAT'))+'</div><p class="fine">'+link(reportAPI,'JSON · open')+' · '+link(reportHost+'/api/reports?status=all&limit=100','JSON · all')+' · '+link(reportMapAPI,'GeoJSON')+' · '+link(reportHost+'/data-sources',T('Source & terms','Källa och villkor'))+'</p><p class="fine">'+T('Published SAT reports only. An empty list does not guarantee that the trail is free from obstacles.','Endast publicerade SAT-rapporter. En tom lista är ingen garanti för att leden är fri från hinder.')+'</p>'
 }
 function renderReportPanel(){if(mode==='reports'&&$('#reportPanel'))$('#reportPanel').innerHTML=reportPanelHTML()}
 function openReport(id){reportSelected=id;show('reports')}

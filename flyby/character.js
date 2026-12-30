@@ -23,21 +23,21 @@ function characterStats(x,k){
  const rows=[...groups.values()].map(r=>({...r,percent:denom?100*(useLength?r.m:r.count)/denom:0})).sort((a,b)=>b.percent-a.percent||a.v.localeCompare(b.v))
  return {ids,loaded,useLength,length,rows}
 }
-const statNumber=(n,d=1)=>n.toLocaleString(sv?'sv-SE':'en-GB',{minimumFractionDigits:d,maximumFractionDigits:d})
+const statNumber=(n,d=1)=>n.toLocaleString(locale(),{minimumFractionDigits:d,maximumFractionDigits:d})
 function characterChart(x,k){
  const r=characterStats(x,k),title=k==='surface'?T('Surface','Underlag'):T('Way type','Vägtyp')
  const color=v=>v?(characterColors[v]||'#638ca0'):'#5b7080'
  const part=r.rows.map(a=>'<span style="flex:0 0 '+a.percent+'%;background:'+color(a.v)+'" title="'+esc(characterLabel(k,a.v)+' · '+statNumber(a.percent)+'%')+'"></span>').join('')
  const list=r.rows.map(a=>{
  let name=characterLabel(k,a.v),raw=a.v&&name!==a.v?' <code>'+esc(a.v)+'</code>':''
- let u='https://wiki.openstreetmap.org/wiki/'+(a.v&&!/[;,]/.test(a.v)?'Tag:'+e(k+'='+a.v):'Key:'+k)
+ let u='https://wiki.openstreetmap.org/wiki/'+(a.v&&!/[;,]/.test(a.v)?'Tag:'+e(k+'='+a.v):'Key:'+k)+'?uselang='+wikiLanguage()
  return '<div class="characterRow"><span><i style="background:'+color(a.v)+'"></i>'+link(u,name)+raw+'</span><span>'+(r.useLength?statNumber(a.m/1000,2)+' km':a.count+' '+T('seg.','seg.'))+'</span><b>'+statNumber(a.percent)+'%</b></div>'
  }).join('')
  return '<div class="characterChart"><h4>'+title+' <code>'+k+'=*</code></h4><div class="characterBar" role="img" aria-label="'+esc(title)+'">'+part+'</div>'+list+'</div>'
 }
 function characterBody(x){
  const r=characterStats(x,'surface')
- return '<div class="characterMeta fine">'+(r.useLength?T('Approx. '+statNumber(r.length/1000,2)+' km · length-weighted','Ca '+statNumber(r.length/1000,2)+' km · längdviktat'):T('By number of segments · lengths unavailable','Efter antal segment · längd saknas')+' ('+r.loaded+'/'+r.ids.length+' '+T('geometries loaded','geometrier inlästa')+')')+' · '+T('tags: 29 Dec 2026','taggar: 29 dec 2026')+'</div>'+characterChart(x,'surface')+characterChart(x,'highway')
+ return '<div class="characterMeta fine">'+(r.useLength?T('Approx. {n} km · length-weighted','Ca {n} km · längdviktat').replace('{n}',statNumber(r.length/1000,2)):T('By number of segments · lengths unavailable','Efter antal segment · längd saknas')+' ('+r.loaded+'/'+r.ids.length+' '+T('geometries loaded','geometrier inlästa')+')')+' · '+T('tags: 29 Dec 2026','taggar: 29 dec 2026')+'</div>'+characterChart(x,'surface')+characterChart(x,'highway')
 }
 function characterPreview(x){
  const r=characterStats(x,'surface')
