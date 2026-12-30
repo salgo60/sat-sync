@@ -104,3 +104,9 @@ aside>.between:first-child h2{min-width:0;overflow-wrap:anywhere;line-height:1.1
 #gpsStop{display:block;color:#a8d7ff;padding:4px 0 0;font-size:12px}
 .gpsTracking .near{display:none!important}
 @media(max-height:700px){#gpsStatus{top:0}}
+
+.directionRow{gap:9px!important;align-items:center;margin:10px 0 4px}
+.dock .directionRow input{flex:1;min-width:0;width:auto;margin:0}
+#walkDirection{padding:7px 10px;font-size:12px;line-height:1.2;flex-shrink:0}
+#walkDirection[aria-pressed=true]{color:#10221a;background:var(--lime);border-color:transparent}
+@media(max-height:510px){.directionRow{margin:4px 0}.dock #walkDirection{padding:5px 8px}}
