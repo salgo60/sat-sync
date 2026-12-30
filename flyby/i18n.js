@@ -1,11 +1,14 @@
 // SAT FlyBy v1.6.0 — local UI translations, no external translation service.
 // English keys are the existing source strings; Swedish stays in T() call sites.
 // Values below use this order: de, fr, fi, no (Bokmål), nl, zh (Simplified).
-const FLYBY_VERSION='1.7.0'
+const FLYBY_VERSION='1.7.1'
 const RELEASE_NOTES='https://github.com/salgo60/Stockholm_Archipelago_Trail/issues/535'
 const LANGS={en:{name:'English',locale:'en-GB',wiki:'en'},sv:{name:'Svenska',locale:'sv-SE',wiki:'sv'},de:{name:'Deutsch',locale:'de-DE',wiki:'de'},fr:{name:'Français',locale:'fr-FR',wiki:'fr'},fi:{name:'Suomi',locale:'fi-FI',wiki:'fi'},no:{name:'Norsk bokmål',locale:'nb-NO',wiki:'no'},nl:{name:'Nederlands',locale:'nl-NL',wiki:'nl'},zh:{name:'简体中文',locale:'zh-CN',wiki:'zh'}}
 const LOCALE_COLUMNS=['de','fr','fi','no','nl','zh']
 const LANG_TEXT={
+"Reverse":["Rückwärts","Arrière","Taaksepäin","Bakover","Achteruit","反向"],
+"Forward":["Vorwärts","Avant","Eteenpäin","Forover","Vooruit","正向"],
+"Reverse walking direction":["Wanderrichtung umkehren","Inverser le sens de marche","Vaihda kulkusuunta","Snu vandreretningen","Wandelrichting omkeren","反转徒步方向"],
 "Follow me":["Mir folgen","Me suivre","Seuraa minua","Følg meg","Volg mij","跟随我"],
 "Stop GPS":["GPS stoppen","Arrêter le GPS","Pysäytä GPS","Stopp GPS","GPS stoppen","停止 GPS"],
 "Location permission denied":["Standortzugriff verweigert","Accès à la position refusé","Sijaintilupa evätty","Posisjonstilgang avslått","Locatietoegang geweigerd","位置权限被拒绝"],
