@@ -1,11 +1,17 @@
 // SAT FlyBy v1.6.0 — local UI translations, no external translation service.
 // English keys are the existing source strings; Swedish stays in T() call sites.
 // Values below use this order: de, fr, fi, no (Bokmål), nl, zh (Simplified).
-const FLYBY_VERSION='1.6.1'
+const FLYBY_VERSION='1.7.0'
 const RELEASE_NOTES='https://github.com/salgo60/Stockholm_Archipelago_Trail/issues/535'
 const LANGS={en:{name:'English',locale:'en-GB',wiki:'en'},sv:{name:'Svenska',locale:'sv-SE',wiki:'sv'},de:{name:'Deutsch',locale:'de-DE',wiki:'de'},fr:{name:'Français',locale:'fr-FR',wiki:'fr'},fi:{name:'Suomi',locale:'fi-FI',wiki:'fi'},no:{name:'Norsk bokmål',locale:'nb-NO',wiki:'no'},nl:{name:'Nederlands',locale:'nl-NL',wiki:'nl'},zh:{name:'简体中文',locale:'zh-CN',wiki:'zh'}}
 const LOCALE_COLUMNS=['de','fr','fi','no','nl','zh']
 const LANG_TEXT={
+"Follow me":["Mir folgen","Me suivre","Seuraa minua","Følg meg","Volg mij","跟随我"],
+"Stop GPS":["GPS stoppen","Arrêter le GPS","Pysäytä GPS","Stopp GPS","GPS stoppen","停止 GPS"],
+"Location permission denied":["Standortzugriff verweigert","Accès à la position refusé","Sijaintilupa evätty","Posisjonstilgang avslått","Locatietoegang geweigerd","位置权限被拒绝"],
+"Location unavailable":["Standort nicht verfügbar","Position indisponible","Sijainti ei ole saatavilla","Posisjon ikke tilgjengelig","Locatie niet beschikbaar","位置不可用"],
+"Finding your position…":["Standort wird ermittelt…","Recherche de votre position…","Etsitään sijaintiasi…","Finner posisjonen din…","Je locatie wordt gezocht…","正在查找你的位置…"],
+"GPS – tap target to follow":["GPS – Zielsymbol zum Folgen antippen","GPS – toucher la cible pour suivre","GPS – seuraa napauttamalla tähtäintä","GPS – trykk på målet for å følge","GPS – tik op het doel om te volgen","GPS – 点按目标以跟随"],
 "Next segment":["Nächster Abschnitt","Segment suivant","Seuraava osuus","Neste segment","Volgend segment","下一路段"],
 "Previous segment":["Vorheriger Abschnitt","Segment précédent","Edellinen osuus","Forrige segment","Vorig segment","上一路段"],
 "All POI":["Alle POI","Tous les POI","Kaikki POI","Alle POI","Alle POI","所有兴趣点"],
