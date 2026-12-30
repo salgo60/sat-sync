@@ -85,11 +85,11 @@ aside>.between:first-child h2{min-width:0;overflow-wrap:anywhere;line-height:1.1
 @media(min-width:851px) and (max-width:1450px){#layerBar .mapiChip,#layerBar .grillChip{display:none}}
 @media(min-width:851px) and (max-width:1150px){#layerBar .wikiChip,#layerBar .reportsChip{display:none}}
 @media(max-width:610px){#layerBar .cyan{display:none}#layerBar button{font-size:11px;padding:8px 6px}}
-.mapiFollowButton{border-color:#a2ffb5;color:#a2ffb5}
+.mapiFollowButton.primary{background:#a2ffb5;border-color:#a2ffb5;color:#123328}
 .mapiSyncForm{display:grid;gap:8px;padding:12px;border:1px solid #a2ffb566;border-radius:10px;margin:9px 0}
 .mapiSyncForm input[type=password]{width:100%;min-width:0;background:#08212d;padding:10px;border:1px solid #8fcdb8;border-radius:6px;cursor:text}
 .mapiSDK{position:relative;width:100%;height:clamp(280px,44vh,500px);margin-top:8px;border-radius:9px;overflow:hidden;background:#071e2b}
 .mapiSyncControls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-.mapiSyncControls label{display:flex;gap:6px;align-items:center;font-size:.85em}
+.mapiSyncControls label{display:flex;gap:6px;align-items:center;font-size:.85em}.mapiSyncControls .mapiFollowCheck{width:auto;margin:0;accent-color:#13df96}
 .mapiCurrentKey{display:inline-block;width:15px;height:15px;border-radius:50%;border:2px solid white;background:#13df96;box-shadow:0 0 0 3px #142b21;margin:0 6px 0 3px;vertical-align:middle}
 .mapiCurrentStatus{overflow-wrap:anywhere}
