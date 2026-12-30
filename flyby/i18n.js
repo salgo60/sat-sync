@@ -1,11 +1,23 @@
-// SAT FlyBy v1.5.0 — local UI translations, no external translation service.
+// SAT FlyBy v1.6.0 — local UI translations, no external translation service.
 // English keys are the existing source strings; Swedish stays in T() call sites.
 // Values below use this order: de, fr, fi, no (Bokmål), nl, zh (Simplified).
-const FLYBY_VERSION='1.5.0'
+const FLYBY_VERSION='1.6.0'
 const RELEASE_NOTES='https://github.com/salgo60/Stockholm_Archipelago_Trail/issues/535'
 const LANGS={en:{name:'English',locale:'en-GB',wiki:'en'},sv:{name:'Svenska',locale:'sv-SE',wiki:'sv'},de:{name:'Deutsch',locale:'de-DE',wiki:'de'},fr:{name:'Français',locale:'fr-FR',wiki:'fr'},fi:{name:'Suomi',locale:'fi-FI',wiki:'fi'},no:{name:'Norsk bokmål',locale:'nb-NO',wiki:'no'},nl:{name:'Nederlands',locale:'nl-NL',wiki:'nl'},zh:{name:'简体中文',locale:'zh-CN',wiki:'zh'}}
 const LOCALE_COLUMNS=['de','fr','fi','no','nl','zh']
 const LANG_TEXT={
+"All POI":["Alle POI","Tous les POI","Kaikki POI","Alle POI","Alle POI","所有兴趣点"],
+"Follow on map":["Auf Karte folgen","Suivre sur la carte","Seuraa kartalla","Følg på kartet","Volgen op kaart","在地图上跟随"],
+"Camera position":["Kameraposition","Position de la caméra","Kameran sijainti","Kameraposisjon","Camerapositie","相机位置"],
+"Start synchronized viewer":["Synchronisierte Ansicht starten","Ouvrir la visionneuse synchronisée","Avaa synkronoitu katselin","Start synkronisert visning","Gesynchroniseerde viewer starten","启动同步查看器"],
+"Stop synchronized viewer":["Synchronisierte Ansicht schließen","Fermer la visionneuse synchronisée","Sulje synkronoitu katselin","Stopp synkronisert visning","Gesynchroniseerde viewer sluiten","停止同步查看器"],
+"Center map on camera":["Karte auf Kamera zentrieren","Centrer la carte sur la caméra","Keskitä kartta kameraan","Sentrer kartet på kameraet","Kaart op camera centreren","将地图居中到相机"],
+"Camera position unavailable":["Kameraposition fehlt","Position de la caméra indisponible","Kameran sijainti puuttuu","Kameraposisjon mangler","Camerapositie niet beschikbaar","相机位置不可用"],
+"Loading MapillaryJS…":["MapillaryJS wird geladen…","Chargement de MapillaryJS…","Ladataan MapillaryJS…","Laster MapillaryJS…","MapillaryJS laden…","正在加载 MapillaryJS…"],
+"Could not open synchronized viewer. Check the client token and network.":["Synchronisierte Ansicht konnte nicht geöffnet werden. Token und Netzwerk prüfen.","Impossible d’ouvrir la visionneuse. Vérifiez le jeton et le réseau.","Katselinta ei voitu avata. Tarkista tunnus ja verkko.","Kunne ikke åpne viseren. Sjekk token og nettverk.","Viewer kon niet worden geopend. Controleer token en netwerk.","无法打开同步查看器。请检查令牌和网络。"],
+"Mapillary client token required. It stays in this tab's memory while the viewer is open; it is not saved or included in links.":["Mapillary-Client-Token erforderlich. Nur im Arbeitsspeicher dieses Tabs, nicht gespeichert oder in Links enthalten.","Jeton client Mapillary requis. Il reste en mémoire dans cet onglet, sans être enregistré ni ajouté aux liens.","Mapillary-asiakastunnus tarvitaan. Tunnus jää välilehden muistiin eikä tallennu linkkeihin.","Mapillary-klienttoken kreves. Den beholdes bare i fanens minne, ikke lagret eller i lenker.","Mapillary-clienttoken vereist. Alleen in het geheugen van dit tabblad, niet opgeslagen of in links.","需要 Mapillary 客户端令牌。仅保留在此标签页内存中，不会保存或加入链接。"],
+"Current image":["Aktuelles Bild","Image actuelle","Nykyinen kuva","Gjeldende bilde","Huidige afbeelding","当前图像"],
+
 "View interactive image":["Interaktives Bild anzeigen","Afficher l’image interactive","Näytä interaktiivinen kuva","Vis interaktivt bilde","Interactief beeld tonen","查看交互图像"],
 "Open in Mapillary":["In Mapillary öffnen","Ouvrir dans Mapillary","Avaa Mapillaryssa","Åpne i Mapillary","Open in Mapillary","在 Mapillary 中打开"],
 "Mapillary image ID":["Mapillary-Bild-ID","ID d’image Mapillary","Mapillary-kuvatunnus","Mapillary-bilde-ID","Mapillary-beeld-ID","Mapillary 图像 ID"],

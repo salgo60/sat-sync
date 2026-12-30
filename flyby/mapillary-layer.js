@@ -18,11 +18,12 @@ const mapiCoverage=s=>mapiApp+'?lat='+s.lat+'&lng='+s.lon+'&z=15'
 function mapillaryIds(v){return [...new Set(String(v||'').split(';').map(x=>x.trim()).filter(mapiId))]}
 function mapillaryViewer(id){
  if(!mapiId(id))return ''
- return '<div class="mapiViewer" data-image-key="'+esc(id)+'"><div class="row mapiViewerActions"><button type="button" class="primary" onclick="loadMapillaryViewer(this)">'+ic('photo')+esc(T('View interactive image','Visa interaktiv bild'))+'</button>'+link(mapiImage(id),T('Open in Mapillary','Öppna i Mapillary'))+'</div><p class="fine">'+esc(T('Mapillary image ID','Mapillary bild-ID'))+': '+esc(id)+' · '+esc(T('Drag to look around if this is a 360° panorama.','Dra i bilden för att se dig omkring om den är ett 360°-panorama.'))+'</p></div>'
+ return '<div class="mapiViewer" data-image-key="'+esc(id)+'"><div class="row mapiViewerActions"><button type="button" onclick="loadMapillaryViewer(this)">'+ic('photo')+esc(T('View interactive image','Visa interaktiv bild'))+'</button>'+'<button type="button" class="primary mapiFollowButton" onclick="mapillarySyncPrompt(this)">'+esc(T('Follow on map','Följ på kartan'))+'</button>'+link(mapiImage(id),T('Open in Mapillary','Öppna i Mapillary'))+'</div><p class="fine">'+esc(T('Mapillary image ID','Mapillary bild-ID'))+': '+esc(id)+' · '+esc(T('Drag to look around if this is a 360° panorama.','Dra i bilden för att se dig omkring om den är ett 360°-panorama.'))+'</p><div class="mapiSyncHost"></div></div>'
 }
 function loadMapillaryViewer(button){
  const host=button.closest('.mapiViewer'),id=host?.dataset.imageKey
  if(!host||!mapiId(id)||host.querySelector('iframe'))return
+ stopMapillarySync()
  const frame=document.createElement('iframe')
  frame.title='Mapillary '+id
  frame.className='mapiEmbed'
@@ -158,7 +159,8 @@ function mapiSearchStatus(){
 function mapiLayerUI(){
  const badge=panel.querySelector('[data-mapi-layer-label]');if(badge)badge.textContent=mapiLabel()
  const el=$('#mapiLayerInfo');if(!el)return
- if(!mapiOn){el.innerHTML='';return}
+ if(!mapiOn){if(el.querySelector('.mapiSDK,.mapiSyncForm'))stopMapillarySync();el.innerHTML='';return}
+ if(el.querySelector('.mapiSDK,.mapiSyncForm,.mapiEmbed'))return
  // Do not discard a token someone is currently typing when another source finishes.
  const input=el.querySelector('input[name=mapiToken]')
  const typing=input===document.activeElement&&input?.value
@@ -183,10 +185,11 @@ function mapiLayerUI(){
 }
 function mapiRefresh(){
  mapiReconcile();redrawMapillary()
+ if(panel.querySelector('.mapiSDK,.mapiSyncForm'))return
  if(mapiOn&&mapiPending&&mapiPlaces.some(p=>p.id===mapiPending)){
   const id=mapiPending;mapiPending='';mapiUnresolved=false;openMapillary(id,true)
  }else if(mapiOn&&mapiPending&&!mapiUnresolved&&Object.values(mapiState).every(s=>s==='done'||s==='error')){mapiUnresolved=true;if(!mode)layerList(true);else mapiLayerUI()}
- if(mapiOn&&mode==='mapillary'&&mapiSelected&&mapiPlaces.some(p=>p.id===mapiSelected)&&!panel.querySelector('.mapiEmbed'))openMapillary(mapiSelected)
+ if(mapiOn&&mode==='mapillary'&&mapiSelected&&mapiPlaces.some(p=>p.id===mapiSelected)&&!panel.querySelector('.mapiEmbed,.mapiSDK,.mapiSyncForm'))openMapillary(mapiSelected)
 }
 function mapiBounds(){
  return [Math.min(...grillStageBounds.map(b=>b.minX))-.02,Math.min(...grillStageBounds.map(b=>b.minY))-.01,Math.max(...grillStageBounds.map(b=>b.maxX))+.02,Math.max(...grillStageBounds.map(b=>b.maxY))+.01]
@@ -224,7 +227,7 @@ function startMapillary(retry=false){
 }
 function toggleMapillary(){
  mapiOn=!mapiOn
- if(!mapiOn){mapiPending='';mapiUnresolved=false;if(mode==='mapillary')closePane()}
+ if(!mapiOn){stopMapillarySync();mapiPending='';mapiUnresolved=false;if(mode==='mapillary')closePane()}
  redrawMapillary();url();if(mode==='layers')layerList()
  if(mapiOn)startMapillary(true)
 }
@@ -267,6 +270,7 @@ async function searchMapillary360(token){
 }
 function openMapillary(id,focus=false){
  const p=mapiPlaces.find(x=>x.id===id);if(!p)return
+ stopMapillarySync()
  if(playing)toggle()
  mapiOn=true;mapiSelected=id;mapiPending='';mapiUnresolved=false;wikiSelected='';wikiPending='';grillSelected='';grillPending='';selected='';mode='mapillary';panel.hidden=false;markWay();url()
  const refs=p.refs.map(r=>'<p>'+link(r.source==='OSM'?osm+r.ref:wd+r.ref,r.source+' '+r.ref)+(r.snapshot?' · '+esc(T('OSM tag snapshot','OSM-taggsnapshot')+' · '+r.snapshot):'')+(r.name?' · '+esc(r.name):'')+'</p>').join('')

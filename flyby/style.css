@@ -78,3 +78,18 @@ aside>.between:first-child h2{min-width:0;overflow-wrap:anywhere;line-height:1.1
 
 /* On-demand Mapillary photo viewer; fits the pane, fullscreen via Mapillary. */
 .mapiLinked{margin:12px 0 16px;padding:12px;border:1px solid #21c98066;border-radius:12px;background:#102e2a}.mapiLinked h3{margin-top:0}.mapiViewer{margin:8px 0 12px}.mapiViewerActions{flex-wrap:wrap;gap:8px}.mapiViewerActions button{white-space:normal}.mapiViewer .fine{overflow-wrap:anywhere;margin:7px 0}.mapiEmbed{display:block;width:100%;height:clamp(250px,40vh,460px);border:0;border-radius:9px;background:#071e2b;margin-top:8px}.mapiLookup{display:grid;gap:6px;margin:12px 0}.mapiLookup .row{gap:6px}.mapiLookup input{min-width:0;flex:1;width:100%}.mapiLookup button{flex-shrink:0}.mapiLookup label{font-size:.85em}
+
+/* v1.6.0: independent POI and live camera. Keep compass clear of the layer chips. */
+.poiBlue{--dot:#73daff}
+@media(min-width:851px){#compass{bottom:calc(100% + 59px);left:0;right:auto}#layerBar{max-width:calc(100vw - 48px);white-space:nowrap}#layerBar button{padding:9px 10px;gap:5px}#layerStats{bottom:calc(100% + 65px);max-width:calc(100% - 160px);white-space:normal}}
+@media(min-width:851px) and (max-width:1450px){#layerBar .mapiChip,#layerBar .grillChip{display:none}}
+@media(min-width:851px) and (max-width:1150px){#layerBar .wikiChip,#layerBar .reportsChip{display:none}}
+@media(max-width:610px){#layerBar .cyan{display:none}#layerBar button{font-size:11px;padding:8px 6px}}
+.mapiFollowButton{border-color:#a2ffb5;color:#a2ffb5}
+.mapiSyncForm{display:grid;gap:8px;padding:12px;border:1px solid #a2ffb566;border-radius:10px;margin:9px 0}
+.mapiSyncForm input[type=password]{width:100%;min-width:0;background:#08212d;padding:10px;border:1px solid #8fcdb8;border-radius:6px;cursor:text}
+.mapiSDK{position:relative;width:100%;height:clamp(280px,44vh,500px);margin-top:8px;border-radius:9px;overflow:hidden;background:#071e2b}
+.mapiSyncControls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.mapiSyncControls label{display:flex;gap:6px;align-items:center;font-size:.85em}
+.mapiCurrentKey{display:inline-block;width:15px;height:15px;border-radius:50%;border:2px solid white;background:#13df96;box-shadow:0 0 0 3px #142b21;margin:0 6px 0 3px;vertical-align:middle}
+.mapiCurrentStatus{overflow-wrap:anywhere}

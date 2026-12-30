@@ -44,14 +44,14 @@ async function fillMissing(){
  }
  }finally{loadingAll=false;redrawSegments()}
 }
-function layerURL(){return (dots?'':'&dots=0')+(wheel?'&wheel=1':'')+(wheelPOI?'&access=1':'')+(reportsOn?'&reports=1':'')+(wikiOn?'&wiki=1':'')+(grillOn?'&grill=1':'')+(mapiOn?'&mapillary=1':'')+((mode==='mapillary'&&mapiSelected||mapiPending)?'&mapillaryid='+e(mode==='mapillary'&&mapiSelected||mapiPending):'')+((mode==='grill'&&grillSelected||grillPending)?'&grillid='+e(mode==='grill'&&grillSelected||grillPending):'')+((mode==='detail'&&wikiSelected||wikiPending)?'&wikidata='+e(mode==='detail'&&wikiSelected||wikiPending):'')+(mode==='segment'?'&way='+activeWay:mode==='access'?'&place='+accessPlaces[activePlace].osm:'')}
+function layerURL(){return (poiOn?'':'&pois=0')+(dots?'':'&dots=0')+(wheel?'&wheel=1':'')+(wheelPOI?'&access=1':'')+(reportsOn?'&reports=1':'')+(wikiOn?'&wiki=1':'')+(grillOn?'&grill=1':'')+(mapiOn?'&mapillary=1':'')+(mapillaryShareId()?'&mapillaryid='+e(mapillaryShareId()):'')+((mode==='grill'&&grillSelected||grillPending)?'&grillid='+e(mode==='grill'&&grillSelected||grillPending):'')+((mode==='detail'&&wikiSelected||wikiPending)?'&wikidata='+e(mode==='detail'&&wikiSelected||wikiPending):'')+(mode==='segment'?'&way='+activeWay:mode==='access'?'&place='+accessPlaces[activePlace].osm:'')}
 function layerUI(){
  let bar=$('#layerBar');if(!bar)return
  let n=segmentMap.size,y=yesIds.filter(id=>segmentMap.has(id)).length
  let chip=(key,active,name,color)=>'<button aria-pressed="'+active+'" onclick="changeLayer(\''+key+'\')" class="chip '+color+'">'+name+'</button>'
- bar.innerHTML=chip('dots',dots,T('Segments','Segment'),'orange')+chip('wheel',wheel,'♿ '+T('Trail','Led'),'cyan')+chip('poi',wheelPOI,'♿ POI','pink')+chip('reports',reportsOn,T('Reports','Problem'),'reportsChip red')+chip('wiki',wikiOn,'Wikipedia','white wikiChip')+chip('grill',grillOn,'Grillplatser.nu','gold grillChip')+chip('mapillary',mapiOn,'Mapillary','mapiGreen mapiChip')+btn("layerList()",T('Layers','Lager'),'moreLayers')
+ bar.innerHTML=chip('dots',dots,T('Segments','Segment'),'orange')+chip('wheel',wheel,'♿ '+T('Trail','Led'),'cyan') +chip('allpoi',poiOn,'POI','poiBlue')+chip('poi',wheelPOI,'♿ POI','pink')+chip('reports',reportsOn,T('Reports','Problem'),'reportsChip red')+chip('wiki',wikiOn,'Wikipedia','white wikiChip')+chip('grill',grillOn,'Grillplatser.nu','gold grillChip')+chip('mapillary',mapiOn,'Mapillary','mapiGreen mapiChip')+btn("layerList()",T('Layers','Lager'),'moreLayers')
  let stats=$('#layerStats')
- if(stats)stats.textContent=(dots?n+'/'+routeIds.length+' '+T('segments','segment')+'  ':'')+(wheel?' · '+y+'/'+yesIds.length+' wheelchair=yes  ':'')+(wheelPOI?' · '+accessPlaces.length+' POI':'')+(reportsOn?' · '+reportStatusText():'')+(wikiOn?' · '+wikiLayerStatus():'')+(grillOn?' · '+grillStatus():'')+(mapiOn?' · '+mapiStatus():'')
+ if(stats)stats.textContent=(dots?n+'/'+routeIds.length+' '+T('segments','segment')+'  ':'')+(wheel?' · '+y+'/'+yesIds.length+' wheelchair=yes  ':'')+(poiOn?' · '+nearby.length+' POI':'')+(wheelPOI?' · '+accessPlaces.length+' ♿ POI':'')+(reportsOn?' · '+reportStatusText():'')+(wikiOn?' · '+wikiLayerStatus():'')+(grillOn?' · '+grillStatus():'')+(mapiOn?' · '+mapiStatus():'')
  let state=$('#layerReportState');if(state)state.textContent=reportStatusText()
 }
 function changeLayer(key){
@@ -61,6 +61,7 @@ function changeLayer(key){
  if(key==='mapillary')return toggleMapillary()
  if(key==='dots')dots=!dots
  if(key==='wheel')wheel=!wheel
+ if(key==='allpoi'){poiOn=!poiOn;if(map?.getSource('poi'))map.getSource('poi').setData(poiFeatureCollection())}
  if(key==='poi')wheelPOI=!wheelPOI
  if(key==='photos')photoPins=!photoPins
  redrawSegments();updatePins();url()
@@ -71,7 +72,7 @@ function layerList(preserveMapillary=false){
  if(playing)toggle()
  mode='layers';panel.hidden=false;selected='';wikiSelected='';wikiPending='';grillSelected='';grillPending='';mapiSelected='';if(!preserveMapillary&&!mapiUnresolved)mapiPending='';url()
  const opt=(key,label,value,cls)=>'<button class="layerRow '+cls+'" aria-pressed="'+value+'" onclick="changeLayer(\''+key+'\')">'+label+'<b>'+(value?'✓':'○')+'</b></button>'
- box(T('Map layers','Kartlager'),opt('dots',T('Segment midpoints','Segmentens mittpunkter'),dots,'orange')+opt('wheel',T('Trail','Led')+' · wheelchair=yes · '+yesIds.length,wheel,'cyan')+opt('poi','POI · wheelchair=yes · '+accessPlaces.length,wheelPOI,'pink')+opt('photos',T('Photo locations','Bildkoordinater'),photoPins,'purple')+opt('reports',reportLabel(),reportsOn,'red')+opt('wiki','<span data-wiki-layer-label>'+esc(wikiLayerLabel())+'</span>',wikiOn,'white')+'<div id="wikiLayerInfo"></div>'+opt('grill','<span data-grill-layer-label>'+esc(grillLayerLabel())+'</span>',grillOn,'gold')+'<div id="grillLayerInfo"></div>'+opt('mapillary','<span data-mapi-layer-label>'+esc(mapiLabel())+'</span>',mapiOn,'mapiGreen')+'<div id="mapiLayerInfo"></div>'+(reportsOn?'<p><span id="layerReportState">'+esc(reportStatusText())+'</span> · '+nav('reports',T('View reports','Visa rapporter'))+'</p>':'')+'<p class="fine">'+T('OSM tags · 29 Dec 2026. A tagged place or segment does not guarantee a continuous accessible route.','OSM-taggar · 29 dec 2026. En märkt plats eller delsträcka garanterar inte en sammanhängande tillgänglig väg.')+'</p><p id="geoStatus"></p>'+btn('fullExtent()',T('Show entire trail','Visa hela leden'))+'<h3>'+stage.title+'</h3>'+stage.segments.filter(([id])=>wayTags[id]).map(([id])=>wayButton(id)).join('')+'<details><summary>♿ '+T('All segments','Alla segment')+' ('+yesIds.length+')</summary>'+yesIds.map(wayButton).join('')+'</details><details><summary>♿ POI ('+accessPlaces.length+')</summary>'+accessPlaces.map((v,i)=>btn('openAccess('+i+',true)',esc(v.name)+' · '+v.osm,'listItem')).join('')+'</details>')
+ box(T('Map layers','Kartlager'),opt('dots',T('Segment midpoints','Segmentens mittpunkter'),dots,'orange')+opt('wheel',T('Trail','Led')+' · wheelchair=yes · '+yesIds.length,wheel,'cyan') +opt('allpoi',T('All POI','Alla POI')+' · '+esc(stage.title)+' · '+nearby.length,poiOn,'poiBlue')+opt('poi','POI · wheelchair=yes · '+accessPlaces.length,wheelPOI,'pink')+opt('photos',T('Photo locations','Bildkoordinater'),photoPins,'purple')+opt('reports',reportLabel(),reportsOn,'red')+opt('wiki','<span data-wiki-layer-label>'+esc(wikiLayerLabel())+'</span>',wikiOn,'white')+'<div id="wikiLayerInfo"></div>'+opt('grill','<span data-grill-layer-label>'+esc(grillLayerLabel())+'</span>',grillOn,'gold')+'<div id="grillLayerInfo"></div>'+opt('mapillary','<span data-mapi-layer-label>'+esc(mapiLabel())+'</span>',mapiOn,'mapiGreen')+'<div id="mapiLayerInfo"></div>'+(reportsOn?'<p><span id="layerReportState">'+esc(reportStatusText())+'</span> · '+nav('reports',T('View reports','Visa rapporter'))+'</p>':'')+'<p class="fine">'+T('OSM tags · 29 Dec 2026. A tagged place or segment does not guarantee a continuous accessible route.','OSM-taggar · 29 dec 2026. En märkt plats eller delsträcka garanterar inte en sammanhängande tillgänglig väg.')+'</p><p id="geoStatus"></p>'+btn('fullExtent()',T('Show entire trail','Visa hela leden'))+'<h3>'+stage.title+'</h3>'+stage.segments.filter(([id])=>wayTags[id]).map(([id])=>wayButton(id)).join('')+'<details><summary>♿ '+T('All segments','Alla segment')+' ('+yesIds.length+')</summary>'+yesIds.map(wayButton).join('')+'</details><details><summary>♿ POI ('+accessPlaces.length+')</summary>'+accessPlaces.map((v,i)=>btn('openAccess('+i+',true)',esc(v.name)+' · '+v.osm,'listItem')).join('')+'</details>')
  geometryStatus();wikiLayerUI();grillLayerUI();mapiLayerUI()
 }
 function geometryStatus(){
@@ -219,6 +220,7 @@ function canvasSegments(g,xy){
  g.beginPath();s.path.forEach(p=>g.lineTo(...xy(p)));g.strokeStyle=selected?'#ffe298':'#10edff';g.lineWidth=8;g.stroke()
  }
  function dot(a,color,r,cb){let [x,y]=xy(a);if(x<0||y<0||x>innerWidth||y>innerHeight)return;g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=color;g.fill();g.strokeStyle='white';g.lineWidth=1.5;g.stroke();canvasHits.push({x,y,cb})}
+ if(poiOn)for(let p of nearby)dot(p.a,'#075c81',5,()=>detail(p.id))
  if(dots)for(let s of segmentMap.values())dot(s.a,'#ff922b',6,()=>openWay(s.id))
  if(wheelPOI)accessPlaces.forEach((v,i)=>dot(v.a,'#ff4cac',9,()=>openAccess(i)))
 }
