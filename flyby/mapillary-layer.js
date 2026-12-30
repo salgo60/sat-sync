@@ -9,7 +9,7 @@ let mapiUnresolved=false
 let mapiPending=mapiId(params.get('mapillaryid'))?params.get('mapillaryid'):''
 let mapiOn=params.get('mapillary')==='1'||!!mapiPending,mapiSelected=''
 const mapiState={osm:'idle',wd:'idle'},mapiGroups=new Map(),mapiSearch=new Map()
-let mapiPlaces=[], mapiSnapshotSize=-1
+let mapiPlaces=[], mapiSnapshotSize=-1, mapiPoiSeeded=false
 const mapiImage=id=>mapiApp+'?focus=photo&pKey='+e(id)
 const mapiCoverage=s=>mapiApp+'?lat='+s.lat+'&lng='+s.lon+'&z=15'
 function mapiNear(a){
@@ -40,17 +40,31 @@ function mapiOSM(elements){
 // segments. Use their actual segment midpoints as object anchors, even if
 // Overpass is temporarily unavailable; label snapshot provenance explicitly.
 function mapiSnapshot(){
- if(!mapiOn||segmentMap.size===mapiSnapshotSize)return
- mapiSnapshotSize=segmentMap.size
+ if(!mapiOn)return
  let changed=false
+ if(!mapiPoiSeeded){
+  mapiPoiSeeded=true
+  for(const p of MAPILLARY_POI_SNAPSHOT.objects){
+   if(!validWikiCoords(p.a)||!['node','way','relation'].includes(p.type)||!Number.isSafeInteger(p.id))continue
+   for(const image of p.mapillary.split(';').map(x=>x.trim())){
+    const g=mapiGroup(image),ref=p.type+'/'+p.id
+    if(!g||g.refs.has('OSM/'+ref))continue
+    mapiRef(image,{source:'OSM',ref,a:p.a,name:p.name||'',q:mapiQ(p.q)?p.q:null,snapshot:MAPILLARY_POI_SNAPSHOT.generatedAt.slice(0,10)})
+    changed=true
+   }
+  }
+ }
+ if(segmentMap.size!==mapiSnapshotSize){
+ mapiSnapshotSize=segmentMap.size
  for(const [id,seg] of segmentMap){
   const t=wayTags[id];if(!t?.mapillary||!validWikiCoords(seg.a))continue
   for(const image of String(t.mapillary).split(';').map(x=>x.trim())){
    const g=mapiGroup(image),ref='way/'+id
    if(!g||g.refs.has('OSM/'+ref))continue
-   mapiRef(image,{source:'OSM',ref,a:seg.a,name:t.name||'',q:mapiQ(t.wikidata)?t.wikidata:null,snapshot:true})
+   mapiRef(image,{source:'OSM',ref,a:seg.a,name:t.name||'',q:mapiQ(t.wikidata)?t.wikidata:null,snapshot:'2026-12-29'})
    changed=true
   }
+ }
  }
  if(changed)mapiRefresh()
 }
@@ -108,7 +122,7 @@ function mapiLayerUI(){
  const local=mapiPlaces.filter(p=>p.stage.slug===stage.slug),shown=local.slice(0,MAPI_LIST_LIMIT)
  const other=mapiPlaces.filter(p=>p.stage.slug!==stage.slug)
  const unresolved=mapiUnresolved&&mapiPending?'<p>'+link(mapiImage(mapiPending),T('Open shared Mapillary image','Öppna delad Mapillary-bild'))+' · '+esc(T('Position not found in linked sources.','Position saknas i de länkade källorna.'))+'</p>':''
- el.innerHTML='<p class="fine">'+esc(mapiStatus())+'<br>'+link(wd+'Property:P1947','Wikidata · P1947')+' '+mapiStateMark('wd')+' · '+link('https://taginfo.openstreetmap.org/keys/mapillary','OSM · mapillary')+' '+mapiStateMark('osm')+'<br>'+mapiPlaces.filter(p=>p.refs.some(r=>r.snapshot)).length+' '+esc(T('linked images from the local OSM tag snapshot','länkade bilder från lokal OSM-taggsnapshot'))+(Object.values(mapiState).includes('error')?' · '+btn('startMapillary(true)',T('Retry','Försök igen'),'plain'):'')+'</p>'+
+ el.innerHTML='<p class="fine">'+esc(mapiStatus())+'<br>'+link(wd+'Property:P1947','Wikidata · P1947')+' '+mapiStateMark('wd')+' · '+link('https://taginfo.openstreetmap.org/keys/mapillary','OSM · mapillary')+' '+mapiStateMark('osm')+'<br>'+mapiPlaces.filter(p=>p.refs.some(r=>r.snapshot)).length+' '+esc(T('linked images from the local OSM tag snapshot','länkade bilder från lokal OSM-taggsnapshot'))+' · '+link(MAPILLARY_POI_SNAPSHOT.source,T('POI report','POI-rapport'))+(Object.values(mapiState).includes('error')?' · '+btn('startMapillary(true)',T('Retry','Försök igen'),'plain'):'')+'</p>'+
  '<p class="fine">'+esc(T('Within 500 m of the trail line. Linked feature coordinates do not identify the camera position.','Inom 500 m från ledlinjen. Länkade objektkoordinater är inte kamerapositioner.'))+'</p>'+
  '<p>'+link(mapiCoverage(stage),T('Explore Mapillary coverage on','Utforska Mapillarys täckning på')+' '+stage.title)+'</p>'+unresolved+
  '<p class="fine"><span class="mapiKey"></span> '+esc(T('Linked image','Länkad bild'))+' · <span class="mapiKey pano"></span> '+esc(T('Confirmed panorama','Verifierat panorama'))+'</p>'+
@@ -209,13 +223,13 @@ function openMapillary(id,focus=false){
  const p=mapiPlaces.find(x=>x.id===id);if(!p)return
  if(playing)toggle()
  mapiOn=true;mapiSelected=id;mapiPending='';mapiUnresolved=false;wikiSelected='';wikiPending='';grillSelected='';grillPending='';selected='';mode='mapillary';panel.hidden=false;markWay();url()
- const refs=p.refs.map(r=>'<p>'+link(r.source==='OSM'?osm+r.ref:wd+r.ref,r.source+' '+r.ref)+(r.snapshot?' · '+esc(T('OSM tag snapshot · 29 Dec 2026','OSM-taggsnapshot · 29 dec 2026')):'')+(r.name?' · '+esc(r.name):'')+'</p>').join('')
+ const refs=p.refs.map(r=>'<p>'+link(r.source==='OSM'?osm+r.ref:wd+r.ref,r.source+' '+r.ref)+(r.snapshot?' · '+esc(T('OSM tag snapshot','OSM-taggsnapshot')+' · '+r.snapshot):'')+(r.name?' · '+esc(r.name):'')+'</p>').join('')
  const camera=p.cameraPosition
  box(esc(p.name),btn('layerList()','← '+T('Layers','Lager'))+
  '<p class="fine">'+esc(p.stage.title)+' · '+Math.round(p.d)+' m '+esc(T('from the trail','från leden'))+' · '+esc(T('Straight-line distance','Fågelvägen'))+'</p>'+
  '<p>'+link(mapiImage(id),camera?'360° · '+T('View in Mapillary','Visa i Mapillary'):T('Open image in Mapillary','Öppna bilden i Mapillary'))+'</p>'+
  '<p class="fine">'+esc(camera?T('Confirmed panorama · camera position','Verifierat panorama · kameraposition'):T('Linked image · panorama status unknown; marker shows the linked feature, not the camera.','Länkad bild · 360°-status okänd; markören visar det länkade objektet, inte kameran.'))+'</p>'+
- '<p class="fine">'+esc(T('Coordinate source','Koordinatkälla'))+': '+esc(camera?p.camera.source:p.anchor?.snapshot?'OSM · 29 Dec 2026':p.anchor?.source||'')+' · '+p.a[1].toFixed(5)+', '+p.a[0].toFixed(5)+'</p>'+
+ '<p class="fine">'+esc(T('Coordinate source','Koordinatkälla'))+': '+esc(camera?p.camera.source:p.anchor?.snapshot?'OSM · '+p.anchor.snapshot:p.anchor?.source||'')+' · '+p.a[1].toFixed(5)+', '+p.a[0].toFixed(5)+'</p>'+
  (camera&&p.camera.captured?'<p class="fine">'+esc(T('Captured','Fotograferad'))+': '+esc(new Date(p.camera.captured).toLocaleDateString(locale()))+'</p>':'')+
  (p.gap>100?'<p class="licenseNote">'+esc(T('Linked source positions differ by up to','Länkade källpositioner skiljer sig med upp till'))+' '+Math.round(p.gap)+' m</p>':'')+
  '<div class="item">'+refs+link(wd+'Property:P1947','P1947')+' · '+link('https://wiki.openstreetmap.org/wiki/Key:mapillary','mapillary')+'</div>'+
