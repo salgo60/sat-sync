@@ -98,6 +98,7 @@ function centerMapillaryCamera(){
  }else if(flying){zoom=Math.max(zoom,15.5);draw()}
 }
 function setMapillaryFollow(value){
+ if(value&&gpsWatch!==null)stopGPS(false)
  mapiFollow=!!value
  const check=mapiSDKHost?.querySelector('.mapiFollowCheck')
  if(check)check.checked=mapiFollow
