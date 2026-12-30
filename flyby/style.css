@@ -113,3 +113,6 @@ aside>.between:first-child h2{min-width:0;overflow-wrap:anywhere;line-height:1.1
 
 /* Share Your Hike POC */
 .hikeActions{flex-wrap:wrap;gap:8px}.hikeCard{border-left:3px solid;padding:10px 12px;margin:10px 0;background:#ffffff0b;border-radius:8px}.hikeComment{white-space:pre-wrap;overflow-wrap:anywhere}.hikeCard p{margin:6px 0}#hikeForm{display:grid;gap:12px}#hikeForm label{display:grid;gap:4px}#hikeForm input:not([type=checkbox]),#hikeForm select,#hikeForm textarea{width:100%;box-sizing:border-box;color:inherit;background:#143442;border:1px solid #688b93;border-radius:7px;padding:8px;font:inherit}#hikeForm textarea{resize:vertical}
+
+/* Share Your Hike: place and POI picker */
+.hikePOIField{min-width:0;margin:0;padding:10px;border:1px solid #688b93;border-radius:8px;display:grid;gap:8px}.hikePOIField legend{padding:0 6px;font-weight:600}.hikePOIField p,#hikePositionInfo{margin:0;overflow-wrap:anywhere}.hikeRating{color:#f8d45c;font-weight:700;letter-spacing:.04em}.hikeCard a{overflow-wrap:anywhere}
