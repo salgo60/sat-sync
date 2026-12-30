@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:42:18.719533Z",
+  "generatedAt": "2026-12-30T04:30:13.636113Z",
   "source": "https://overpass-api.de/api/interpreter",
   "query": "[out:json][timeout:300];\nrelation(19012437)->.super;\nrelation(r.super)->.sections;\n(.super;.sections;way(r.sections);node(r.sections););\nout body center;",
   "overpassTurboUrl": "https://overpass-turbo.eu/?Q=%5Bout%3Ajson%5D%5Btimeout%3A300%5D%3B%0Arelation%2819012437%29-%3E.super%3B%0Arelation%28r.super%29-%3E.sections%3B%0A%28.super%3B.sections%3Bway%28r.sections%29%3Bnode%28r.sections%29%3B%29%3B%0Aout%20body%20center%3B",
@@ -300,16 +300,16 @@
           "directUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/SAT_Landsort_33.jpg"
         },
         {
+          "value": "https://commons.wikimedia.org/wiki/File:SAT_20250813_Arholma_Vandra_03.jpg",
+          "count": 3,
+          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FFile%3ASAT_20250813_Arholma_Vandra_03.jpg?uselang=sv",
+          "directUrl": "https://commons.wikimedia.org/wiki/File:SAT_20250813_Arholma_Vandra_03.jpg"
+        },
+        {
           "value": "https://commons.wikimedia.org/wiki/File:SAT_%C3%85l%C3%B6_20250805_med_base_camp_Stora_Sand_06.jpg",
           "count": 3,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FFile%3ASAT_%25C3%2585l%25C3%25B6_20250805_med_base_camp_Stora_Sand_06.jpg?uselang=sv",
           "directUrl": "https://commons.wikimedia.org/wiki/File:SAT_%C3%85l%C3%B6_20250805_med_base_camp_Stora_Sand_06.jpg"
-        },
-        {
-          "value": "https://upload.wikimedia.org/wikipedia/commons/b/b1/SAT_%C3%85l%C3%B6_vandring_2025_april_76.jpg",
-          "count": 3,
-          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fb%2Fb1%2FSAT_%25C3%2585l%25C3%25B6_vandring_2025_april_76.jpg?uselang=sv",
-          "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/SAT_%C3%85l%C3%B6_vandring_2025_april_76.jpg"
         }
       ]
     },
@@ -473,8 +473,8 @@
     },
     {
       "key": "width",
-      "count": 403,
-      "percent": 52.3,
+      "count": 404,
+      "percent": 52.4,
       "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:width?uselang=sv",
       "topValues": [
         {
@@ -491,7 +491,7 @@
         },
         {
           "value": "3",
-          "count": 53,
+          "count": 54,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:width%3D3?uselang=sv",
           "directUrl": null
         },
@@ -811,19 +811,19 @@
     },
     {
       "key": "wheelchair",
-      "count": 95,
-      "percent": 12.3,
+      "count": 109,
+      "percent": 14.1,
       "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:wheelchair?uselang=sv",
       "topValues": [
         {
           "value": "no",
-          "count": 53,
+          "count": 59,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dno?uselang=sv",
           "directUrl": null
         },
         {
           "value": "yes",
-          "count": 41,
+          "count": 49,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dyes?uselang=sv",
           "directUrl": null
         },
@@ -4768,9 +4768,15 @@
             },
             {
               "value": "https://commons.wikimedia.org/wiki/File:SAT_20250813_Arholma_Vandra_03.jpg",
-              "count": 3,
+              "count": 5,
               "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FFile%3ASAT_20250813_Arholma_Vandra_03.jpg?uselang=sv",
               "directUrl": "https://commons.wikimedia.org/wiki/File:SAT_20250813_Arholma_Vandra_03.jpg"
+            },
+            {
+              "value": "https://commons.wikimedia.org/wiki/File:SAT_20250813_Arholma_02.jpg",
+              "count": 4,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FFile%3ASAT_20250813_Arholma_02.jpg?uselang=sv",
+              "directUrl": "https://commons.wikimedia.org/wiki/File:SAT_20250813_Arholma_02.jpg"
             },
             {
               "value": "https://commons.wikimedia.org/wiki/File:Arholma_brygga_20250812_03.jpg",
@@ -4785,12 +4791,6 @@
               "directUrl": "https://commons.wikimedia.org/wiki/File:Vandring_norrut_p%C3%A5_SAT_Arholma_20260920_28.jpg"
             },
             {
-              "value": "https://upload.wikimedia.org/wikipedia/commons/3/30/SAT_20250813_Arholma_Vandra_03.jpg",
-              "count": 2,
-              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F3%2F30%2FSAT_20250813_Arholma_Vandra_03.jpg?uselang=sv",
-              "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/SAT_20250813_Arholma_Vandra_03.jpg"
-            },
-            {
               "value": "https://commons.wikimedia.org/wiki/File:SAT_20250813_Arholma_05.jpg",
               "count": 2,
               "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FFile%3ASAT_20250813_Arholma_05.jpg?uselang=sv",
@@ -4803,10 +4803,10 @@
               "directUrl": "https://commons.wikimedia.org/wiki/File:SAT_20250813_Arholma_04.jpg"
             },
             {
-              "value": "https://upload.wikimedia.org/wikipedia/commons/6/6e/SAT_20250813_Arholma_02.jpg",
-              "count": 2,
-              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F6%2F6e%2FSAT_20250813_Arholma_02.jpg?uselang=sv",
-              "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/SAT_20250813_Arholma_02.jpg"
+              "value": "https://commons.wikimedia.org/wiki/File:SAT_etapp_Arholma_05.jpg",
+              "count": 1,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FFile%3ASAT_etapp_Arholma_05.jpg?uselang=sv",
+              "directUrl": "https://commons.wikimedia.org/wiki/File:SAT_etapp_Arholma_05.jpg"
             }
           ]
         },
@@ -5437,7 +5437,7 @@
           "tags": {
             "foot": "designated",
             "highway": "footway",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/d/d9/SAT_Arholma_20250813_-_09.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Arholma_20250813_-_09.jpg",
             "image:license": "CC0",
             "sac_scale": "hiking",
             "surface": "gravel",
@@ -5791,7 +5791,7 @@
           "tags": {
             "foot": "designated",
             "highway": "service",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/b/bb/SAT_Arholma_20250813_vandring_leden_01.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Arholma_20250813_vandring_leden_01.jpg",
             "image:license": "CC0",
             "lanes": "1",
             "name": "Stenbacknäsvägen",
@@ -5896,7 +5896,7 @@
           "tags": {
             "foot": "designated",
             "highway": "tertiary",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/3/30/SAT_20250813_Arholma_Vandra_03.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_20250813_Arholma_Vandra_03.jpg",
             "image:license": "CC0",
             "imagery_used": "https://commons.wikimedia.org/wiki/File:SAT_20250813_Arholma_Vandra_03.jpg",
             "lanes": "1",
@@ -5957,7 +5957,7 @@
           "tags": {
             "foot": "designated",
             "highway": "unclassified",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/6/6e/SAT_20250813_Arholma_02.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_20250813_Arholma_02.jpg",
             "lanes": "1",
             "name": "Arholma Södra byväg",
             "sac_scale": "hiking",
@@ -6010,7 +6010,7 @@
           "tags": {
             "foot": "designated",
             "highway": "unclassified",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/6/6e/SAT_20250813_Arholma_02.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_20250813_Arholma_02.jpg",
             "lanes": "1",
             "name": "Arholma Södra byväg",
             "sac_scale": "hiking",
@@ -6065,7 +6065,7 @@
           "tags": {
             "foot": "designated",
             "highway": "tertiary",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/3/30/SAT_20250813_Arholma_Vandra_03.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_20250813_Arholma_Vandra_03.jpg",
             "image:license": "CC0",
             "imagery_used": "https://commons.wikimedia.org/wiki/File:SAT_20250813_Arholma_Vandra_03.jpg",
             "lanes": "1",
@@ -6289,7 +6289,7 @@
             "foot": "designated",
             "handrail": "yes",
             "highway": "steps",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/SAT_Arholma_20250813_03.jpg/1536px-SAT_Arholma_20250813_03.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Arholma_20250813_03.jpg",
             "image:license": "CC0",
             "name": "Trollstigen",
             "sac_scale": "hiking",
@@ -14896,8 +14896,8 @@
           "percent": 95.7
         },
         "width": {
-          "count": 26,
-          "percent": 56.5
+          "count": 27,
+          "percent": 58.7
         },
         "incline": {
           "count": 1,
@@ -15086,34 +15086,34 @@
               "directUrl": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_%2829%29.jpg"
             },
             {
-              "value": "https://upload.wikimedia.org/wikipedia/commons/f/f1/SAT_Furusund_%285%29.jpg",
-              "count": 2,
-              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Ff%2Ff1%2FSAT_Furusund_%25285%2529.jpg?uselang=sv",
-              "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/SAT_Furusund_%285%29.jpg"
-            },
-            {
-              "value": "https://upload.wikimedia.org/wikipedia/commons/9/95/SAT_Furusund_2025_april_Furusunds_strandv%C3%A4g.jpg",
-              "count": 2,
-              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F9%2F95%2FSAT_Furusund_2025_april_Furusunds_strandv%25C3%25A4g.jpg?uselang=sv",
-              "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/SAT_Furusund_2025_april_Furusunds_strandv%C3%A4g.jpg"
-            },
-            {
               "value": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_grillplats_Myrudden.jpg",
               "count": 1,
               "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FFile%3ASAT_Furusund_grillplats_Myrudden.jpg?uselang=sv",
               "directUrl": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_grillplats_Myrudden.jpg"
             },
             {
-              "value": "https://upload.wikimedia.org/wikipedia/commons/8/85/SAT_Furusund_%2829%29.jpg",
+              "value": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(29).jpg",
               "count": 1,
-              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F8%2F85%2FSAT_Furusund_%252829%2529.jpg?uselang=sv",
-              "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/SAT_Furusund_%2829%29.jpg"
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FFile%3ASAT_Furusund_%2829%29.jpg?uselang=sv",
+              "directUrl": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(29).jpg"
             },
             {
-              "value": "https://upload.wikimedia.org/wikipedia/commons/a/a7/SAT_Furusund_%2828%29.jpg",
+              "value": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(28).jpg",
               "count": 1,
-              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fa%2Fa7%2FSAT_Furusund_%252828%2529.jpg?uselang=sv",
-              "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/SAT_Furusund_%2828%29.jpg"
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FFile%3ASAT_Furusund_%2828%29.jpg?uselang=sv",
+              "directUrl": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(28).jpg"
+            },
+            {
+              "value": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(27).jpg",
+              "count": 1,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FFile%3ASAT_Furusund_%2827%29.jpg?uselang=sv",
+              "directUrl": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(27).jpg"
+            },
+            {
+              "value": "https://upload.wikimedia.org/wikipedia/commons/b/b1/SAT_Furusund_%2823%29.jpg",
+              "count": 1,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fb%2Fb1%2FSAT_Furusund_%252823%2529.jpg?uselang=sv",
+              "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/SAT_Furusund_%2823%29.jpg"
             }
           ]
         },
@@ -15243,8 +15243,8 @@
         },
         {
           "key": "width",
-          "count": 26,
-          "percent": 56.5,
+          "count": 27,
+          "percent": 58.7,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:width?uselang=sv",
           "topValues": [
             {
@@ -15284,15 +15284,15 @@
               "directUrl": null
             },
             {
-              "value": "0.8",
-              "count": 1,
-              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:width%3D0.8?uselang=sv",
+              "value": "3",
+              "count": 2,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:width%3D3?uselang=sv",
               "directUrl": null
             },
             {
-              "value": "3",
+              "value": "0.8",
               "count": 1,
-              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:width%3D3?uselang=sv",
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:width%3D0.8?uselang=sv",
               "directUrl": null
             }
           ]
@@ -15313,6 +15313,26 @@
               "value": "40",
               "count": 2,
               "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:maxspeed%3D40?uselang=sv",
+              "directUrl": null
+            }
+          ]
+        },
+        {
+          "key": "wheelchair",
+          "count": 8,
+          "percent": 17.4,
+          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:wheelchair?uselang=sv",
+          "topValues": [
+            {
+              "value": "yes",
+              "count": 6,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dyes?uselang=sv",
+              "directUrl": null
+            },
+            {
+              "value": "no",
+              "count": 2,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dno?uselang=sv",
               "directUrl": null
             }
           ]
@@ -15628,12 +15648,13 @@
           "tags": {
             "foot": "designated",
             "highway": "path",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/8/85/SAT_Furusund_%2829%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(29).jpg",
             "image:license": "CC0",
             "sac_scale": "hiking",
             "surface": "dirt",
             "trail_visibility": "good",
-            "trailblazed": "no"
+            "trailblazed": "no",
+            "wheelchair": "no"
           }
         },
         {
@@ -15660,13 +15681,14 @@
           "tags": {
             "foot": "designated",
             "highway": "residential",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/a/a7/SAT_Furusund_%2828%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(28).jpg",
             "image:license": "CC0",
             "maxspeed": "70",
             "name": "Fagerviksbacken",
             "surface": "compacted",
             "trail_visibility": "good",
-            "trailblazed": "no"
+            "trailblazed": "no",
+            "wheelchair": "yes"
           }
         },
         {
@@ -15677,13 +15699,14 @@
           "tags": {
             "foot": "designated",
             "highway": "residential",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/9/99/SAT_Furusund_%2827%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(27).jpg",
             "image:license": "CC-0",
             "name": "Fagerviksbacken",
             "sac_scale": "hiking",
             "surface": "compacted",
             "trail_visibility": "no",
-            "trailblazed": "no"
+            "trailblazed": "no",
+            "wheelchair": "yes"
           }
         },
         {
@@ -15762,13 +15785,15 @@
           "role": "",
           "tags": {
             "highway": "residential",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/5/5e/SAT_Furusund_%2818%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(18).jpg",
             "image:license": "CC-0",
             "name": "Duvkällevägen",
             "sac_scale": "hiking",
             "surface": "compacted",
             "trail_visibility": "good",
-            "trailblazed": "no"
+            "trailblazed": "no",
+            "wheelchair": "yes",
+            "width": "3"
           }
         },
         {
@@ -15811,13 +15836,14 @@
           "role": "",
           "tags": {
             "highway": "track",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/b/b4/SAT_Furusund_%2811%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(11).jpg",
             "image:license": "CC-0",
             "sac_scale": "hiking",
             "surface": "compacted",
             "tracktype": "grade2",
             "trail_visibility": "intermediate",
             "trailblazed": "no",
+            "wheelchair": "no",
             "width": "0.4"
           }
         },
@@ -15883,7 +15909,7 @@
           "tags": {
             "foot": "designated",
             "highway": "residential",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/f/f1/SAT_Furusund_%285%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(5).jpg",
             "image:license": "CC0",
             "maxspeed": "70",
             "name": "Nordkapsvägen",
@@ -15891,6 +15917,7 @@
             "surface": "compacted",
             "trail_visibility": "good",
             "trailblazed": "no",
+            "wheelchair": "yes",
             "width": "2.5"
           }
         },
@@ -15902,13 +15929,14 @@
           "tags": {
             "foot": "designated",
             "highway": "residential",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/1/19/SAT_Furusund_Duvk%C3%A4llev%C3%A4gen_-_Monte_Christos_V%C3%A4g.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_Duvk%C3%A4llev%C3%A4gen_-_Monte_Christos_V%C3%A4g.jpg",
             "image:license": "CC0",
             "name": "Karlabacken",
             "sac_scale": "hiking",
             "surface": "gravel",
             "trail_visibility": "good",
             "trailblazed": "no",
+            "wheelchair": "yes",
             "width": "2"
           }
         },
@@ -16014,7 +16042,7 @@
           "role": "",
           "tags": {
             "highway": "residential",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/9/95/SAT_Furusund_2025_april_Furusunds_strandv%C3%A4g.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_2025_april_Furusunds_strandv%C3%A4g.jpg",
             "image:license": "CC0",
             "maxspeed": "70",
             "name": "Furusunds strandväg",
@@ -16022,6 +16050,7 @@
             "surface": "compacted",
             "trail_visibility": "good",
             "trailblazed": "no",
+            "wheelchair": "yes",
             "width": "2"
           }
         },
@@ -16603,10 +16632,10 @@
               "directUrl": "https://commons.wikimedia.org/wiki/File:SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_(107).jpg"
             },
             {
-              "value": "https://upload.wikimedia.org/wikipedia/commons/4/47/SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_%2885%29.jpg",
+              "value": "https://commons.wikimedia.org/wiki/File:SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_(85).jpg",
               "count": 1,
-              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F4%2F47%2FSAT_Fj%25C3%25A4rdl%25C3%25A5ng_2025_april_%252885%2529.jpg?uselang=sv",
-              "directUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_%2885%29.jpg"
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FFile%3ASAT_Fj%25C3%25A4rdl%25C3%25A5ng_2025_april_%2885%29.jpg?uselang=sv",
+              "directUrl": "https://commons.wikimedia.org/wiki/File:SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_(85).jpg"
             }
           ]
         },
@@ -16863,6 +16892,26 @@
           ]
         },
         {
+          "key": "wheelchair",
+          "count": 6,
+          "percent": 20.0,
+          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:wheelchair?uselang=sv",
+          "topValues": [
+            {
+              "value": "no",
+              "count": 4,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dno?uselang=sv",
+              "directUrl": null
+            },
+            {
+              "value": "yes",
+              "count": 2,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dyes?uselang=sv",
+              "directUrl": null
+            }
+          ]
+        },
+        {
           "key": "barrier",
           "count": 1,
           "percent": 3.3,
@@ -17023,6 +17072,7 @@
             "surface": "compacted",
             "trail_visibility": "good",
             "trailblazed": "symbols",
+            "wheelchair": "no",
             "width": "0.5"
           }
         },
@@ -17103,12 +17153,13 @@
             "check_date": "2025-04-20",
             "foot": "designated",
             "highway": "track",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/4/47/SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_%2885%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_(85).jpg",
             "image:license": "CC-0",
             "sac_scale": "hiking",
             "surface": "grass",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "no"
           }
         },
         {
@@ -17119,11 +17170,12 @@
           "tags": {
             "foot": "designated",
             "highway": "path",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/2/21/SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_vattenkran_och_toalett.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_vattenkran_och_toalett.jpg",
             "image:license": "CC:0",
             "sac_scale": "hiking",
             "surface": "compacted",
             "trail_visibility": "good",
+            "wheelchair": "yes",
             "width": "1"
           }
         },
@@ -17226,7 +17278,7 @@
             "check_date": "2026-06-27",
             "foot": "designated",
             "highway": "track",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/0/03/SAT_Fj%C3%A4rdl%C3%A5ng_2025_april.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Fj%C3%A4rdl%C3%A5ng_2025_april.jpg",
             "image:license": "CC-0",
             "sac_scale": "hiking",
             "surface": "gravel",
@@ -17243,13 +17295,14 @@
           "tags": {
             "foot": "designated",
             "highway": "path",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/e/e5/SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_t%C3%A4ltplats_%281%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_t%C3%A4ltplats_(1).jpg",
             "image:license": "CC-0",
             "sac_scale": "hiking",
             "smoothness": "good",
             "surface": "grass",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "yes"
           }
         },
         {
@@ -17260,10 +17313,11 @@
           "tags": {
             "foot": "designated",
             "highway": "path",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/8/8c/SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_%28211%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_(211).jpg",
             "image:license": "CC0",
             "sac_scale": "hiking",
-            "trailblazed:visibility": "good"
+            "trailblazed:visibility": "good",
+            "wheelchair": "no"
           }
         },
         {
@@ -17291,10 +17345,11 @@
           "tags": {
             "foot": "designated",
             "highway": "path",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/f/ff/SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_%28209%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_(209).jpg",
             "image:license": "CC-0",
             "sac_scale": "hiking",
             "trail_visibility": "good",
+            "wheelchair": "no",
             "width": "0.4"
           }
         },
@@ -18434,7 +18489,7 @@
           "tags": {
             "foot": "designated",
             "highway": "path",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/SAT_Finnhamn_Idholmen_b%C3%A4nk.jpg/1024px-SAT_Finnhamn_Idholmen_b%C3%A4nk.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Finnhamn_Idholmen_b%C3%A4nk.jpg",
             "image:license": "CC-0",
             "sac_scale": "hiking",
             "surface": "rock",
@@ -18857,7 +18912,7 @@
           "tags": {
             "foot": "designated",
             "highway": "path",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/9/9a/SAT_Finnhamn_2025_april_Talluddens_vindskydd.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Finnhamn_2025_april_Talluddens_vindskydd.jpg",
             "image:license": "CC-0",
             "sac_scale": "hiking",
             "trail_visibility": "medium"
@@ -18871,7 +18926,7 @@
           "tags": {
             "foot": "designated",
             "highway": "path",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/0/0b/SAT_Finnhamn_20250811_-_1.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Finnhamn_20250811_-_1.jpg",
             "sac_scale": "hiking",
             "surface": "ground,rock",
             "trail_visibility": "bad",
@@ -24559,7 +24614,7 @@
           "tags": {
             "foot": "designated",
             "highway": "footway",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Grinda_20250825_vandring_10.jpg/2560px-Grinda_20250825_vandring_10.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:Grinda_20250825_vandring_10.jpg",
             "image:license": "CC0",
             "sac_scale": "hiking",
             "surface": "compacted",
@@ -25069,7 +25124,7 @@
           "tags": {
             "foot": "designated",
             "highway": "path",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/e/ea/SAT_Grinda_20250915_f_16.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Grinda_20250915_f_16.jpg",
             "image:license": "CC0",
             "sac_scale": "hiking",
             "surface": "compacted",
@@ -30637,7 +30692,7 @@
           "tags": {
             "foot": "designated",
             "highway": "tertiary",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/2/22/https://commons.wikimedia.org/wiki/File:SAT_Orn%C3%B6_norra_2025_maj_Hasselmara_Brygga_%282%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Orn%C3%B6_norra_2025_maj_Hasselmara_Brygga_(2).jpg",
             "image:license": "CC-0",
             "lane_markings": "no",
             "maxspeed": "70",
@@ -32433,7 +32488,7 @@
       "tags": {
         "foot": "designated",
         "highway": "footway",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/d/d9/SAT_Arholma_20250813_-_09.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Arholma_20250813_-_09.jpg",
         "image:license": "CC0",
         "sac_scale": "hiking",
         "surface": "gravel",
@@ -32780,7 +32835,7 @@
       "tags": {
         "foot": "designated",
         "highway": "service",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/b/bb/SAT_Arholma_20250813_vandring_leden_01.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Arholma_20250813_vandring_leden_01.jpg",
         "image:license": "CC0",
         "lanes": "1",
         "name": "Stenbacknäsvägen",
@@ -32897,7 +32952,7 @@
       "tags": {
         "foot": "designated",
         "highway": "tertiary",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/3/30/SAT_20250813_Arholma_Vandra_03.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_20250813_Arholma_Vandra_03.jpg",
         "image:license": "CC0",
         "imagery_used": "https://commons.wikimedia.org/wiki/File:SAT_20250813_Arholma_Vandra_03.jpg",
         "lanes": "1",
@@ -32967,7 +33022,7 @@
       "tags": {
         "foot": "designated",
         "highway": "unclassified",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/6/6e/SAT_20250813_Arholma_02.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_20250813_Arholma_02.jpg",
         "lanes": "1",
         "name": "Arholma Södra byväg",
         "sac_scale": "hiking",
@@ -33206,7 +33261,7 @@
         "foot": "designated",
         "handrail": "yes",
         "highway": "steps",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/SAT_Arholma_20250813_03.jpg/1536px-SAT_Arholma_20250813_03.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Arholma_20250813_03.jpg",
         "image:license": "CC0",
         "name": "Trollstigen",
         "sac_scale": "hiking",
@@ -37300,12 +37355,13 @@
       "tags": {
         "foot": "designated",
         "highway": "path",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/8/85/SAT_Furusund_%2829%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(29).jpg",
         "image:license": "CC0",
         "sac_scale": "hiking",
         "surface": "dirt",
         "trail_visibility": "good",
-        "trailblazed": "no"
+        "trailblazed": "no",
+        "wheelchair": "no"
       }
     },
     {
@@ -37336,13 +37392,14 @@
       "tags": {
         "foot": "designated",
         "highway": "residential",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/a/a7/SAT_Furusund_%2828%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(28).jpg",
         "image:license": "CC0",
         "maxspeed": "70",
         "name": "Fagerviksbacken",
         "surface": "compacted",
         "trail_visibility": "good",
-        "trailblazed": "no"
+        "trailblazed": "no",
+        "wheelchair": "yes"
       }
     },
     {
@@ -37355,13 +37412,14 @@
       "tags": {
         "foot": "designated",
         "highway": "residential",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/9/99/SAT_Furusund_%2827%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(27).jpg",
         "image:license": "CC-0",
         "name": "Fagerviksbacken",
         "sac_scale": "hiking",
         "surface": "compacted",
         "trail_visibility": "no",
-        "trailblazed": "no"
+        "trailblazed": "no",
+        "wheelchair": "yes"
       }
     },
     {
@@ -37450,13 +37508,15 @@
       ],
       "tags": {
         "highway": "residential",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/5/5e/SAT_Furusund_%2818%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(18).jpg",
         "image:license": "CC-0",
         "name": "Duvkällevägen",
         "sac_scale": "hiking",
         "surface": "compacted",
         "trail_visibility": "good",
-        "trailblazed": "no"
+        "trailblazed": "no",
+        "wheelchair": "yes",
+        "width": "3"
       }
     },
     {
@@ -37505,13 +37565,14 @@
       ],
       "tags": {
         "highway": "track",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/b/b4/SAT_Furusund_%2811%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(11).jpg",
         "image:license": "CC-0",
         "sac_scale": "hiking",
         "surface": "compacted",
         "tracktype": "grade2",
         "trail_visibility": "intermediate",
         "trailblazed": "no",
+        "wheelchair": "no",
         "width": "0.4"
       }
     },
@@ -37585,7 +37646,7 @@
       "tags": {
         "foot": "designated",
         "highway": "residential",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/f/f1/SAT_Furusund_%285%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(5).jpg",
         "image:license": "CC0",
         "maxspeed": "70",
         "name": "Nordkapsvägen",
@@ -37593,6 +37654,7 @@
         "surface": "compacted",
         "trail_visibility": "good",
         "trailblazed": "no",
+        "wheelchair": "yes",
         "width": "2.5"
       }
     },
@@ -37606,13 +37668,14 @@
       "tags": {
         "foot": "designated",
         "highway": "residential",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/1/19/SAT_Furusund_Duvk%C3%A4llev%C3%A4gen_-_Monte_Christos_V%C3%A4g.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_Duvk%C3%A4llev%C3%A4gen_-_Monte_Christos_V%C3%A4g.jpg",
         "image:license": "CC0",
         "name": "Karlabacken",
         "sac_scale": "hiking",
         "surface": "gravel",
         "trail_visibility": "good",
         "trailblazed": "no",
+        "wheelchair": "yes",
         "width": "2"
       }
     },
@@ -37730,7 +37793,7 @@
       ],
       "tags": {
         "highway": "residential",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/9/95/SAT_Furusund_2025_april_Furusunds_strandv%C3%A4g.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_2025_april_Furusunds_strandv%C3%A4g.jpg",
         "image:license": "CC0",
         "maxspeed": "70",
         "name": "Furusunds strandväg",
@@ -37738,6 +37801,7 @@
         "surface": "compacted",
         "trail_visibility": "good",
         "trailblazed": "no",
+        "wheelchair": "yes",
         "width": "2"
       }
     },
@@ -38186,6 +38250,7 @@
         "surface": "compacted",
         "trail_visibility": "good",
         "trailblazed": "symbols",
+        "wheelchair": "no",
         "width": "0.5"
       }
     },
@@ -38276,12 +38341,13 @@
         "check_date": "2025-04-20",
         "foot": "designated",
         "highway": "track",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/4/47/SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_%2885%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_(85).jpg",
         "image:license": "CC-0",
         "sac_scale": "hiking",
         "surface": "grass",
         "trail_visibility": "good",
-        "trailblazed": "symbols"
+        "trailblazed": "symbols",
+        "wheelchair": "no"
       }
     },
     {
@@ -38294,11 +38360,12 @@
       "tags": {
         "foot": "designated",
         "highway": "path",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/2/21/SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_vattenkran_och_toalett.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_vattenkran_och_toalett.jpg",
         "image:license": "CC:0",
         "sac_scale": "hiking",
         "surface": "compacted",
         "trail_visibility": "good",
+        "wheelchair": "yes",
         "width": "1"
       }
     },
@@ -38413,7 +38480,7 @@
         "check_date": "2026-06-27",
         "foot": "designated",
         "highway": "track",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/0/03/SAT_Fj%C3%A4rdl%C3%A5ng_2025_april.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Fj%C3%A4rdl%C3%A5ng_2025_april.jpg",
         "image:license": "CC-0",
         "sac_scale": "hiking",
         "surface": "gravel",
@@ -38432,13 +38499,14 @@
       "tags": {
         "foot": "designated",
         "highway": "path",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/e/e5/SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_t%C3%A4ltplats_%281%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_t%C3%A4ltplats_(1).jpg",
         "image:license": "CC-0",
         "sac_scale": "hiking",
         "smoothness": "good",
         "surface": "grass",
         "trail_visibility": "good",
-        "trailblazed": "symbols"
+        "trailblazed": "symbols",
+        "wheelchair": "yes"
       }
     },
     {
@@ -38451,10 +38519,11 @@
       "tags": {
         "foot": "designated",
         "highway": "path",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/8/8c/SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_%28211%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_(211).jpg",
         "image:license": "CC0",
         "sac_scale": "hiking",
-        "trailblazed:visibility": "good"
+        "trailblazed:visibility": "good",
+        "wheelchair": "no"
       }
     },
     {
@@ -38486,10 +38555,11 @@
       "tags": {
         "foot": "designated",
         "highway": "path",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/f/ff/SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_%28209%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Fj%C3%A4rdl%C3%A5ng_2025_april_(209).jpg",
         "image:license": "CC-0",
         "sac_scale": "hiking",
         "trail_visibility": "good",
+        "wheelchair": "no",
         "width": "0.4"
       }
     },
@@ -38904,7 +38974,7 @@
       "tags": {
         "foot": "designated",
         "highway": "path",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/SAT_Finnhamn_Idholmen_b%C3%A4nk.jpg/1024px-SAT_Finnhamn_Idholmen_b%C3%A4nk.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Finnhamn_Idholmen_b%C3%A4nk.jpg",
         "image:license": "CC-0",
         "sac_scale": "hiking",
         "surface": "rock",
@@ -39379,7 +39449,7 @@
       "tags": {
         "foot": "designated",
         "highway": "path",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/9/9a/SAT_Finnhamn_2025_april_Talluddens_vindskydd.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Finnhamn_2025_april_Talluddens_vindskydd.jpg",
         "image:license": "CC-0",
         "sac_scale": "hiking",
         "trail_visibility": "medium"
@@ -39395,7 +39465,7 @@
       "tags": {
         "foot": "designated",
         "highway": "path",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/0/0b/SAT_Finnhamn_20250811_-_1.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Finnhamn_20250811_-_1.jpg",
         "sac_scale": "hiking",
         "surface": "ground,rock",
         "trail_visibility": "bad",
@@ -42073,7 +42143,7 @@
       "tags": {
         "foot": "designated",
         "highway": "footway",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Grinda_20250825_vandring_10.jpg/2560px-Grinda_20250825_vandring_10.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:Grinda_20250825_vandring_10.jpg",
         "image:license": "CC0",
         "sac_scale": "hiking",
         "surface": "compacted",
@@ -42641,7 +42711,7 @@
       "tags": {
         "foot": "designated",
         "highway": "path",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/e/ea/SAT_Grinda_20250915_f_16.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Grinda_20250915_f_16.jpg",
         "image:license": "CC0",
         "sac_scale": "hiking",
         "surface": "compacted",
@@ -45658,7 +45728,7 @@
       "tags": {
         "foot": "designated",
         "highway": "tertiary",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/2/22/https://commons.wikimedia.org/wiki/File:SAT_Orn%C3%B6_norra_2025_maj_Hasselmara_Brygga_%282%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Orn%C3%B6_norra_2025_maj_Hasselmara_Brygga_(2).jpg",
         "image:license": "CC-0",
         "lane_markings": "no",
         "maxspeed": "70",
