@@ -237,7 +237,7 @@ function hikeSaveNotice(inForm=false){
  if(!hikeError&&!hikePendingSave)return ''
  const r=hikePendingSave?.row
  return '<div class="hikeSaveNotice" role="status"><b>'+esc(hikeError||T('Not saved. Try again.','Inte sparat. Försök igen.'))+'</b>'+
- (r?'<p>'+esc(T('Your unsaved entry is still in this tab.','Ditt osparade bidrag finns kvar i den här fliken.'))+(r.rating?' · '+('★'.repeat(r.rating))+' '+r.rating+'/5':'')+'</p><div class="row">'+
+ (r?'<p>'+esc(T('Your unsaved entry is still in this tab.','Ditt osparade bidrag finns kvar i den här fliken.'))+(r.rating?' · '+'★ '+r.rating+'/5':'')+'</p><div class="row">'+
  (!inForm?'<button type="button" class="primary" onclick="hikeRetryPending()">'+esc(T('Try again','Försök igen'))+'</button>':'')+
  '<button type="button" onclick="hikeDownloadPending()">'+esc(T('Download unsaved entry','Spara kopia av bidraget'))+'</button>'+(!inForm?'<button type="button" onclick="hikeDiscardPending()">'+esc(T('Discard draft','Kasta utkast'))+'</button>':'')+'</div>':'')+(hikeStorageDetail?'<details class="fine"><summary>'+esc(T('Technical details','Teknisk information'))+'</summary>'+esc(hikeStorageDetail)+'</details>':'')+'</div>'
 }
@@ -483,7 +483,7 @@ function renderHikeForm(){
  '<option value="free">'+T('Enter own coordinates','Ange egna koordinater')+'</option>'+
  (gpsOption?'<option value="gps">'+T('Use last GPS fix (explicit choice)','Använd senaste GPS-position (aktivt val)')+'</option>':'')+'</select></label><button class="primary" type="button" id="hikePickButton" onclick="hikeStartPick()">📍 '+T('Click on map','Klicka på kartan')+'</button>'+
  '<div id="hikeFreeFields" hidden><label>'+T('Coordinates (latitude, longitude · WGS84)','Koordinater (latitud, longitud · WGS84)')+'<input id="hikeFreeCoords" name="freeCoords" type="text" inputmode="text" placeholder="59.48102, 18.79836" oninput="hikeUpdatePosition()" value="'+esc(hikeCoordString(d.a))+'"></label><p class="fine">'+T('Independent of the trail or a linked POI.','Oberoende av leden eller en kopplad POI.')+'</p></div><p id="hikePositionInfo" class="fine" aria-live="polite"></p>'+
- '<label>'+T('Rating (optional)','Betyg (valfritt)')+'<select name="rating"><option value="">'+T('No rating','Inget betyg')+'</option>'+[1,2,3,4,5].map(n=>'<option value="'+n+'" '+(n===d.rating?'selected':'')+'>'+n+'/5 · '+'★'.repeat(n)+'</option>').join('')+'</select></label>'+
+ '<label>'+T('Rating (optional)','Betyg (valfritt)')+'<select name="rating"><option value="">'+T('No rating','Inget betyg')+'</option>'+[1,2,3,4,5].map(n=>'<option value="'+n+'" '+(n===d.rating?'selected':'')+'>'+'★ '+n+'/5'+'</option>').join('')+'</select></label>'+
  '<label>'+T('Display name (optional)','Visningsnamn (valfritt)')+'<input name="name" maxlength="80" value="'+esc(last.name||'')+'"></label>'+
  '<label>'+T('Doravia or other profile URL (optional)','Doravia eller annan profillänk (valfri)')+'<input name="profile" type="url" maxlength="500" placeholder="https://" value="'+esc(last.profile||'')+'"></label>'+
  '<label>'+T('Observation date','Datum för observation')+'<input name="date" type="date" required value="'+esc(d.date||localDate)+'"></label>'+
@@ -549,7 +549,7 @@ function hikeCard(r){
  if(local)actions+=' '+btn("editHike('"+r.id+"')",hikeOwn.has(r.id)?T('Edit','Redigera'):T('Edit local copy','Redigera lokal kopia'))+' '+btn("removeHike('"+r.id+"')",T('Remove locally','Ta bort lokalt'))
  let p=r.placeSat&&(P.find(p=>p.id===r.placeSat)||O.find(p=>p.id===r.placeSat))
  let poiLabel=r.poiName||(p?nm(p):r.placeSat),place=r.placeName?'<p><b>'+esc(r.placeName)+'</b></p>':'',poiLink=r.placeSat?'<p>'+T('Linked POI','Kopplad POI')+': '+link(sat(r.placeSat),poiLabel||r.placeSat)+'</p>':r.poiName?'<p>'+esc(r.poiName)+'</p>':''
- let score=hikeRating(r.rating),rating=score?'<p class="hikeRating" aria-label="'+esc(T('Rating','Betyg')+' '+score+'/5')+'">'+('★'.repeat(score)+'☆'.repeat(5-score))+' · '+score+'/5</p>':''
+ let score=hikeRating(r.rating),rating=score?'<p class="hikeRating" aria-label="'+esc(T('Rating','Betyg')+' '+score+'/5')+'">'+'<span aria-hidden="true">★</span> <span>'+score+'/5</span></p>':''
  let translation=r.comment?'<p>'+btn("translateHike('"+r.id+"')",T('Translate comment','Översätt kommentar'))+'</p>':''
  return '<article class="hikeCard" style="border-color:'+hikeMarkerColor(r)+'"><b>'+esc(hikeLabel(r.kind))+'</b> · '+esc(s.title)+(hikeRecordTopics(r).length?'<div class="row hikeCampBadges">'+hikeRecordTopics(r).map(k=>'<span class="hikeCampBadge" style="border-color:'+ (hikeCampTypes[k]?.[3]||'#688b93')+'">'+esc(hikeTopicLabel(k))+'</span>').join('')+'</div>':'')+rating+place+poiLink+(r.location==='free'?'<p class="fine">'+T('Own map position','Egen kartposition')+': '+esc(hikeCoordString(r.a))+'</p>':'')+'<p class="fine">'+(r.profile?link(r.profile,who):esc(who))+' · '+r.date.slice(0,10)+' · '+esc(r.lang)+' · '+T('Self-reported, not verified','Självuppgiven, ej verifierad')+' · '+hikeOwnership(r)+'</p>'+(r.comment?'<p class="hikeComment">'+esc(r.comment)+'</p>':'')+translation+(r.osm?link(osm+r.osm,'OSM')+' ':'')+(r.qid?link(wd+r.qid,'Wikidata')+' ':'')+(r.placeSat?link(sat(r.placeSat),'SAT')+' ':'')+'<div class="row hikeActions">'+actions+'</div></article>'
 }
