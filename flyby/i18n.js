@@ -1,11 +1,13 @@
 // SAT FlyBy v1.6.0 — local UI translations, no external translation service.
 // English keys are the existing source strings; Swedish stays in T() call sites.
 // Values below use this order: de, fr, fi, no (Bokmål), nl, zh (Simplified).
-const FLYBY_VERSION='1.8.3'
+const FLYBY_VERSION='1.8.4'
 const RELEASE_NOTES='https://github.com/salgo60/Stockholm_Archipelago_Trail/issues/535'
 const LANGS={en:{name:'English',locale:'en-GB',wiki:'en'},sv:{name:'Svenska',locale:'sv-SE',wiki:'sv'},de:{name:'Deutsch',locale:'de-DE',wiki:'de'},fr:{name:'Français',locale:'fr-FR',wiki:'fr'},fi:{name:'Suomi',locale:'fi-FI',wiki:'fi'},no:{name:'Norsk bokmål',locale:'nb-NO',wiki:'no'},nl:{name:'Nederlands',locale:'nl-NL',wiki:'nl'},zh:{name:'简体中文',locale:'zh-CN',wiki:'zh'}}
 const LOCALE_COLUMNS=['de','fr','fi','no','nl','zh']
 const LANG_TEXT={
+"Waiting shelter":["Wartehäuschen","Abri d’attente","Odotuskatos","Venteskur","Wachthuisje","候船亭"],
+"Unnamed waiting shelter":["Unbenanntes Wartehäuschen","Abri d’attente sans nom","Nimetön odotuskatos","Venteskur uten navn","Naamloos wachthuisje","无名候船亭"],
 "Historical images":["Historische Bilder","Photos historiques","Historialliset kuvat","Historiske bilder","Historische beelden","历史照片"],
 "Browse all images":["Alle Bilder ansehen","Voir toutes les images","Selaa kaikkia kuvia","Vis alle bilder","Alle beelden bekijken","查看所有照片"],
 "Search historical images":["Historische Bilder suchen","Rechercher des photos historiques","Hae historiallisia kuvia","Søk i historiske bilder","Zoek historische beelden","搜索历史照片"],
