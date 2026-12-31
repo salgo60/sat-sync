@@ -119,3 +119,13 @@ aside>.between:first-child h2{min-width:0;overflow-wrap:anywhere;line-height:1.1
 
 /* Share Your Hike: overnight tips */
 .hikeCampFilters{margin:12px 0;padding:10px 0;border-top:1px solid #ffffff27;border-bottom:1px solid #ffffff27}.hikeFilterBtn[aria-pressed=true]{background:var(--lime);color:#10221a;border-color:transparent}.hikeFilterBtn{padding:7px 10px;font-size:13px}.hikeCampBadge{display:inline-flex;border:1px solid;border-radius:20px;padding:3px 9px;font-size:13px;font-weight:600}.hikeCampBadges{flex-wrap:wrap;margin:7px 0;gap:6px}.hikeCampLegend{line-height:1.75;overflow-wrap:anywhere}#hikeForm .hikeCampCheck{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff40;border-radius:20px;padding:7px 10px;cursor:pointer}#hikeForm .hikeCampCheck input{accent-color:var(--lime);width:18px;height:18px;margin:0}.hikeActions button{white-space:normal;text-align:center}
+
+
+/* Share Your Hike: explicit click mode, independent coordinates and combined list filters. */
+body.hikePicking header,body.hikePicking #controls,body.hikePicking #reportNotice{display:none!important}
+body.hikePicking #map,body.hikePicking #map canvas{cursor:crosshair!important}
+#hikePickPrompt{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:10;width:min(510px,94vw);padding:14px;display:grid;gap:8px;justify-items:center;text-align:center;background:#081e2af7}
+#hikePickPrompt span{font-size:13px;color:#bad0d8}
+.hikeLatestFilters{display:grid;gap:7px;padding:12px 0;border-top:1px solid #ffffff27;border-bottom:1px solid #ffffff27}
+.hikeLatestFilters label{display:grid;gap:2px}.hikeLatestFilters select{margin:0}.hikeLatestFilters button{justify-self:start}
+#hikeFreeFields p{margin:0}

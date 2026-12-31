@@ -18,7 +18,7 @@ if(flying)controls()
 function slide(n){$('.strip').scrollBy({left:n*($('.tile').offsetWidth+15),behavior:'smooth'})}
 function language(code){let next=validLanguage(code);if(next===lang)return;let scroll=panel.scrollTop,previous=lang;lang=next;render();if(mode==='picture')openPhoto(photoActive);else if(mode==='segment')openWay(activeWay);else if(mode==='access')openAccess(activePlace);else if(mode==='layers')layerList();else if(mode==='hike')openHike();else if(mode==='hikeLatest')openHikeLatest();else if(mode==='grill')openGrill(grillSelected);else if(mode==='mapillary')openMapillary(mapiSelected);else if(mode)show(mode);panel.scrollTop=scroll;if(flying){if(wikiOn)redrawWikipedia();if(grillOn)redrawGrill();if(mapiOn)redrawMapillary();if(!base)draw();if(reportsOn){if(!$('#reportNotice').hidden)reportNotice();if((previous==='sv')!==(lang==='sv'))refreshReports()}}url()}
 function home(){stopGPS(false);playing=flying=false;closePane();document.body.classList.remove('flying');url()}
-function closePane(){stopMapillarySync();panel.hidden=true;mode='';selected='';wikiSelected='';grillSelected='';mapiSelected='';markWay();url()}
+function closePane(){hikeClearPosition();stopMapillarySync();panel.hidden=true;mode='';selected='';wikiSelected='';grillSelected='';mapiSelected='';markWay();url()}
 function url(){try{history.replaceState(null,'','#lang='+lang+(flying?'&stage='+stage.slug+'&m='+Math.round(at)+(north?'&north=1':'')+(reverse?'&reverse=1':'')+(three?'':'&view=2d')+layerURL():'')+(selected&&!wikiSelected?'&poi='+e(selected):''))}catch{}}
 async function share(){url();try{await navigator.clipboard.writeText(location.href);$('#toast').textContent=T('Link copied','Länk kopierad');setTimeout(()=>$('#toast').textContent='',1900)}catch{prompt('URL',location.href)}}
 function controls(){
@@ -77,12 +77,12 @@ function layers(){let line={type:'Feature',properties:{},geometry:{type:'LineStr
 for(let [id,data] of Object.entries({trail:line,poi:pts,cursor:point(pos())}))map.addSource(id,{type:'geojson',data})
 for(let [id,color,width] of [['edge','#18372b',8],['line','#d7ff70',5]])map.addLayer({id,type:'line',source:'trail',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':color,'line-width':width}})
 for(let id of ['poi','cursor'])map.addLayer({id,type:'circle',source:id,paint:{'circle-radius':id=='poi'?5:10,'circle-color':id=='poi'?'#075c81':'#cbff45','circle-stroke-width':2,'circle-stroke-color':'white'}})
-map.on('click','poi',ev=>{if(poiOn&&!hikeHit(ev)&&!reportHit(ev)&&!grillHit(ev)&&!mapillaryHit(ev)&&!wikiHit(ev)&&!segmentHit(ev))detail(ev.features[0].properties.id)})}
+map.on('click','poi',ev=>{if(!hikePickBlocks(ev)&&poiOn&&!hikeHit(ev)&&!reportHit(ev)&&!grillHit(ev)&&!mapillaryHit(ev)&&!wikiHit(ev)&&!segmentHit(ev))detail(ev.features[0].properties.id)})}
 let started=false
 function initMap(){if(started)return;started=true;let script=document.createElement('script'),root='https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.';script.src=root+'js';document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="'+root+'css">');script.onload=()=>{try{map=new maplibregl.Map({container:'map',center:pos(),zoom,attributionControl:false,style:{version:8,sources:{sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18},dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:14}},layers:[{id:'sea',type:'background',paint:{'background-color':'#073348'}},{id:'aerial',source:'sat',type:'raster',paint:{'raster-saturation':.23}}]}})
-map.on('sourcedata',v=>{if(v.sourceId=='sat'&&(v.tile?.state=='loaded'||v.sourceDataType=='content'&&v.tile)){base=true;$('#fallback').hidden=true}})
-map.on('rotate',needle);map.on('style.load',()=>{if(flying)syncCompass();layers();updatePins();redrawSegments();redrawWikipedia();redrawGrill();redrawMapillary();redrawReports();redrawHike();redrawMapillaryCamera();redrawGPS();paint(true);map.setTerrain({source:'dem',exaggeration:1.45})});map.on('zoomend',()=>zoom=map.getZoom());map.on('dragstart',()=>{if(playing)toggle();pauseGPS()})}catch(err){map=null;draw()}};document.head.append(script)}
-addEventListener('keydown',v=>{if(v.key=='Escape')closePane();if(v.code=='Space'&&v.target===document.body&&flying){v.preventDefault();toggle()}})
+map.on('click',hikeTakeMapPick);map.on('sourcedata',v=>{if(v.sourceId=='sat'&&(v.tile?.state=='loaded'||v.sourceDataType=='content'&&v.tile)){base=true;$('#fallback').hidden=true}})
+map.on('rotate',needle);map.on('style.load',()=>{if(flying)syncCompass();layers();updatePins();redrawSegments();redrawWikipedia();redrawGrill();redrawMapillary();redrawReports();redrawHike();redrawMapillaryCamera();redrawGPS();paint(true);map.setTerrain({source:'dem',exaggeration:1.45});hikeFocusAfterLoad()});map.on('zoomend',()=>zoom=map.getZoom());map.on('dragstart',()=>{if(playing)toggle();pauseGPS()})}catch(err){map=null;draw()}};document.head.append(script)}
+addEventListener('keydown',v=>{if(v.key=='Escape'){if(hikePicking)hikeFinishPick();else closePane()}if(!hikePicking&&v.code=='Space'&&v.target===document.body&&flying){v.preventDefault();toggle()}})
 addEventListener('resize',()=>{if(flying&&!base)draw()})
 
 /* Follow me: device position only, never the simulated route cursor or URL. */
@@ -193,3 +193,4 @@ function reverseDirection(){
  if(mode==='segment'&&nav)nav.outerHTML=segmentNavigation(stage,activeWay)
  url()
 }
+

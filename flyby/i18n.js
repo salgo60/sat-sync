@@ -1,7 +1,7 @@
 // SAT FlyBy v1.6.0 — local UI translations, no external translation service.
 // English keys are the existing source strings; Swedish stays in T() call sites.
 // Values below use this order: de, fr, fi, no (Bokmål), nl, zh (Simplified).
-const FLYBY_VERSION='1.7.4'
+const FLYBY_VERSION='1.7.5'
 const RELEASE_NOTES='https://github.com/salgo60/Stockholm_Archipelago_Trail/issues/535'
 const LANGS={en:{name:'English',locale:'en-GB',wiki:'en'},sv:{name:'Svenska',locale:'sv-SE',wiki:'sv'},de:{name:'Deutsch',locale:'de-DE',wiki:'de'},fr:{name:'Français',locale:'fr-FR',wiki:'fr'},fi:{name:'Suomi',locale:'fi-FI',wiki:'fi'},no:{name:'Norsk bokmål',locale:'nb-NO',wiki:'no'},nl:{name:'Nederlands',locale:'nl-NL',wiki:'nl'},zh:{name:'简体中文',locale:'zh-CN',wiki:'zh'}}
 const LOCALE_COLUMNS=['de','fr','fi','no','nl','zh']
@@ -2214,3 +2214,4 @@ function categoryLabel(v){const pair=POI_CATEGORIES[v];return pair?T(...pair):v}
 function languageSelect(){return '<select class="languageSelect" aria-label="'+esc(T('Language','Språk'))+'" title="'+esc(T('Language','Språk'))+'" onchange="language(this.value)">'+Object.entries(LANGS).map(([id,l])=>'<option value="'+id+'" lang="'+id+'"'+(id===lang?' selected':'')+'>'+l.name+'</option>').join('')+'</select>'}
 const locale=()=>LANGS[lang].locale
 const wikiLanguage=()=>LANGS[lang].wiki
+

@@ -2,10 +2,32 @@
 /* Each record is a self-reported observation, not an official SAT report. */
 const hikeKinds={checkin:['📍','Check in','Checka in','#64b5f6'],completed:['✓','Completed stage','Genomförd etapp','#68db99'],tip:['💡','Tip','Tips','#f8d45c'],warning:['⚠','Warning','Varning','#ff7967']}
 const hikeCampTypes={hammock:['🌳','Hammock','Hängmatta','#42d3c8'],tent:['⛺','Tent','Tält','#ba9bff']}
+// Stable language-independent topic IDs; POI categories can supply matching topics.
+const hikeTopics={water:['💧','Water','Vatten'],toilet:['🚻','Toilet','Toalett'],restaurant:['🍴','Restaurant / café','Restaurang / café'],lodging:['🛏','Accommodation','Boende'],tent:hikeCampTypes.tent,hammock:hikeCampTypes.hammock,cycling:['🚲','Cycling','Cykel'],running:['🏃','Running','Jogga'],dog:['🐕','Dog','Hund']}
 const hikeCampFilters=['all','camp','hammock','tent']
 const hikeCampColors={hammock:'#42d3c8',tent:'#ba9bff',both:'#f5a65b'}
 const hikeKey='sat-flyby-hike-v1',hikeMax=250
 let hikeOn=params.get('hike')==='1'||params.has('hikeData'),hikeLocal=[],hikeIncoming=[],hikeError='',hikeDraft=null,hikeOwn=new Set(),hikePOIs=[],hikePOIChoice='',hikeFilter=hikeCampFilters.includes(params.get('hikeFilter'))?params.get('hikeFilter'):'all'
+let hikeLatestStage='all',hikeLatestTopic=hikeFilter,hikeLatestKind='all',hikePicking=false,hikePickEvent=null,hikePreview=null,hikeFocusTarget=null
+function hikeTopicIDs(v){return Array.isArray(v)?Object.keys(hikeTopics).filter(k=>v.includes(k)):[]}
+function hikePOITopics(c){
+ const v=String(c||'').toLowerCase().trim()
+ if(/^(water|dricksvatten|drinking_water)$/.test(v))return ['water']
+ if(/^(toilet|toilets|toalett|wc)$/.test(v))return ['toilet']
+ if(/^(restaurant|restaurang|restaurang \/ café|café|cafe|matställe|food|kafé|äta|äta & dricka|mat och dryck|mat & dryck|food and drink)$/.test(v))return ['restaurant']
+ if(/^(lodging|boende|accommodation|hotel|hostel|vandrarhem)$/.test(v))return ['lodging']
+ if(/^(camp_site|camping|tältplats|tält)$/.test(v))return ['tent']
+ return []
+}
+function hikeTopicLabel(k){const c=hikeTopics[k];return c?c[0]+' '+T(c[1],c[2]):k==='camp'?hikeCampLabel(k):T('All categories','Alla kategorier')}
+function hikeRecordTopics(r){
+ const p=r.placeSat&&(P.find(p=>p.id===r.placeSat)||O.find(p=>p.id===r.placeSat))
+ return hikeTopicIDs([...(r.topics||[]),...hikeCamping(r.camping),...hikePOITopics(p?.c||r.poiCategory)])
+}
+function hikeLatestMatch(r,stageFilter=hikeLatestStage,topic=hikeLatestTopic,kind=hikeLatestKind){
+ const tags=hikeRecordTopics(r)
+ return (stageFilter==='all'||r.stage===stageFilter)&&(kind==='all'||r.kind===kind)&&(topic==='all'||(topic==='camp'?tags.some(k=>k==='tent'||k==='hammock'):tags.includes(topic)))
+}
 try{let own=JSON.parse(localStorage.getItem(hikeKey+'-own')||'[]');if(Array.isArray(own))hikeOwn=new Set(own.filter(v=>typeof v==='string'))}catch{}
 function hikeText(v,n){return typeof v==='string'?v.trim().slice(0,n):''}
 function hikeURL(v){try{let u=new URL(v);return u.protocol==='https:'&& !u.username&&!u.password?u.href:''}catch{return ''}}
@@ -18,7 +40,7 @@ function hikeCamping(v){return Array.isArray(v)?Object.keys(hikeCampTypes).filte
 function hikeValid(r){
  if(!r||!Object.hasOwn(hikeKinds,r.kind)||!S.some(s=>s.slug===r.stage)||!/^[a-zA-Z0-9-]{8,80}$/.test(r.id||'')||!Array.isArray(r.a)||r.a.length!==2||!r.a.every(Number.isFinite)||Math.abs(r.a[0])>180||Math.abs(r.a[1])>90||typeof r.date!=='string'||!Number.isFinite(Date.parse(r.date)))return null
  const s=S.find(x=>x.slug===r.stage)
- return {id:r.id,kind:r.kind,stage:s.slug,sat_id:s.sat_id||'',a:r.a.map(v=>+v.toFixed(5)),date:new Date(r.date).toISOString().slice(0,10),createdAt:hikeCreated(r.createdAt),name:hikeText(r.name,80),profile:hikeURL(hikeText(r.profile,500)),comment:hikeText(r.comment,500),lang:/^[a-z]{2,3}(-[A-Za-z0-9]+)?$/.test(r.lang||'')?r.lang:'und',osm:hikeOSM(r.osm),qid:hikeQID(r.qid),placeSat:hikeSAT(r.placeSat),placeName:hikeText(r.placeName,120),poiName:hikeText(r.poiName,120),rating:hikeRating(r.rating),camping:hikeCamping(r.camping),location:['gps','poi'].includes(r.location)?r.location:'map'}
+ return {id:r.id,kind:r.kind,stage:s.slug,sat_id:s.sat_id||'',a:r.a.map(v=>+v.toFixed(5)),date:new Date(r.date).toISOString().slice(0,10),createdAt:hikeCreated(r.createdAt),name:hikeText(r.name,80),profile:hikeURL(hikeText(r.profile,500)),comment:hikeText(r.comment,500),lang:/^[a-z]{2,3}(-[A-Za-z0-9]+)?$/.test(r.lang||'')?r.lang:'und',osm:hikeOSM(r.osm),qid:hikeQID(r.qid),placeSat:hikeSAT(r.placeSat),placeName:hikeText(r.placeName,120),poiName:hikeText(r.poiName,120),poiCategory:hikeText(r.poiCategory,80),rating:hikeRating(r.rating),camping:hikeCamping([...(Array.isArray(r.camping)?r.camping:[]),...hikeTopicIDs(r.topics)]),topics:hikeTopicIDs(r.topics),location:['gps','poi','free'].includes(r.location)?r.location:'map'}
 }
 function hikeParse(d){
  let rows=Array.isArray(d)?d:d?.type==='FeatureCollection'&&Array.isArray(d.features)?d.features.map(f=>({...f?.properties,a:f?.geometry?.type==='Point'?f.geometry.coordinates:null})):[]
@@ -42,7 +64,7 @@ function hikeOwnership(r){
 }
 function hikeCampLabel(k){const c=hikeCampTypes[k];return c?c[0]+' '+T(c[1],c[2]):k==='camp'?T('Overnight tips','Övernattningstips'):T('All entries','Alla bidrag')}
 function hikeCampMatch(r,filter=hikeFilter){
- const tags=hikeCamping(r.camping)
+ const tags=hikeRecordTopics(r).filter(k=>k==='tent'||k==='hammock')
  return filter==='all'||(filter==='camp'?tags.length>0:tags.includes(filter))
 }
 function hikeVisible(){return hikeAll().filter(r=>hikeCampMatch(r))}
@@ -56,15 +78,28 @@ function hikeFilterPanel(){
 function changeHikeFilter(k){
  if(!hikeCampFilters.includes(k))return
  hikeFilter=k;hikeOn=true
- if(mode==='hikeLatest'||mode==='layers')openHikeLatest();else openHike()
+ if(mode==='hikeLatest'||mode==='layers'){hikeLatestTopic=k;openHikeLatest()}else openHike()
 }
-function openHikeCamping(){hikeFilter='camp';openHikeLatest()}
-function openHikeLatestAll(){hikeFilter='all';openHikeLatest()}
+function openHikeCamping(){hikeFilter='camp';hikeLatestStage='all';hikeLatestTopic='camp';hikeLatestKind='all';openHikeLatest()}
+function openHikeLatestAll(){hikeFilter='all';hikeLatestStage='all';hikeLatestTopic='all';hikeLatestKind='all';openHikeLatest()}
+function changeHikeLatest(){
+ hikeLatestStage=$('#hikeLatestStage').value;hikeLatestTopic=$('#hikeLatestTopic').value;hikeLatestKind=$('#hikeLatestKind').value
+ // Camping shortcuts can limit the map; the broader topic filters apply to this list only.
+ hikeFilter=hikeCampFilters.includes(hikeLatestTopic)?hikeLatestTopic:'all'
+ openHikeLatest()
+}
+function hikeLatestFilters(){
+ const option=(id,label,current)=>'<option value="'+esc(id)+'" '+(id===current?'selected':'')+'>'+esc(label)+'</option>'
+ return '<div class="hikeLatestFilters"><label>'+T('Stage','Etapp')+'<select id="hikeLatestStage" onchange="changeHikeLatest()">'+option('all',T('All stages','Alla etapper'),hikeLatestStage)+S.map(s=>option(s.slug,s.order+' · '+s.title,hikeLatestStage)).join('')+'</select></label>'+
+ '<label>'+T('Category / activity','Kategori / aktivitet')+'<select id="hikeLatestTopic" onchange="changeHikeLatest()">'+['all','camp',...Object.keys(hikeTopics)].map(k=>option(k,hikeTopicLabel(k),hikeLatestTopic)).join('')+'</select></label>'+
+ '<label>'+T('Entry type','Typ av bidrag')+'<select id="hikeLatestKind" onchange="changeHikeLatest()">'+option('all',T('All types','Alla typer'),hikeLatestKind)+Object.keys(hikeKinds).map(k=>option(k,hikeLabel(k),hikeLatestKind)).join('')+'</select></label>'+
+ '<button type="button" onclick="openHikeLatestAll()">'+T('Clear filters','Rensa filter')+'</button></div>'
+}
 function hikeCampActions(){return '<div class="row hikeActions"><button type="button" onclick="newHike(\'tip\',\'hammock\')">'+esc(T('🌳 Add hammock tip','🌳 Tipsa om hängmatta'))+'</button><button type="button" onclick="newHike(\'tip\',\'tent\')">'+esc(T('⛺ Add tent tip','⛺ Tipsa om tältplats'))+'</button></div>'}
 function hikeCampBadges(r){return hikeCamping(r.camping).map(k=>'<span class="hikeCampBadge" style="border-color:'+hikeCampTypes[k][3]+'">'+esc(hikeCampLabel(k))+'</span>').join('')}
 function hikeMarkerColor(r){
  if(r.kind==='warning')return hikeKinds.warning[3]
- const tags=hikeCamping(r.camping)
+ const tags=hikeRecordTopics(r).filter(k=>k==='tent'||k==='hammock')
  return tags.length===2?hikeCampColors.both:tags.length===1?hikeCampColors[tags[0]]:hikeKinds[r.kind][3]
 }
 function hikeLabel(k){let v=hikeKinds[k];return v[0]+' '+T(v[1],v[2])}
@@ -74,7 +109,7 @@ function hikePOI(p){
  const id=hikeSAT(p.id),matches=id?O.filter(o=>o.id===id):[]
  const unique=k=>{let v=[...new Set(matches.map(o=>o[k]).filter(Boolean))];return v.length===1?v[0]:''}
  const name=hikeText(nm(p),120)||id
- return {placeSat:id,poiName:name,a:p.a.slice(),osm:hikeOSM(p.osm||unique('osm')),qid:hikeQID(p.q||p.wikidata||unique('q')),category:categoryLabel(p.c),alt:p.en||p.n||''}
+ return {placeSat:id,poiName:name,a:p.a.slice(),osm:hikeOSM(p.osm||unique('osm')),qid:hikeQID(p.q||p.wikidata||unique('q')),category:categoryLabel(p.c),poiCategory:p.c||'',topics:hikePOITopics(p.c),alt:p.en||p.n||''}
 }
 function hikeCandidates(slug,existing){
  const x=S.find(s=>s.slug===slug),byID=new Map
@@ -104,7 +139,7 @@ function hikeContext(){
  }
  return {a,osm:hikeOSM(osmId),qid:hikeQID(qid),placeSat,poiName,location}
 }
-function hikePanelMode(){if(playing)toggle();hikeOn=true;mode='hike';panel.hidden=false;selected='';wikiSelected='';grillSelected='';mapiSelected='';markWay();redrawHike();layerUI();url()}
+function hikePanelMode(){hikePreview=null;hikeFocusTarget=null;if(playing)toggle();hikeOn=true;mode='hike';panel.hidden=false;selected='';wikiSelected='';grillSelected='';mapiSelected='';markWay();redrawHike();layerUI();url()}
 function openHike(){
  hikePanelMode();hikeDraft=null
  let profile=hikeProfile(),all=hikeVisible(),here=all.filter(r=>r.stage===stage.slug),done=new Set(hikeLocal.filter(r=>r.kind==='completed').map(r=>r.stage))
@@ -120,9 +155,9 @@ function openHike(){
 }
 function openHikeLatest(){
  hikePanelMode();mode='hikeLatest';hikeDraft=null
- const rows=hikeVisible().filter(r=>r.comment||hikeFilter!=='all')
+ const rows=hikeAll().filter(r=>(r.comment||hikeLatestTopic!=='all'||hikeLatestKind!=='all')&&hikeLatestMatch(r))
  const info=T('Newest first · created time when known, otherwise observation date. Only entries in this browser and currently shared links are shown.','Nyast först · skapad tid om känd, annars observationsdatum. Endast bidrag i denna webbläsare och öppnade delningslänkar visas.')
- box(esc(hikeFilter==='all'?T('Latest comments','Senaste kommentarer'):hikeCampLabel(hikeFilter)),'<p class="fine">'+esc(info)+'</p>'+hikeFilterPanel()+(flying?hikeCampActions():'')+'<p>'+rows.length+' '+(hikeFilter==='all'?T('comments','kommentarer'):T('overnight entries','övernattningsbidrag'))+(rows.length>50?' · '+T('showing the latest 50','visar de senaste 50'):'')+'</p>'+(flying?btn('openHike()','← Share Your Hike'):'')+(rows.length?rows.slice(0,50).map(hikeCard).join(''):'<p>'+T('No matching comments yet','Inga matchande kommentarer ännu')+'</p>'))
+ box(esc(T('Latest comments','Senaste kommentarer')),'<p class="fine">'+esc(info)+'</p>'+hikeLatestFilters()+(['camp','hammock','tent'].includes(hikeLatestTopic)?'<p class="fine">'+esc(hikeCampNote())+'</p>':'')+(flying?hikeCampActions():'')+'<p>'+rows.length+' '+T('matching entries','matchande bidrag')+(rows.length>50?' · '+T('showing the latest 50','visar de senaste 50'):'')+'</p>'+(flying?btn('openHike()','← Share Your Hike'):'')+(rows.length?rows.slice(0,50).map(hikeCard).join(''):'<p>'+T('No matching comments yet','Inga matchande kommentarer ännu')+'</p>'))
 }
 function newHike(kind,camp=''){
  if(!Object.hasOwn(hikeKinds,kind))return
@@ -154,17 +189,71 @@ function hikeRenderPOIs(){
 function hikeSelectPOI(){
  hikePOIChoice=$('#hikePOISelect').value
  const p=hikeFindPOI(hikePOIChoice)
- $('#hikePosition').value=p?'poi':'keep'
+ if($('#hikePosition').value!=='free')$('#hikePosition').value=p?'poi':'keep'
  hikeUpdatePosition()
 }
+function hikeCoordString(a){return a?a[1].toFixed(5)+', '+a[0].toFixed(5):''}
+function hikeParseCoords(value){
+ const t=String(value??'').trim(),decimal='[+-]?(?:\\d+(?:[.,]\\d+)?|[.,]\\d+)'
+ const m=t.match(new RegExp('^('+decimal+')\\s*;\\s*('+decimal+')$'))||t.match(new RegExp('^('+decimal+')\\s+('+decimal+')$'))||t.match(/^([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)$/)
+ if(!m)return null
+ const lat=Number(m[1].replace(',','.')),lon=Number(m[2].replace(',','.'))
+ return Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180?[lon,lat]:null
+}
+function hikePickBlocks(ev){return hikePicking||Boolean(hikePickEvent&&hikePickEvent===(ev.originalEvent||ev))}
+function hikeStartPick(){
+ if(!hikeDraft||!$('#hikeForm'))return
+ if(playing)toggle()
+ pauseGPS();setMapillaryFollow(false);three=false
+ if(map){map.stop();map.jumpTo({pitch:0,bearing:0})}
+ controls();url();if(!base)draw()
+ hikePicking=true;document.body.classList.add('hikePicking');panel.hidden=true
+ const prompt=$('#hikePickPrompt');prompt.innerHTML='<strong>'+esc(T('Click the map to place your marker','Klicka på kartan för att placera markeringen'))+'</strong><span>'+esc(T('Pan or zoom first if needed. Your form is preserved.','Dra eller zooma kartan först vid behov. Formuläret behålls.'))+(!base?' · '+esc(T('Offline map: approximate point.','Reservkarta: ungefärlig punkt.')):'')+'</span><button type="button" onclick="hikeFinishPick()">'+esc(T('Cancel','Avbryt'))+'</button>'
+ prompt.hidden=false
+}
+function hikeFinishPick(a){
+ if(!hikePicking)return
+ hikePicking=false;document.body.classList.remove('hikePicking');$('#hikePickPrompt').hidden=true
+ panel.hidden=false
+ if(a&&$('#hikeForm')){
+  $('#hikePosition').value='free';$('#hikeFreeCoords').value=hikeCoordString(a);hikeUpdatePosition()
+ }
+ $('#hikePickButton')?.focus({preventScroll:true})
+}
+function hikeTakeMapPick(ev){
+ if(!hikePicking)return
+ if(!base)return // The fallback drawing has its own projection and DOM click listener.
+ hikePickEvent=ev.originalEvent||ev
+ const a=[((ev.lngLat.lng+180)%360+360)%360-180,ev.lngLat.lat]
+ if(a.every(Number.isFinite)&&Math.abs(a[1])<=90)hikeFinishPick(a)
+}
+function hikeTakeFallbackPick(ev){
+ if(!hikePicking||base)return false
+ hikePickEvent=ev
+ const a=gpsWatch!==null&&gpsFreeCenter?gpsFreeCenter:pos(),k=2**zoom/39500
+ const target=[a[0]+(ev.clientX-innerWidth/2)/(57000*k),a[1]+(innerHeight*.51-ev.clientY)/(111195*k)]
+ if(target.every(Number.isFinite)&&Math.abs(target[0])<=180&&Math.abs(target[1])<=90)hikeFinishPick(target)
+ return true
+}
+function hikeDrawPreview(){
+ if(!map?.getSource('cursor'))return
+ const id='hike-preview',data={type:'FeatureCollection',features:hikePreview?[point(hikePreview)]:[]}
+ if(map.getSource(id))map.getSource(id).setData(data);else map.addSource(id,{type:'geojson',data})
+ if(!map.getLayer(id))map.addLayer({id,type:'circle',source:id,paint:{'circle-radius':13,'circle-color':'#d7ff70','circle-opacity':.6,'circle-stroke-width':3,'circle-stroke-color':'white'}})
+}
+function hikeClearPosition(){if(hikePicking)hikeFinishPick();hikePreview=null;hikeFocusTarget=null;hikeDrawPreview();if(flying&&!base)draw()}
 function hikeUpdatePosition(){
  const posEl=$('#hikePosition'),info=$('#hikePOIInfo'),where=$('#hikePositionInfo');if(!posEl||!hikeDraft)return
  const p=hikeFindPOI(hikePOIChoice),o=posEl.querySelector('option[value="poi"]')
  o.disabled=!p
  if(posEl.value==='poi'&&!p)posEl.value='keep'
- const a=posEl.value==='poi'&&p?p.a:posEl.value==='gps'&&gpsFix?gpsFix.a:hikeDraft.a
+ const free=posEl.value==='free',field=$('#hikeFreeCoords')
+ $('#hikeFreeFields').hidden=!free;field.disabled=!free
+ const a=free?hikeParseCoords(field.value):posEl.value==='poi'&&p?p.a:posEl.value==='gps'&&gpsFix?gpsFix.a:hikeDraft.a
+ field.setCustomValidity(free&&!a?T('Enter latitude and longitude, e.g. 59.48102, 18.79836','Ange latitud och longitud, t.ex. 59.48102, 18.79836'):'')
+ hikePreview=free?a:null;hikeDrawPreview();if(flying&&!base)draw()
  info.innerHTML=p?[link(sat(p.placeSat),p.placeSat),p.osm?link(osm+p.osm,'OSM '+p.osm):'',p.qid?link(wd+p.qid,p.qid):''].filter(Boolean).join(' · '):hikeDraft.placeSat&&!hikeFindPOI(hikeDraft.placeSat)?esc(T('Existing POI link retained; object missing from the stage data.','Befintlig POI-länk behålls; objektet saknas i etappens data.'))+' '+link(sat(hikeDraft.placeSat),hikeDraft.placeSat):''
- where.textContent=(a?a[1].toFixed(5)+', '+a[0].toFixed(5):T('Unknown','Okänd'))+(posEl.value==='poi'&&p?' · '+p.poiName:'')
+ where.textContent=(a?hikeCoordString(a):T('Invalid coordinates','Ogiltiga koordinater'))+(posEl.value==='poi'&&p?' · '+p.poiName:'')
 }
 function renderHikeForm(){
  const d=hikeDraft,editing=Boolean(d.id),s=S.find(x=>x.slug===d.stage),last=editing?d:hikeProfile()
@@ -174,7 +263,7 @@ function renderHikeForm(){
  const localDate=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)
  const gpsOption=gpsFix&&d.stage===stage.slug&&d.kind!=='completed'
  box(esc((editing?T('Edit local entry','Redigera lokalt bidrag')+' · ':'')+hikeLabel(d.kind)),'<p>'+esc(s.title)+'</p><form id="hikeForm" onsubmit="saveHike(event)">'+
- '<fieldset class="hikePOIField hikeCampField"><legend>'+T('Overnight tip (optional)','Övernattningstips (valfritt)')+'</legend><div class="row hikeActions">'+Object.keys(hikeCampTypes).map(k=>'<label class="hikeCampCheck"><input type="checkbox" name="camping" value="'+k+'" '+(hikeCamping(d.camping).includes(k)?'checked':'')+'> '+esc(hikeCampLabel(k))+'</label>').join('')+'</div><p class="fine">'+esc(T('Choose one or both. Describe suitable trees, level ground, shelter from wind, water or any concerns in the comment.','Välj en eller båda. Beskriv bra träd, plan mark, vindskydd, vatten eller problem i kommentaren.'))+'</p><p class="fine">'+esc(hikeCampNote())+'</p></fieldset>'+
+ '<fieldset class="hikePOIField hikeCampField"><legend>'+T('Categories / activities (optional)','Kategorier / aktiviteter (valfritt)')+'</legend><div class="row hikeActions">'+Object.keys(hikeTopics).map(k=>'<label class="hikeCampCheck"><input type="checkbox" name="topics" value="'+k+'" '+(hikeTopicIDs([...(d.topics||[]),...hikeCamping(d.camping)]).includes(k)?'checked':'')+'> '+esc(hikeTopicLabel(k))+'</label>').join('')+'</div><p class="fine">'+esc(T('Select one or more. A linked POI can also supply a category.','Välj en eller flera. En kopplad POI kan också ge en kategori.'))+'</p><p class="fine">'+esc(hikeCampNote())+'</p></fieldset>'+
  '<label>'+T('Place name (optional)','Platsnamn (valfritt)')+'<input name="placeName" maxlength="120" placeholder="'+esc(T('E.g. lunch spot','T.ex. lunchställe'))+'" value="'+esc(d.placeName||'')+'"></label>'+
  '<fieldset class="hikePOIField"><legend>'+T('Link to a POI (optional)','Knyt till en POI (valfritt)')+'</legend>'+
  '<label>'+T('Search this stage by name, ID or SAT URL','Sök på etappen efter namn, ID eller SAT-länk')+'<input id="hikePOISearch" type="search" value="'+esc(suggested)+'" oninput="hikeRenderPOIs()" placeholder="'+esc(T('E.g. accommodation or SAT ID','T.ex. boende eller SAT ID'))+'"></label>'+
@@ -182,7 +271,9 @@ function renderHikeForm(){
  '<label>'+T('Marker position','Markeringens position')+'<select id="hikePosition" name="position" onchange="hikeUpdatePosition()">'+
  '<option value="keep" '+(editing||d.location!=='poi'?'selected':'')+'>'+T(editing?'Keep saved position':'Keep current route/object position',editing?'Behåll sparad position':'Behåll aktuell led-/objektposition')+'</option>'+
  '<option value="poi" '+(!hikePOIChoice?'disabled':!editing&&d.location==='poi'?'selected':'')+'>'+T('Use selected POI coordinates','Använd vald POI:s koordinater')+'</option>'+
- (gpsOption?'<option value="gps">'+T('Use last GPS fix (explicit choice)','Använd senaste GPS-position (aktivt val)')+'</option>':'')+'</select></label><p id="hikePositionInfo" class="fine" aria-live="polite"></p>'+
+ '<option value="free">'+T('Enter own coordinates','Ange egna koordinater')+'</option>'+
+ (gpsOption?'<option value="gps">'+T('Use last GPS fix (explicit choice)','Använd senaste GPS-position (aktivt val)')+'</option>':'')+'</select></label><button class="primary" type="button" id="hikePickButton" onclick="hikeStartPick()">📍 '+T('Click on map','Klicka på kartan')+'</button>'+
+ '<div id="hikeFreeFields" hidden><label>'+T('Coordinates (latitude, longitude · WGS84)','Koordinater (latitud, longitud · WGS84)')+'<input id="hikeFreeCoords" name="freeCoords" type="text" inputmode="text" placeholder="59.48102, 18.79836" oninput="hikeUpdatePosition()" value="'+esc(hikeCoordString(d.a))+'"></label><p class="fine">'+T('Independent of the trail or a linked POI.','Oberoende av leden eller en kopplad POI.')+'</p></div><p id="hikePositionInfo" class="fine" aria-live="polite"></p>'+
  '<label>'+T('Rating (optional)','Betyg (valfritt)')+'<select name="rating"><option value="">'+T('No rating','Inget betyg')+'</option>'+[1,2,3,4,5].map(n=>'<option value="'+n+'" '+(n===d.rating?'selected':'')+'>'+n+'/5 · '+'★'.repeat(n)+'</option>').join('')+'</select></label>'+
  '<label>'+T('Display name (optional)','Visningsnamn (valfritt)')+'<input name="name" maxlength="80" value="'+esc(last.name||'')+'"></label>'+
  '<label>'+T('Doravia or other profile URL (optional)','Doravia eller annan profillänk (valfri)')+'<input name="profile" type="url" maxlength="500" placeholder="https://" value="'+esc(last.profile||'')+'"></label>'+
@@ -193,12 +284,14 @@ function renderHikeForm(){
  hikeRenderPOIs()
 }
 function hikeBuildRecord(d,f,p,gps,id){
- const position=f.get('position'),usePOI=position==='poi'&&p,useGPS=position==='gps'&&gps
+ const position=f.get('position'),usePOI=position==='poi'&&p,useGPS=position==='gps'&&gps,free=position==='free'?hikeParseCoords(f.get('freeCoords')):null
+ if(position==='free'&&!free)return null
+ const topics=hikeTopicIDs(typeof f.getAll==='function'?[...f.getAll('topics'),...f.getAll('camping')]:[])
  // Object and point location are independent. Changing an object's ID must not leave the old object's OSM/QID.
- const linked=p?{placeSat:p.placeSat,poiName:p.poiName,osm:p.osm,qid:p.qid}:d.placeSat&&hikeFindPOI(d.placeSat)?{placeSat:'',poiName:'',osm:'',qid:''}:{placeSat:d.placeSat||'',poiName:d.poiName||'',osm:d.osm||'',qid:d.qid||''}
- const a=usePOI?p.a:useGPS?gps.a:d.a
- const location=usePOI?'poi':useGPS?'gps':d.location==='gps'?'gps':d.location==='poi'&&p&&p.placeSat===d.placeSat?'poi':'map'
- return hikeValid({...d,...linked,id,date:f.get('date'),name:f.get('name'),profile:String(f.get('profile')||'').trim(),comment:f.get('comment'),lang:f.get('lang'),placeName:f.get('placeName'),rating:f.get('rating'),camping:typeof f.getAll==='function'?f.getAll('camping'):[],a,location})
+ const linked=p?{placeSat:p.placeSat,poiName:p.poiName,poiCategory:p.poiCategory||'',osm:p.osm,qid:p.qid}:(free||d.placeSat&&hikeFindPOI(d.placeSat))?{placeSat:'',poiName:'',poiCategory:'',osm:'',qid:''}:{placeSat:d.placeSat||'',poiName:d.poiName||'',poiCategory:d.poiCategory||'',osm:d.osm||'',qid:d.qid||''}
+ const a=free|| (usePOI?p.a:useGPS?gps.a:d.a)
+ const location=free?'free':usePOI?'poi':useGPS?'gps':d.location==='free'?'free':d.location==='gps'?'gps':d.location==='poi'&&p&&p.placeSat===d.placeSat?'poi':'map'
+ return hikeValid({...d,...linked,id,date:f.get('date'),name:f.get('name'),profile:String(f.get('profile')||'').trim(),comment:f.get('comment'),lang:f.get('lang'),placeName:f.get('placeName'),rating:f.get('rating'),camping:hikeCamping(topics),topics,a,location})
 }
 function saveHike(ev){
  ev.preventDefault();if(!hikeDraft)return
@@ -206,11 +299,12 @@ function saveHike(ev){
  let profile=String(f.get('profile')||'').trim();if(profile&&!hikeURL(profile)){alert(T('Use a valid HTTPS profile URL','Använd en giltig HTTPS-profillänk'));return}
  if(f.get('position')==='gps'&&!gps){alert(T('GPS fix no longer available','GPS-position saknas nu'));return}
  if(f.get('position')==='poi'&&!choice){alert(T('Select a POI first','Välj en POI först'));return}
+ if(f.get('position')==='free'&&!hikeParseCoords(f.get('freeCoords'))){alert(T('Invalid coordinates','Ogiltiga koordinater'));return}
  let row=hikeBuildRecord(hikeDraft,f,choice,gps,hikeDraft.id||crypto.randomUUID())
  if(!row)return
  if(!editing&&hikeLocal.length>=hikeMax){alert(T('Entry limit reached; export and remove old entries.','Gränsen nådd; exportera och ta bort gamla bidrag.'));return}
  if(!editing){hikeOwn.add(row.id);hikeRememberOwn();try{localStorage.setItem(hikeKey+'-profile',JSON.stringify({name:row.name,profile:row.profile}))}catch{}}
- hikeSave([row,...hikeLocal.filter(x=>x.id!==row.id)]);if(!hikeCampMatch(row))hikeFilter='all';openHikeEntry(row.id)
+ hikeSave([row,...hikeLocal.filter(x=>x.id!==row.id)]);if(!hikeCampMatch(row))hikeFilter='all';if(row.location==='free')focusHike(row.id);else openHikeEntry(row.id)
 }
 function hikeCard(r){
  let s=S.find(x=>x.slug===r.stage),local=hikeLocal.some(x=>x.id===r.id)
@@ -221,7 +315,7 @@ function hikeCard(r){
  let poiLabel=r.poiName||(p?nm(p):r.placeSat),place=r.placeName?'<p><b>'+esc(r.placeName)+'</b></p>':'',poiLink=r.placeSat?'<p>'+T('Linked POI','Kopplad POI')+': '+link(sat(r.placeSat),poiLabel||r.placeSat)+'</p>':r.poiName?'<p>'+esc(r.poiName)+'</p>':''
  let rating=r.rating?'<p class="hikeRating" aria-label="'+esc(T('Rating','Betyg')+' '+r.rating+'/5')+'">'+('★'.repeat(r.rating)+'☆'.repeat(5-r.rating))+' · '+r.rating+'/5</p>':''
  let translation=r.comment?'<p>'+btn("translateHike('"+r.id+"')",T('Translate comment','Översätt kommentar'))+'</p>':''
- return '<article class="hikeCard" style="border-color:'+hikeMarkerColor(r)+'"><b>'+esc(hikeLabel(r.kind))+'</b> · '+esc(s.title)+(hikeCamping(r.camping).length?'<div class="row hikeCampBadges">'+hikeCampBadges(r)+'</div>':'')+place+poiLink+rating+'<p class="fine">'+(r.profile?link(r.profile,who):esc(who))+' · '+r.date.slice(0,10)+' · '+esc(r.lang)+' · '+T('Self-reported, not verified','Självuppgiven, ej verifierad')+' · '+hikeOwnership(r)+'</p>'+(r.comment?'<p class="hikeComment">'+esc(r.comment)+'</p>':'')+translation+(r.osm?link(osm+r.osm,'OSM')+' ':'')+(r.qid?link(wd+r.qid,'Wikidata')+' ':'')+(r.placeSat?link(sat(r.placeSat),'SAT')+' ':'')+'<div class="row hikeActions">'+actions+'</div></article>'
+ return '<article class="hikeCard" style="border-color:'+hikeMarkerColor(r)+'"><b>'+esc(hikeLabel(r.kind))+'</b> · '+esc(s.title)+(hikeRecordTopics(r).length?'<div class="row hikeCampBadges">'+hikeRecordTopics(r).map(k=>'<span class="hikeCampBadge" style="border-color:'+ (hikeCampTypes[k]?.[3]||'#688b93')+'">'+esc(hikeTopicLabel(k))+'</span>').join('')+'</div>':'')+place+poiLink+(r.location==='free'?'<p class="fine">'+T('Own map position','Egen kartposition')+': '+esc(hikeCoordString(r.a))+'</p>':'')+rating+'<p class="fine">'+(r.profile?link(r.profile,who):esc(who))+' · '+r.date.slice(0,10)+' · '+esc(r.lang)+' · '+T('Self-reported, not verified','Självuppgiven, ej verifierad')+' · '+hikeOwnership(r)+'</p>'+(r.comment?'<p class="hikeComment">'+esc(r.comment)+'</p>':'')+translation+(r.osm?link(osm+r.osm,'OSM')+' ':'')+(r.qid?link(wd+r.qid,'Wikidata')+' ':'')+(r.placeSat?link(sat(r.placeSat),'SAT')+' ':'')+'<div class="row hikeActions">'+actions+'</div></article>'
 }
 function translateHike(id){
  let r=hikeAll().find(x=>x.id===id);if(!r?.comment)return
@@ -234,7 +328,9 @@ function focusHike(id){
  if(!hikeCampMatch(r))hikeFilter='all'
  let s=S.find(x=>x.slug===r.stage);if(!flying||stage!==s)go(s.order-1)
  let j=track.reduce((k,v,i)=>dist(v,r.a)<dist(track[k],r.a)?i:k,0);if(total)seek(len[j]/total)
- if(map)map.easeTo({center:r.a,zoom:16,duration:500});openHikeEntry(id)
+ openHikeEntry(id);hikeFocusTarget=r.a.slice();hikeFocusAfterLoad()
+}
+function hikeFocusAfterLoad(){if(!hikeFocusTarget||!map?.getSource('cursor'))return;map.easeTo({center:hikeFocusTarget,zoom:16,duration:500});hikeFocusTarget=null
 }
 function openHikeEntry(id){let r=hikeAll().find(x=>x.id===id);if(!r)return;hikePanelMode();box(esc(hikeLabel(r.kind)),btn('openHike()','← Share Your Hike')+(hikePendingEntries().some(x=>x.id===id)?'<p class="fine">'+T('A new or changed shared entry is available.','Ett nytt eller ändrat delat bidrag finns.')+'</p>'+btn('hikeImportIncoming()',T('Import shared entries','Importera delade bidrag'),'primary'):'')+hikeCard(r))}
 function removeHike(id){if(!confirm(T('Remove this saved entry from this device?','Ta bort detta sparade bidrag från enheten?')))return;hikeIncoming=hikeIncoming.filter(r=>r.id!==id);hikeOwn.delete(id);hikeRememberOwn();hikeSave(hikeLocal.filter(r=>r.id!==id));openHike()}
@@ -266,6 +362,8 @@ function redrawHike(){
  data.features.forEach(f=>{f.properties.markerColor=hikeMarkerColor(f.properties)})
  if(map.getSource(id))map.getSource(id).setData(data);else map.addSource(id,{type:'geojson',data})
  if(!map.getLayer(id))map.addLayer({id,type:'circle',source:id,paint:{'circle-radius':10,'circle-color':['get','markerColor'],'circle-stroke-width':2,'circle-stroke-color':'white'}})
+ hikeDrawPreview()
 }
 function hikeHit(ev){return hikeOn&&map?.getLayer('hike-community')&&map.queryRenderedFeatures(ev.point,{layers:['hike-community']})[0]}
-function canvasHike(g,xy){for(let r of hikePoints()){let [x,y]=xy(r.a);if(x<0||y<0||x>innerWidth||y>innerHeight)continue;g.beginPath();g.arc(x,y,10,0,Math.PI*2);g.fillStyle=hikeMarkerColor(r);g.fill();g.strokeStyle='white';g.lineWidth=2;g.stroke();canvasHits.push({x,y,cb:()=>openHikeEntry(r.id)})}}
+function canvasHike(g,xy){for(let r of hikePoints()){let [x,y]=xy(r.a);if(x<0||y<0||x>innerWidth||y>innerHeight)continue;g.beginPath();g.arc(x,y,10,0,Math.PI*2);g.fillStyle=hikeMarkerColor(r);g.fill();g.strokeStyle='white';g.lineWidth=2;g.stroke();canvasHits.push({x,y,cb:()=>openHikeEntry(r.id)})}if(hikePreview){g.beginPath();g.arc(...xy(hikePreview),13,0,Math.PI*2);g.fillStyle='#d7ff70';g.fill();g.strokeStyle='white';g.lineWidth=3;g.stroke()}}
+

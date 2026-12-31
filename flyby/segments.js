@@ -236,6 +236,7 @@ function redrawSegments(){
  map.on('mouseleave',id,()=>map.getCanvas().style.cursor='')
  }
  map.on('click',ev=>{
+ if(hikePickBlocks(ev))return
  let hh=hikeHit(ev);if(hh){openHikeEntry(hh.properties.id);return}let rep=reportHit(ev);if(rep){openReport(rep.properties.id);return}let gh=grillHit(ev);if(gh){openGrill(gh.properties.id);return}let mh=mapillaryHit(ev);if(mh){openMapillary(mh.properties.id);return}let wh=wikiHit(ev);if(wh){openWikiPoint(wh.properties.q);return}let hit=segmentHit(ev);if(!hit)return
  if(hit.layer.id==='accessPoints')openAccess(+hit.properties.i);else openWay(+hit.properties.way)
  })
@@ -256,4 +257,5 @@ function canvasSegments(g,xy){
  if(dots)for(let s of segmentMap.values())dot(s.a,'#ff922b',6,()=>openWay(s.id))
  if(wheelPOI)accessPlaces.forEach((v,i)=>dot(v.a,'#ff4cac',9,()=>openAccess(i)))
 }
-addEventListener('click',ev=>{if(!base&&flying&&!ev.target.closest('button,a,aside,header,.dock,.near,.tools'))canvasHits.slice().reverse().find(p=>Math.hypot(p.x-ev.clientX,p.y-ev.clientY)<11)?.cb()})
+addEventListener('click',ev=>{if(!base&&flying&&!ev.target.closest('button,a,aside,header,.dock,.near,.tools,#hikePickPrompt')){if(hikeTakeFallbackPick(ev)||hikePickBlocks(ev))return;canvasHits.slice().reverse().find(p=>Math.hypot(p.x-ev.clientX,p.y-ev.clientY)<11)?.cb()}})
+
