@@ -9,7 +9,8 @@ const hikeCampColors={hammock:'#42d3c8',tent:'#ba9bff',both:'#f5a65b'}
 // The legacy key is shared by v1.7.2–1.7.5. v1.7.2 drops fields it does not know on save.
 // Isolate the durable store from old cached tabs; never change this key for a FlyBy release.
 const hikeKey='sat-flyby-hike-v1',hikeStoreKey='sat-flyby-hike-store',hikeSchema=2,hikeMax=250
-let hikeOn=params.get('hike')==='1'||params.has('hikeData'),hikeLocal=[],hikeIncoming=[],hikeError='',hikePendingSave=null,hikeDraft=null,hikeOwn=new Set(),hikePOIs=[],hikePOIChoice='',hikeFilter=hikeCampFilters.includes(params.get('hikeFilter'))?params.get('hikeFilter'):'all'
+let hikeOn=params.get('hike')==='1'||params.has('hikeData'),hikeLocal=[],hikeIncoming=[],hikeError='',hikeStorageDetail='',hikePendingSave=null,hikeDraft=null,hikeOwn=new Set(),hikePOIs=[],hikePOIChoice='',hikeFilter=hikeCampFilters.includes(params.get('hikeFilter'))?params.get('hikeFilter'):'all'
+let hikeBaseline=[],hikeOverlay=[],hikeDb=null,hikeDbStatus='pending',hikeDbReason='',hikeSaving=false,hikeDbRevision=0
 let hikeLatestStage='all',hikeLatestTopic=hikeFilter,hikeLatestKind='all',hikePicking=false,hikePickEvent=null,hikePreview=null,hikeFocusTarget=null
 function hikeTopicIDs(v){return Array.isArray(v)?Object.keys(hikeTopics).filter(k=>v.includes(k)):[]}
 function hikePOITopics(c){
@@ -76,27 +77,87 @@ function hikeStorageSnapshot(){
  return {schema:hikeSchema,entries}
 }
 function hikeStoredRows(entries){return hikeMergeRows([],entries.map(hikeValid).filter(Boolean))}
-function hikeReadLatest(){return hikeStoredRows(hikeStorageSnapshot().entries)}
+function hikeApplyOverlay(base,ops){
+ const rows=new Map(base.map(r=>[r.id,r]))
+ for(const op of ops){
+  if(op.removed)rows.delete(op.id)
+  else{const r=hikeValid(op.entry);if(r&&r.id===op.id)rows.set(r.id,hikeMergeRating(rows.get(r.id),r))}
+ }
+ return [...rows.values()]
+}
+function hikeReadBaseline(){
+ try{hikeBaseline=hikeStoredRows(hikeStorageSnapshot().entries);return true}
+ catch(err){console.warn('SAT FlyBy hike read:',err?.name||'Error');return false}
+}
+function hikeReadLatest(){hikeReadBaseline();return hikeApplyOverlay(hikeBaseline,hikeOverlay)}
 function hikeRefreshLocal(){
- try{hikeLocal=hikeReadLatest();if(!hikePendingSave)hikeError='';return true}catch(err){
-  hikeError=T('Saved entries could not be read.','Sparade bidrag kunde inte läsas.')
-  console.warn('SAT FlyBy hike read:',err?.name||'Error');return false
+ const readable=hikeReadBaseline()
+ hikeLocal=hikeApplyOverlay(hikeBaseline,hikeOverlay)
+ if(readable||hikeOverlay.length){if(!hikePendingSave){hikeError='';hikeStorageDetail=''};return true}
+ if(!hikePendingSave)hikeError=T('Saved entries could not be read.','Sparade bidrag kunde inte läsas.')
+ return false
+}
+// New writes go to IndexedDB, one durable record per ID. Earlier localStorage
+// data remains readable and untouched; an overlay (including deletion markers)
+// prevents old cached FlyBy tabs from reverting a saved rating.
+function hikeOpenDatabase(){
+ return new Promise((resolve,reject)=>{
+  let request,done=false
+  const finish=(error,db)=>{if(done){db?.close();return}done=true;clearTimeout(timer);if(error)reject(error);else resolve(db)}
+  const timer=setTimeout(()=>finish(new Error('IndexedDB open timeout')),4000)
+  try{
+   request=indexedDB.open('sat-flyby-hike-durable-v1',1)
+   request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains('entries'))db.createObjectStore('entries',{keyPath:'id'})}
+   request.onsuccess=()=>finish(null,request.result)
+   request.onerror=()=>finish(request.error||new Error('IndexedDB open failed'))
+   request.onblocked=()=>finish(new Error('IndexedDB upgrade blocked'))
+  }catch(err){finish(err)}
+ })
+}
+function hikeReadDatabase(db){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('entries','readonly'),req=tx.objectStore('entries').getAll()
+  tx.oncomplete=()=>resolve(req.result||[])
+  tx.onabort=()=>reject(tx.error||req.error||new Error('IndexedDB read aborted'))
+  tx.onerror=()=>reject(tx.error||req.error||new Error('IndexedDB read failed'))
+ })
+}
+function hikeRefreshVisible(){
+ if(!flying||hikeSaving)return
+ redrawHike();if(typeof layerUI==='function')layerUI()
+ if(mode==='hikeLatest')openHikeLatest()
+ else if(mode==='hike'&&!$('#hikeForm')){
+  const list=$('[data-hike-save-notice]');if(list)openHike()
+ }else if(['detail','segment','access'].includes(mode)){
+  const section=$('.hikeRelated');if(section)section.outerHTML=hikeRelatedPanel()
  }
 }
 hikeRefreshLocal()
+const hikeDbReady=hikeOpenDatabase().then(async db=>{
+ try{
+  hikeOverlay=await hikeReadDatabase(db);hikeDb=db;hikeDbStatus='ready';hikeDbReason=''
+  db.onversionchange=()=>{db.close();hikeDb=null;hikeDbStatus='unavailable';hikeDbReason='VersionChange'}
+  hikeRefreshLocal();try{hikeRefreshVisible()}catch{};return db
+ }catch(err){db.close();hikeDb=null;hikeDbStatus='unavailable';hikeDbReason=hikeErrorInfo(err);return null}
+},err=>{hikeDbStatus='unavailable';hikeDbReason=err?.name||'Error';return null})
+async function hikeReloadDatabase(){
+ if(!hikeDb||hikeSaving)return
+ const revision=hikeDbRevision
+ try{const ops=await hikeReadDatabase(hikeDb);if(revision===hikeDbRevision&&!hikeSaving){hikeOverlay=ops;hikeRefreshLocal();hikeRefreshVisible()}}catch{}
+}
+let hikeChannel=null
+try{hikeChannel=new BroadcastChannel('sat-flyby-hike-updates');hikeChannel.onmessage=()=>hikeReloadDatabase()}catch{}
+addEventListener('focus',hikeReloadDatabase)
 if(params.has('hikeData'))try{let raw=params.get('hikeData');if(raw.length>16000)throw Error();hikeIncoming=hikeParse(JSON.parse(raw));if(!hikeIncoming.length)throw Error()}catch{hikeError='Invalid shared hike data'}
 function hikePendingEntries(){
  return hikeIncoming.filter(r=>{let old=hikeLocal.find(x=>x.id===r.id);return !old||JSON.stringify(old)!==JSON.stringify(hikeMergeRating(old,r))})
 }
 function hikeAll(){return [...new Map([...hikeIncoming,...hikeLocal].map(r=>[r.id,r])).values()].sort((a,b)=>hikeActivityDate(b).localeCompare(hikeActivityDate(a)))}
 function hikeActivityDate(r){return [r.createdAt||r.date,r.ratingUpdatedAt||''].sort().pop()}
-// Read the current raw store and change only the requested IDs. Untouched records
-// (including unknown fields, duplicates and older malformed entries) are retained verbatim.
-function hikeSave(updates,removed=[]){
- try{
+// Compatibility fallback only when IndexedDB is not available. Never rewrite a
+// legacy entry for a different ID, or mask an existing durable overlay.
+function hikeSaveLegacy(normalized,removed){
   const snapshot=hikeStorageSnapshot(),fresh=hikeStoredRows(snapshot.entries)
-  const normalized=updates.map(hikeValid)
-  if(normalized.some(r=>!r))throw Error('Invalid update')
   const rows=hikeMergeRows(fresh,normalized).filter(r=>!removed.includes(r.id))
   if(rows.length>hikeMax&&rows.length>fresh.length)throw new RangeError('Entry limit')
   const next=new Map(rows.map(r=>[r.id,r])),affected=new Set([...normalized.map(r=>r.id),...removed]),seen=new Set(),entries=[]
@@ -109,20 +170,74 @@ function hikeSave(updates,removed=[]){
   }
   for(const r of normalized)if(!seen.has(r.id)&&next.has(r.id)){entries.push(next.get(r.id));seen.add(r.id)}
   localStorage.setItem(hikeStoreKey,JSON.stringify({...snapshot,schema:hikeSchema,entries}))
-  hikeLocal=hikeStoredRows(entries);hikeError='';return true
+  hikeBaseline=hikeStoredRows(entries);hikeLocal=hikeApplyOverlay(hikeBaseline,hikeOverlay);return true
+
+}
+function hikeSaveDatabase(db,normalized,removed){
+ return new Promise((resolve,reject)=>{
+  let error=null,newOps=[]
+  const tx=db.transaction('entries','readwrite'),store=tx.objectStore('entries'),req=store.getAll()
+  tx.oncomplete=()=>resolve(newOps)
+  tx.onabort=()=>reject(error||tx.error||req.error||new Error('IndexedDB write aborted'))
+  tx.onerror=()=>reject(error||tx.error||req.error||new Error('IndexedDB write failed'))
+  req.onsuccess=()=>{
+   try{
+    // Re-read both stores at transaction time: two tabs cannot overwrite an
+    // unrelated entry or a newer rating with an older in-memory copy.
+    hikeReadBaseline()
+    const previous=req.result||[],fresh=hikeApplyOverlay(hikeBaseline,previous),rows=hikeMergeRows(fresh,normalized).filter(r=>!removed.includes(r.id))
+    if(rows.length>hikeMax&&rows.length>fresh.length)throw new RangeError('Entry limit')
+    const next=new Map(rows.map(r=>[r.id,r])),ops=new Map(previous.map(op=>[op.id,op]))
+    // Copy any still-unmigrated valid legacy records without changing localStorage.
+    for(const entry of fresh)if(!ops.has(entry.id)&&!removed.includes(entry.id)){const op={id:entry.id,entry,removed:false};store.put(op);ops.set(op.id,op)}
+    for(const record of normalized){
+     const entry=next.get(record.id);if(!entry)continue
+     const op={id:entry.id,entry,removed:false}
+     store.put(op);ops.set(op.id,op)
+    }
+    for(const id of removed){const op={id,removed:true};store.put(op);ops.set(id,op)}
+    newOps=[...ops.values()]
+   }catch(err){error=err;try{tx.abort()}catch{reject(err)}}
+  }
+ })
+}
+async function hikeSave(updates,removed=[]){
+ if(hikeSaving)return false
+ hikeSaving=true;hikeDbRevision++;hikeStorageDetail=''
+ const formButton=$('#hikeForm button[type=submit]');if(formButton)formButton.disabled=true
+ let reason=''
+ try{
+  const normalized=updates.map(hikeValid)
+  if(normalized.some(r=>!r))throw new Error('Invalid update')
+  await hikeDbReady
+  if(hikeDb){
+   try{
+    hikeOverlay=await hikeSaveDatabase(hikeDb,normalized,removed)
+    hikeLocal=hikeApplyOverlay(hikeBaseline,hikeOverlay);hikeError='';hikeStorageDetail=''
+    try{hikeChannel?.postMessage('changed')}catch{}
+    return true
+   }catch(err){if(err?.name==='RangeError')throw err;reason='IndexedDB: '+hikeErrorInfo(err)}
+  }else reason='IndexedDB: '+(hikeDbReason||'Unavailable')
+  // Writing only localStorage after a durable overlay exists would falsely
+  // report success while a more recent overlay continues to win on reload.
+  if(hikeOverlay.length||hikeDbStatus==='ready')throw new Error('Durable store unavailable')
+  try{hikeSaveLegacy(normalized,removed);hikeError='';hikeStorageDetail='';return true}
+  catch(err){reason+=(reason?' · ':'')+'localStorage: '+hikeErrorInfo(err);throw err}
  }catch(err){
-  console.warn('SAT FlyBy hike save:',err?.name||'Error')
+  hikeStorageDetail=reason||hikeErrorInfo(err)
+  console.warn('SAT FlyBy hike save:',hikeStorageDetail)
   hikeError=err?.name==='RangeError'?T('Entry limit reached. Export and remove old entries.','Gränsen nådd. Exportera och ta bort gamla bidrag.'):T('Not saved. Try again.','Inte sparat. Försök igen.')
   hikeShowSaveNotice();return false
- }
+ }finally{hikeSaving=false;if(formButton?.isConnected)formButton.disabled=false}
 }
+function hikeErrorInfo(err){return (err?.name||'Error')+(err?.message?': '+String(err.message).slice(0,160):'')}
 function hikeSaveNotice(inForm=false){
  if(!hikeError&&!hikePendingSave)return ''
  const r=hikePendingSave?.row
  return '<div class="hikeSaveNotice" role="status"><b>'+esc(hikeError||T('Not saved. Try again.','Inte sparat. Försök igen.'))+'</b>'+
  (r?'<p>'+esc(T('Your unsaved entry is still in this tab.','Ditt osparade bidrag finns kvar i den här fliken.'))+(r.rating?' · '+('★'.repeat(r.rating))+' '+r.rating+'/5':'')+'</p><div class="row">'+
  (!inForm?'<button type="button" class="primary" onclick="hikeRetryPending()">'+esc(T('Try again','Försök igen'))+'</button>':'')+
- '<button type="button" onclick="hikeDownloadPending()">'+esc(T('Download unsaved entry','Spara kopia av bidraget'))+'</button>'+(!inForm?'<button type="button" onclick="hikeDiscardPending()">'+esc(T('Discard draft','Kasta utkast'))+'</button>':'')+'</div>':'')+'</div>'
+ '<button type="button" onclick="hikeDownloadPending()">'+esc(T('Download unsaved entry','Spara kopia av bidraget'))+'</button>'+(!inForm?'<button type="button" onclick="hikeDiscardPending()">'+esc(T('Discard draft','Kasta utkast'))+'</button>':'')+'</div>':'')+(hikeStorageDetail?'<details class="fine"><summary>'+esc(T('Technical details','Teknisk information'))+'</summary>'+esc(hikeStorageDetail)+'</details>':'')+'</div>'
 }
 function hikeShowSaveNotice(){
  const el=$('[data-hike-save-notice]')
@@ -142,9 +257,9 @@ function hikeAfterSave(row,editing){
  if(mode==='hikeLatest'){openHikeLatest();return}
  if(row.location==='free')focusHike(row.id);else openHikeEntry(row.id)
 }
-function hikeRetryPending(){
+async function hikeRetryPending(){
  const p=hikePendingSave;if(!p)return
- if(hikeSave([p.row]))hikeAfterSave(p.row,p.editing)
+ if(await hikeSave([p.row]))hikeAfterSave(p.row,p.editing)
 }
 // Explicitly removing an entry should also remove its legacy recovery copy.
 function hikeRemoveLegacy(id){
@@ -389,8 +504,8 @@ function hikeBuildRecord(d,f,p,gps,id){
  const location=free?'free':usePOI?'poi':useGPS?'gps':d.location==='free'?'free':d.location==='gps'?'gps':d.location==='poi'&&p&&p.placeSat===d.placeSat?'poi':'map'
  return hikeValid({...d,...linked,id,date:f.get('date'),name:f.get('name'),profile:String(f.get('profile')||'').trim(),comment:f.get('comment'),lang:f.get('lang'),placeName:f.get('placeName'),rating,ratingUpdatedAt,camping:hikeCamping(topics),topics,a,location})
 }
-function saveHike(ev){
- ev.preventDefault();if(!hikeDraft)return
+async function saveHike(ev){
+ ev.preventDefault();if(!hikeDraft||hikeSaving)return
  const f=new FormData(ev.target),editing=Boolean(hikeDraft.id),gps=gpsFix&&hikeDraft.stage===stage.slug?gpsFix:null,choice=hikeFindPOI(hikePOIChoice)
  const fail=(a,b)=>{hikeError=T(a,b);hikeShowSaveNotice()}
  let profile=String(f.get('profile')||'').trim();if(profile&&!hikeURL(profile))return fail('Use a valid HTTPS profile URL','Använd en giltig HTTPS-profillänk')
@@ -403,7 +518,7 @@ function saveHike(ev){
  if(!row)return fail('Check the entry details','Kontrollera uppgifterna')
  if(row.kind==='tip'&&!row.rating&&!row.comment)return fail('Add a comment or rating','Skriv en kommentar eller välj ett betyg')
  hikeDraft.pendingId=id;hikePendingSave={row,editing}
- if(!hikeSave([row]))return
+ if(!await hikeSave([row]))return
  hikeAfterSave(row,editing)
 }
 // Use identity rather than geographic proximity. Older comments sometimes contain
@@ -454,7 +569,7 @@ function focusHike(id){
 function hikeFocusAfterLoad(){if(!hikeFocusTarget||!map?.getSource('cursor'))return;map.easeTo({center:hikeFocusTarget,zoom:16,duration:500});hikeFocusTarget=null
 }
 function openHikeEntry(id){let r=hikeAll().find(x=>x.id===id);if(!r)return;hikePanelMode();box(esc(hikeLabel(r.kind)),btn('openHike()','← Share Your Hike')+(hikePendingEntries().some(x=>x.id===id)?'<p class="fine">'+T('A new or changed shared entry is available.','Ett nytt eller ändrat delat bidrag finns.')+'</p>'+btn('hikeImportIncoming()',T('Import shared entries','Importera delade bidrag'),'primary'):'')+hikeCard(r))}
-function removeHike(id){if(!confirm(T('Remove this saved entry from this device?','Ta bort detta sparade bidrag från enheten?')))return;if(!hikeSave([],[id]))return;hikeRemoveLegacy(id);hikeIncoming=hikeIncoming.filter(r=>r.id!==id);hikeOwn.delete(id);hikeRememberOwn();openHike()}
+async function removeHike(id){if(!confirm(T('Remove this saved entry from this device?','Ta bort detta sparade bidrag från enheten?')))return;if(!await hikeSave([],[id]))return;if(!hikeDb)hikeRemoveLegacy(id);hikeIncoming=hikeIncoming.filter(r=>r.id!==id);hikeOwn.delete(id);hikeRememberOwn();openHike()}
 async function shareHike(id){
  let r=hikeAll().find(x=>x.id===id);if(!r)return
  if(!confirm(T('Share this entry including its date, coordinates, name, profile, rating and comment? Anyone with the link can read and forward it.','Dela bidraget inklusive datum, koordinater, namn, profil, betyg och kommentar? Alla med länken kan läsa och skicka vidare.')))return
@@ -463,11 +578,11 @@ async function shareHike(id){
 }
 function hikeGeoJSON(rows){return {type:'FeatureCollection',features:rows.map(({a,...properties})=>({type:'Feature',id:properties.id,properties,geometry:{type:'Point',coordinates:a}}))}}
 function hikeExport(){hikeRefreshLocal();if(!hikeLocal.length){alert(T('No saved entries','Inga sparade bidrag'));return}if(!confirm(T('Export all saved entries, including personal details and locations?','Exportera alla sparade bidrag inklusive personuppgifter och platser?')))return;let u=URL.createObjectURL(new Blob([JSON.stringify(hikeGeoJSON(hikeLocal),null,2)],{type:'application/geo+json'})),a=document.createElement('a');a.href=u;a.download='sat-share-your-hike.geojson';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
-function hikeImportIncoming(){
+async function hikeImportIncoming(){
  if(!hikeRefreshLocal())return
  let pending=hikePendingEntries(),conflicts=pending.filter(r=>hikeLocal.some(x=>x.id===r.id))
  if(conflicts.length&&!confirm(T('Import changed shared copies? Existing ratings are kept unless a dated newer rating change is included. Identity is not verified.','Importera ändrade delade kopior? Befintliga betyg behålls om inte en nyare daterad betygsändring följer med. Identiteten är inte verifierad.')))return
- if(hikeSave(pending)){
+ if(await hikeSave(pending)){
   for(const r of conflicts)hikeOwn.delete(r.id);hikeRememberOwn();hikeIncoming=[];openHike()
  }
 }
