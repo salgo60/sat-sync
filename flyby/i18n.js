@@ -1,11 +1,14 @@
 // SAT FlyBy v1.6.0 — local UI translations, no external translation service.
 // English keys are the existing source strings; Swedish stays in T() call sites.
 // Values below use this order: de, fr, fi, no (Bokmål), nl, zh (Simplified).
-const FLYBY_VERSION='1.8.0'
+const FLYBY_VERSION='1.8.1'
 const RELEASE_NOTES='https://github.com/salgo60/Stockholm_Archipelago_Trail/issues/535'
 const LANGS={en:{name:'English',locale:'en-GB',wiki:'en'},sv:{name:'Svenska',locale:'sv-SE',wiki:'sv'},de:{name:'Deutsch',locale:'de-DE',wiki:'de'},fr:{name:'Français',locale:'fr-FR',wiki:'fr'},fi:{name:'Suomi',locale:'fi-FI',wiki:'fi'},no:{name:'Norsk bokmål',locale:'nb-NO',wiki:'no'},nl:{name:'Nederlands',locale:'nl-NL',wiki:'nl'},zh:{name:'简体中文',locale:'zh-CN',wiki:'zh'}}
 const LOCALE_COLUMNS=['de','fr','fi','no','nl','zh']
 const LANG_TEXT={
+"Historical images":["Historische Bilder","Photos historiques","Historialliset kuvat","Historiske bilder","Historische beelden","历史照片"],
+"Browse all images":["Alle Bilder ansehen","Voir toutes les images","Selaa kaikkia kuvia","Vis alle bilder","Alle beelden bekijken","查看所有照片"],
+"Search historical images":["Historische Bilder suchen","Rechercher des photos historiques","Hae historiallisia kuvia","Søk i historiske bilder","Zoek historische beelden","搜索历史照片"],
 "Not saved. Try again.":["Nicht gespeichert. Erneut versuchen.","Non enregistré. Réessayez.","Ei tallennettu. Yritä uudelleen.","Ikke lagret. Prøv igjen.","Niet opgeslagen. Probeer opnieuw.","未保存，请重试。"],
 "Saved entries could not be read.":["Gespeicherte Einträge konnten nicht gelesen werden.","Impossible de lire les contributions enregistrées.","Tallennettuja tietoja ei voitu lukea.","Lagrede bidrag kunne ikke leses.","Opgeslagen bijdragen konden niet worden gelezen.","无法读取已保存的记录。"],
 "Your unsaved entry is still in this tab.":["Der ungespeicherte Eintrag bleibt in diesem Tab.","Votre contribution non enregistrée reste dans cet onglet.","Tallentamaton merkintä on yhä tässä välilehdessä.","Det ulagrede bidraget er fortsatt i denne fanen.","Je niet-opgeslagen bijdrage staat nog in dit tabblad.","未保存的记录仍保留在此标签页。"],
