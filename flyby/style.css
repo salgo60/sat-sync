@@ -116,3 +116,6 @@ aside>.between:first-child h2{min-width:0;overflow-wrap:anywhere;line-height:1.1
 
 /* Share Your Hike: place and POI picker */
 .hikePOIField{min-width:0;margin:0;padding:10px;border:1px solid #688b93;border-radius:8px;display:grid;gap:8px}.hikePOIField legend{padding:0 6px;font-weight:600}.hikePOIField p,#hikePositionInfo{margin:0;overflow-wrap:anywhere}.hikeRating{color:#f8d45c;font-weight:700;letter-spacing:.04em}.hikeCard a{overflow-wrap:anywhere}
+
+/* Share Your Hike: overnight tips */
+.hikeCampFilters{margin:12px 0;padding:10px 0;border-top:1px solid #ffffff27;border-bottom:1px solid #ffffff27}.hikeFilterBtn[aria-pressed=true]{background:var(--lime);color:#10221a;border-color:transparent}.hikeFilterBtn{padding:7px 10px;font-size:13px}.hikeCampBadge{display:inline-flex;border:1px solid;border-radius:20px;padding:3px 9px;font-size:13px;font-weight:600}.hikeCampBadges{flex-wrap:wrap;margin:7px 0;gap:6px}.hikeCampLegend{line-height:1.75;overflow-wrap:anywhere}#hikeForm .hikeCampCheck{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff40;border-radius:20px;padding:7px 10px;cursor:pointer}#hikeForm .hikeCampCheck input{accent-color:var(--lime);width:18px;height:18px;margin:0}.hikeActions button{white-space:normal;text-align:center}
