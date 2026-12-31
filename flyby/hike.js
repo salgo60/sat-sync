@@ -250,16 +250,17 @@ function hikeDownloadPending(){
  const url=URL.createObjectURL(new Blob([JSON.stringify(hikeGeoJSON([r]),null,2)],{type:'application/geo+json'})),a=document.createElement('a')
  a.href=url;a.download='sat-hike-unsaved.geojson';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)
 }
-function hikeAfterSave(row,editing){
+function hikeAfterSave(row,editing,returnPOI=''){
  if(hikePendingSave?.row.id===row.id)hikePendingSave=null
  if(!editing){hikeOwn.add(row.id);hikeRememberOwn();try{localStorage.setItem(hikeKey+'-profile',JSON.stringify({name:row.name,profile:row.profile}))}catch{}}
  if(!hikeCampMatch(row))hikeFilter='all'
  if(mode==='hikeLatest'){openHikeLatest();return}
+ if(returnPOI&&row.placeSat===returnPOI&&row.stage===stage.slug){hikeDraft=null;detail(returnPOI);return}
  if(row.location==='free')focusHike(row.id);else openHikeEntry(row.id)
 }
 async function hikeRetryPending(){
  const p=hikePendingSave;if(!p)return
- if(await hikeSave([p.row]))hikeAfterSave(p.row,p.editing)
+ if(await hikeSave([p.row]))hikeAfterSave(p.row,p.editing,p.returnPOI)
 }
 // Explicitly removing an entry should also remove its legacy recovery copy.
 function hikeRemoveLegacy(id){
@@ -369,10 +370,10 @@ function openHikeLatest(){
  const info=T('Newest first · creation or rating update. Only this browser and opened shared links.','Nyast först · skapade bidrag eller uppdaterade betyg. Endast denna webbläsare och öppnade delningslänkar.')
  box(esc(T('Latest comments','Senaste kommentarer')),'<p class="fine">'+esc(info)+'</p>'+('<div data-hike-save-notice>'+hikeSaveNotice()+'</div>')+hikeLatestFilters()+(['camp','hammock','tent'].includes(hikeLatestTopic)?'<p class="fine">'+esc(hikeCampNote())+'</p>':'')+(flying?hikeCampActions():'')+'<p>'+rows.length+' '+T('matching entries','matchande bidrag')+(rows.length>50?' · '+T('showing the latest 50','visar de senaste 50'):'')+'</p>'+(flying?btn('openHike()','← Share Your Hike'):'')+(rows.length?rows.slice(0,50).map(hikeCard).join(''):'<p>'+T('No matching comments yet','Inga matchande kommentarer ännu')+'</p>'))
 }
-function newHike(kind,camp=''){
+function newHike(kind,camp='',fromPOI=false){
  if(!Object.hasOwn(hikeKinds,kind))return
  if(!flying)go(stage.order-1)
- const context=hikeContext();hikePanelMode();hikeDraft={kind,stage:stage.slug,createdAt:new Date().toISOString(),...context,camping:hikeCamping([camp])}
+ const context=hikeContext(),returnPOI=fromPOI&&mode==='detail'?context.placeSat:'';hikePanelMode();hikeDraft={kind,stage:stage.slug,createdAt:new Date().toISOString(),...context,returnPOI,camping:hikeCamping([camp])}
  renderHikeForm()
 }
 function editHike(id){
@@ -517,9 +518,9 @@ async function saveHike(ev){
  const row=hikeBuildRecord(hikeDraft,f,choice,gps,id)
  if(!row)return fail('Check the entry details','Kontrollera uppgifterna')
  if(row.kind==='tip'&&!row.rating&&!row.comment)return fail('Add a comment or rating','Skriv en kommentar eller välj ett betyg')
- hikeDraft.pendingId=id;hikePendingSave={row,editing}
+ const returnPOI=hikeDraft.returnPOI||'';hikeDraft.pendingId=id;hikePendingSave={row,editing,returnPOI}
  if(!await hikeSave([row]))return
- hikeAfterSave(row,editing)
+ hikeAfterSave(row,editing,returnPOI)
 }
 // Use identity rather than geographic proximity. Older comments sometimes contain
 // only an explicit SAT-ID/link; treat a single unambiguous reference as associated.
@@ -539,6 +540,7 @@ function hikeRelatedPanel(){
  hikeRefreshLocal()
  const rows=hikeAll().filter(r=>hikeRelatedMatch(r,c)&&(r.comment||hikeRating(r.rating)!==null))
  return '<section class="hikeRelated"><h3>'+esc(T('Comments and ratings','Kommentarer och betyg'))+' ('+rows.length+')</h3>'+
+ (mode==='detail'&&c.placeSat?'<div class="row hikeActions">'+btn("newHike('tip','',true)",esc(T('Write comment / rate','Skriv kommentar / sätt betyg')),'primary')+'</div>':'')+
  '<div data-hike-save-notice>'+hikeSaveNotice()+'</div>'+
  (rows.length?rows.map(hikeCard).join(''):'<p class="fine">'+esc(T('No comments or ratings for this place yet.','Inga kommentarer eller betyg för platsen ännu.'))+'</p>')+'</section>'
 }
