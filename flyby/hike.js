@@ -24,7 +24,7 @@ function hikePOITopics(c){
 }
 function hikeTopicLabel(k){const c=hikeTopics[k];return c?c[0]+' '+T(c[1],c[2]):k==='camp'?hikeCampLabel(k):T('All categories','Alla kategorier')}
 function hikeRecordTopics(r){
- const p=r.placeSat&&(P.find(p=>p.id===r.placeSat)||O.find(p=>p.id===r.placeSat))
+ const p=poiCatalogGet(r.placeSat)||poiCatalogGet('osm:'+String(r.osm||'').replace('/',':'))||null
  return hikeTopicIDs([...(r.topics||[]),...hikeCamping(r.camping),...hikePOITopics(p?.c||r.poiCategory)])
 }
 function hikeLatestMatch(r,stageFilter=hikeLatestStage,topic=hikeLatestTopic,kind=hikeLatestKind){
@@ -36,7 +36,7 @@ function hikeText(v,n){return typeof v==='string'?v.trim().slice(0,n):''}
 function hikeURL(v){try{let u=new URL(v);return u.protocol==='https:'&& !u.username&&!u.password?u.href:''}catch{return ''}}
 function hikeOSM(v){let m=typeof v==='string'&&v.match(/^(node|way|relation)[:/]([1-9]\d*)$/);return m?m[1]+'/'+m[2]:''}
 function hikeQID(v){return typeof v==='string'&&/^Q[1-9]\d*$/.test(v)?v:''}
-function hikeSAT(v){return typeof v==='string'&&/^sat:poi:[a-z0-9]+$/i.test(v)?v:''}
+function hikeSAT(v){return typeof v==='string'&&/^sat:(?:poi|pier):[a-z0-9]+$/i.test(v)?v:''}
 function hikeRating(v){return (typeof v==='number'||typeof v==='string'&&/^[1-5]$/.test(v))&&Number.isInteger(+v)&&+v>=1&&+v<=5?+v:null}
 function hikeCreated(v){return typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T/.test(v)&&Number.isFinite(Date.parse(v))?new Date(v).toISOString():''}
 function hikeCamping(v){return Array.isArray(v)?Object.keys(hikeCampTypes).filter(k=>v.includes(k)):[]}
@@ -255,7 +255,7 @@ function hikeAfterSave(row,editing,returnPOI=''){
  if(!editing){hikeOwn.add(row.id);hikeRememberOwn();try{localStorage.setItem(hikeKey+'-profile',JSON.stringify({name:row.name,profile:row.profile}))}catch{}}
  if(!hikeCampMatch(row))hikeFilter='all'
  if(mode==='hikeLatest'){openHikeLatest();return}
- if(returnPOI&&row.placeSat===returnPOI&&row.stage===stage.slug){hikeDraft=null;detail(returnPOI);return}
+ if(returnPOI&&hikeRecordKey(row)===returnPOI&&row.stage===stage.slug){hikeDraft=null;detail(returnPOI);return}
  if(row.location==='free')focusHike(row.id);else openHikeEntry(row.id)
 }
 async function hikeRetryPending(){
@@ -320,35 +320,31 @@ function hikePOI(p){
  const id=hikeSAT(p.id),matches=id?O.filter(o=>o.id===id):[]
  const unique=k=>{let v=[...new Set(matches.map(o=>o[k]).filter(Boolean))];return v.length===1?v[0]:''}
  const name=hikeText(nm(p),120)||id
- return {placeSat:id,poiName:name,a:p.a.slice(),osm:hikeOSM(p.osm||unique('osm')),qid:hikeQID(p.q||p.wikidata||unique('q')),category:categoryLabel(p.c),poiCategory:p.c||'',topics:hikePOITopics(p.c),alt:p.en||p.n||''}
+ return {poiKey:p.id,placeSat:id,poiName:name,a:p.a.slice(),osm:hikeOSM(p.osm||(!p.conflict?unique('osm'):'')),qid:hikeQID(p.q||p.wikidata||(!p.conflict?unique('q'):'')),category:categoryLabel(p.c),poiCategory:p.c||'',topics:hikePOITopics(p.c),alt:p.en||p.n||''}
 }
 function hikeCandidates(slug,existing){
- const x=S.find(s=>s.slug===slug),byID=new Map
- if(!x)return []
- // SAT snapshot first; enrich only from an unambiguous exact SAT-ID match.
- for(const p of [...P.filter(p=>p.s===slug),...places(x)]){
-  if(!hikeSAT(p.id)||byID.has(p.id))continue
-  if(!P.some(x=>x.id===p.id)&&O.filter(x=>x.id===p.id).length>1)continue
-  let v=hikePOI(p);if(v)byID.set(p.id,v)
+ const x=S.find(s=>s.slug===slug),byID=new Map;
+ if(!x)return [];
+ for(const p of POI_CATALOG.rows){
+  if(p.s!==slug&&p.id!==existing)continue;
+  const v=hikePOI(p);
+  if(v&&(v.placeSat||v.osm||v.qid))byID.set(v.poiKey,v);
  }
- if(existing&&!byID.has(existing)){
-  const osmMatches=O.filter(p=>p.id===existing),p=P.find(p=>p.id===existing)||(osmMatches.length===1?osmMatches[0]:null),v=hikePOI(p)
-  if(v)byID.set(existing,v)
- }
- return [...byID.values()].sort((a,b)=>a.poiName.localeCompare(b.poiName,lang==='no'?'nb':lang))
+ return [...byID.values()].sort((a,b)=>a.poiName.localeCompare(b.poiName,lang==='no'?'nb':lang));
 }
+function hikeRecordKey(r){return r.poiKey||r.placeSat||(r.osm?'osm:'+r.osm.replace('/',':'):'') }
 function hikeContext(){
- let a=pos(),osmId='',qid='',placeSat='',poiName='',location='map'
+ let a=pos(),osmId='',qid='',placeSat='',poiName='',poiKey='',location='map'
  if(mode==='segment'&&activeWay){let x=segmentMap.get(activeWay);if(x)a=x.a;osmId='way/'+activeWay;qid=wayTags[activeWay]?.wikidata}
  if(mode==='access'){
   let p=accessPlaces[activePlace];if(p){a=p.a;osmId=p.osm;qid=p.t?.wikidata;let match=P.filter(o=>hikeOSM(o.osm)===hikeOSM(p.osm));if(match.length===1){const v=hikePOI(match[0]);placeSat=v.placeSat;poiName=v.poiName}}
  }
  if(mode==='detail'){
-  let p=wikiActivePoint()||nearby.find(p=>p.id===selected)||P.find(p=>p.id===selected)||O.find(p=>p.id===selected)
+  let p=wikiActivePoint()||nearby.find(p=>p.id===selected)||poiCatalogGet(selected)||P.find(p=>p.id===selected)||O.find(p=>p.id===selected)
   let v=hikePOI(p)
-  if(v){a=v.a;osmId=v.osm;qid=v.qid;placeSat=v.placeSat;poiName=v.poiName;location='poi'}
+  if(v){a=v.a;osmId=v.osm;qid=v.qid;placeSat=v.placeSat;poiName=v.poiName;poiKey=v.poiKey;location='poi'}
  }
- return {a,osm:hikeOSM(osmId),qid:hikeQID(qid),placeSat,poiName,location}
+ return {a,osm:hikeOSM(osmId),qid:hikeQID(qid),placeSat,poiName,poiKey,location}
 }
 function hikePanelMode(){hikePreview=null;hikeFocusTarget=null;if(playing)toggle();hikeOn=true;mode='hike';panel.hidden=false;selected='';wikiSelected='';grillSelected='';mapiSelected='';markWay();redrawHike();layerUI();url()}
 function openHike(){
@@ -373,7 +369,7 @@ function openHikeLatest(){
 function newHike(kind,camp='',fromPOI=false){
  if(!Object.hasOwn(hikeKinds,kind))return
  if(!flying)go(stage.order-1)
- const context=hikeContext(),returnPOI=fromPOI&&mode==='detail'?context.placeSat:'';hikePanelMode();hikeDraft={kind,stage:stage.slug,createdAt:new Date().toISOString(),...context,returnPOI,camping:hikeCamping([camp])}
+ const context=hikeContext(),returnPOI=fromPOI&&mode==='detail'?hikeRecordKey(context):'';hikePanelMode();hikeDraft={kind,stage:stage.slug,createdAt:new Date().toISOString(),...context,returnPOI,camping:hikeCamping([camp])}
  renderHikeForm()
 }
 function editHike(id){
@@ -381,19 +377,19 @@ function editHike(id){
  // Editing is local only. An imported name is not an authenticated identity.
  hikePanelMode();hikeDraft={...r,a:r.a.slice()};renderHikeForm()
 }
-function hikeFindPOI(id){return hikePOIs.find(p=>p.placeSat===id)}
+function hikeFindPOI(id){return hikePOIs.find(p=>p.poiKey===id)}
 function hikeSearchPOIs(q){
- const raw=String(q||'').trim(),exact=raw.match(/sat:poi:[a-z0-9]+/i)
- if(exact)return hikePOIs.filter(p=>p.placeSat.toLowerCase()===exact[0].toLowerCase())
+ const raw=String(q||'').trim(),exact=raw.match(/sat:(?:poi|pier):[a-z0-9]+/i)
+ if(exact)return hikePOIs.filter(p=>p.poiKey.toLowerCase()===exact[0].toLowerCase())
  const needle=raw.toLowerCase(),normalized=hikeOSM(raw)
- return hikePOIs.filter(p=>!needle||[p.poiName,p.alt,p.category,p.placeSat,p.osm,p.qid].some(v=>String(v||'').toLowerCase().includes(needle))||normalized&&p.osm===normalized).sort((a,b)=>Number(b.poiName.toLowerCase()===needle)-Number(a.poiName.toLowerCase()===needle))
+ return hikePOIs.filter(p=>!needle||[p.poiName,p.alt,p.category,p.poiKey,p.placeSat,p.osm,p.qid].some(v=>String(v||'').toLowerCase().includes(needle))||normalized&&p.osm===normalized).sort((a,b)=>Number(b.poiName.toLowerCase()===needle)-Number(a.poiName.toLowerCase()===needle))
 }
 function hikeRenderPOIs(){
  let sel=$('#hikePOISelect'),search=$('#hikePOISearch');if(!sel||!search)return
  const found=hikeSearchPOIs(search.value),choice=hikeFindPOI(hikePOIChoice)
- let rows=found.slice(0,100);if(choice&&!rows.some(p=>p.placeSat===choice.placeSat))rows.unshift(choice)
- sel.innerHTML='<option value="">'+esc(T('No POI selected','Ingen POI vald'))+'</option>'+rows.map(p=>'<option value="'+esc(p.placeSat)+'">'+esc(p.poiName+(p.category?' · '+p.category:'')+' · '+p.placeSat)+'</option>').join('')
- sel.value=choice?.placeSat||''
+ let rows=found.slice(0,100);if(choice&&!rows.some(p=>p.poiKey===choice.poiKey))rows.unshift(choice)
+ sel.innerHTML='<option value="">'+esc(T('No POI selected','Ingen POI vald'))+'</option>'+rows.map(p=>'<option value="'+esc(p.poiKey)+'">'+esc(p.poiName+(p.category?' · '+p.category:'')+' · '+p.poiKey)+'</option>').join('')
+ sel.value=choice?.poiKey||''
  $('#hikePOICount').textContent=found.length+' '+T('matching POI','matchande POI')+(found.length>100?' · '+T('showing first 100','visar de första 100'):'')
  hikeUpdatePosition()
 }
@@ -463,14 +459,14 @@ function hikeUpdatePosition(){
  const a=free?hikeParseCoords(field.value):posEl.value==='poi'&&p?p.a:posEl.value==='gps'&&gpsFix?gpsFix.a:hikeDraft.a
  field.setCustomValidity(free&&!a?T('Enter latitude and longitude, e.g. 59.48102, 18.79836','Ange latitud och longitud, t.ex. 59.48102, 18.79836'):'')
  hikePreview=free?a:null;hikeDrawPreview();if(flying&&!base)draw()
- info.innerHTML=p?[link(sat(p.placeSat),p.placeSat),p.osm?link(osm+p.osm,'OSM '+p.osm):'',p.qid?link(wd+p.qid,p.qid):''].filter(Boolean).join(' · '):hikeDraft.placeSat&&!hikeFindPOI(hikeDraft.placeSat)?esc(T('Existing POI link retained; object missing from the stage data.','Befintlig POI-länk behålls; objektet saknas i etappens data.'))+' '+link(sat(hikeDraft.placeSat),hikeDraft.placeSat):''
+ info.innerHTML=p?[p.placeSat?link(sat(p.placeSat),p.placeSat):'',p.osm?link(osm+p.osm,'OSM '+p.osm):'',p.qid?link(wd+p.qid,p.qid):''].filter(Boolean).join(' · '):hikeDraft.placeSat&&!hikeFindPOI(hikeDraft.placeSat)?esc(T('Existing POI link retained; object missing from the stage data.','Befintlig POI-länk behålls; objektet saknas i etappens data.'))+' '+link(sat(hikeDraft.placeSat),hikeDraft.placeSat):''
  where.textContent=(a?hikeCoordString(a):T('Invalid coordinates','Ogiltiga koordinater'))+(posEl.value==='poi'&&p?' · '+p.poiName:'')
 }
 function renderHikeForm(){
  const d=hikeDraft,editing=Boolean(d.id),s=S.find(x=>x.slug===d.stage),last=editing?d:hikeProfile()
- hikePOIs=hikeCandidates(d.stage,d.placeSat);hikePOIChoice=hikeFindPOI(d.placeSat)?d.placeSat:''
+ hikePOIs=hikeCandidates(d.stage,hikeRecordKey(d));hikePOIChoice=hikeFindPOI(hikeRecordKey(d))?hikeRecordKey(d):''
  // A pasted SAT link in an old comment is a search suggestion, never an automatic assignment.
- const suggested=!hikePOIChoice&&typeof d.comment==='string'?d.comment.match(/sat:poi:[a-z0-9]+/i)?.[0]||'':''
+ const suggested=!hikePOIChoice&&typeof d.comment==='string'?d.comment.match(/sat:(?:poi|pier):[a-z0-9]+/i)?.[0]||'':''
  const localDate=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)
  const gpsOption=gpsFix&&d.stage===stage.slug&&d.kind!=='completed'
  box(esc((editing?T('Edit local entry','Redigera lokalt bidrag')+' · ':'')+hikeLabel(d.kind)),'<p>'+esc(s.title)+'</p><form id="hikeForm" onsubmit="saveHike(event)">'+
@@ -500,9 +496,9 @@ function hikeBuildRecord(d,f,p,gps,id){
  const topics=hikeTopicIDs(typeof f.getAll==='function'?[...f.getAll('topics'),...f.getAll('camping')]:[])
  const rating=hikeRating(f.get('rating')),ratingUpdatedAt=rating!==hikeRating(d.rating)?new Date().toISOString():hikeCreated(d.ratingUpdatedAt)
  // Object and point location are independent. Changing an object's ID must not leave the old object's OSM/QID.
- const linked=p?{placeSat:p.placeSat,poiName:p.poiName,poiCategory:p.poiCategory||'',osm:p.osm,qid:p.qid}:(free||d.placeSat&&hikeFindPOI(d.placeSat))?{placeSat:'',poiName:'',poiCategory:'',osm:'',qid:''}:{placeSat:d.placeSat||'',poiName:d.poiName||'',poiCategory:d.poiCategory||'',osm:d.osm||'',qid:d.qid||''}
+ const linked=p?{placeSat:p.placeSat,poiName:p.poiName,poiCategory:p.poiCategory||'',osm:p.osm,qid:p.qid}:(free||hikeRecordKey(d)&&hikeFindPOI(hikeRecordKey(d)))?{placeSat:'',poiName:'',poiCategory:'',osm:'',qid:''}:{placeSat:d.placeSat||'',poiName:d.poiName||'',poiCategory:d.poiCategory||'',osm:d.osm||'',qid:d.qid||''}
  const a=free|| (usePOI?p.a:useGPS?gps.a:d.a)
- const location=free?'free':usePOI?'poi':useGPS?'gps':d.location==='free'?'free':d.location==='gps'?'gps':d.location==='poi'&&p&&p.placeSat===d.placeSat?'poi':'map'
+ const location=free?'free':usePOI?'poi':useGPS?'gps':d.location==='free'?'free':d.location==='gps'?'gps':d.location==='poi'&&p&&p.poiKey===hikeRecordKey(d)?'poi':'map'
  return hikeValid({...d,...linked,id,date:f.get('date'),name:f.get('name'),profile:String(f.get('profile')||'').trim(),comment:f.get('comment'),lang:f.get('lang'),placeName:f.get('placeName'),rating,ratingUpdatedAt,camping:hikeCamping(topics),topics,a,location})
 }
 async function saveHike(ev){
@@ -530,7 +526,7 @@ function hikeRelatedMatch(r,c){
  if(c.osm&&r.osm&&hikeOSM(c.osm)===hikeOSM(r.osm))return true
  if(c.qid&&r.qid&&hikeQID(c.qid)===hikeQID(r.qid))return true
  if(!recordId&&satId){
-  const refs=[...new Set((String(r.comment||'').match(/sat:poi:[a-z0-9]+/gi)||[]).map(x=>x.toLowerCase()))]
+  const refs=[...new Set((String(r.comment||'').match(/sat:(?:poi|pier):[a-z0-9]+/gi)||[]).map(x=>x.toLowerCase()))]
   return refs.length===1&&refs[0]===satId
  }
  return false
@@ -540,7 +536,7 @@ function hikeRelatedPanel(){
  hikeRefreshLocal()
  const rows=hikeAll().filter(r=>hikeRelatedMatch(r,c)&&(r.comment||hikeRating(r.rating)!==null))
  return '<section class="hikeRelated"><h3>'+esc(T('Comments and ratings','Kommentarer och betyg'))+' ('+rows.length+')</h3>'+
- (mode==='detail'&&c.placeSat?'<div class="row hikeActions">'+btn("newHike('tip','',true)",esc(T('Write comment / rate','Skriv kommentar / sätt betyg')),'primary')+'</div>':'')+
+ (mode==='detail'&&(c.placeSat||c.osm||c.qid)?'<div class="row hikeActions">'+btn("newHike('tip','',true)",esc(T('Write comment / rate','Skriv kommentar / sätt betyg')),'primary')+'</div>':'')+
  '<div data-hike-save-notice>'+hikeSaveNotice()+'</div>'+
  (rows.length?rows.map(hikeCard).join(''):'<p class="fine">'+esc(T('No comments or ratings for this place yet.','Inga kommentarer eller betyg för platsen ännu.'))+'</p>')+'</section>'
 }
