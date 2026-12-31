@@ -3,7 +3,7 @@
 const hikeKinds={checkin:['📍','Check in','Checka in','#64b5f6'],completed:['✓','Completed stage','Genomförd etapp','#68db99'],tip:['💡','Tip','Tips','#f8d45c'],warning:['⚠','Warning','Varning','#ff7967']}
 const hikeCampTypes={hammock:['🌳','Hammock','Hängmatta','#42d3c8'],tent:['⛺','Tent','Tält','#ba9bff']}
 // Stable language-independent topic IDs; POI categories can supply matching topics.
-const hikeTopics={water:['💧','Water','Vatten'],toilet:['🚻','Toilet','Toalett'],restaurant:['🍴','Restaurant / café','Restaurang / café'],groceries:['🛒','Groceries','Handla mat'],lodging:['🛏','Accommodation','Boende'],tent:hikeCampTypes.tent,hammock:hikeCampTypes.hammock,cycling:['🚲','Cycling','Cykel'],running:['🏃','Running','Jogga'],dog:['🐕','Dog','Hund']}
+const hikeTopics={water:['💧','Water','Vatten'],swimming:['🏖️','Swimming spots','Badplatser'],toilet:['🚻','Toilet','Toalett'],restaurant:['🍴','Restaurant / café','Restaurang / café'],groceries:['🛒','Groceries','Handla mat'],lodging:['🛏','Accommodation','Boende'],tent:hikeCampTypes.tent,hammock:hikeCampTypes.hammock,cycling:['🚲','Cycling','Cykel'],running:['🏃','Running','Jogga'],dog:['🐕','Dog','Hund']}
 const hikeCampFilters=['all','camp','hammock','tent']
 const hikeCampColors={hammock:'#42d3c8',tent:'#ba9bff',both:'#f5a65b'}
 // The legacy key is shared by v1.7.2–1.7.5. v1.7.2 drops fields it does not know on save.
@@ -16,6 +16,7 @@ function hikeTopicIDs(v){return Array.isArray(v)?Object.keys(hikeTopics).filter(
 function hikePOITopics(c){
  const v=String(c||'').toLowerCase().trim()
  if(/^(water|dricksvatten|drinking_water)$/.test(v))return ['water']
+ if(/^(beach|badplats|badplatser|swimming_area|bathing_place|swimming spot|swimming spots|badställe|bathing_site)$/.test(v))return ['swimming']
  if(/^(toilet|toilets|toalett|wc)$/.test(v))return ['toilet']
  if(/^(restaurant|restaurang|restaurang \/ café|café|cafe|matställe|food|kafé|äta|äta & dricka|mat och dryck|mat & dryck|food and drink)$/.test(v))return ['restaurant']
  if(/^(shop|groceries|grocery|grocery store|handla mat|matbutik|livsmedel|livsmedelsbutik|lanthandel|supermarket|convenience|greengrocer|bakery|bageri|butcher|fishmonger|seafood|deli)$/.test(v))return ['groceries']
