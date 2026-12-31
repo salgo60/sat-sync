@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T04:30:13.636113Z",
+  "generatedAt": "2026-12-31T04:32:23.171944Z",
   "source": "https://overpass-api.de/api/interpreter",
   "query": "[out:json][timeout:300];\nrelation(19012437)->.super;\nrelation(r.super)->.sections;\n(.super;.sections;way(r.sections);node(r.sections););\nout body center;",
   "overpassTurboUrl": "https://overpass-turbo.eu/?Q=%5Bout%3Ajson%5D%5Btimeout%3A300%5D%3B%0Arelation%2819012437%29-%3E.super%3B%0Arelation%28r.super%29-%3E.sections%3B%0A%28.super%3B.sections%3Bway%28r.sections%29%3Bnode%28r.sections%29%3B%29%3B%0Aout%20body%20center%3B",
@@ -696,6 +696,38 @@
       ]
     },
     {
+      "key": "wheelchair",
+      "count": 193,
+      "percent": 25.0,
+      "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:wheelchair?uselang=sv",
+      "topValues": [
+        {
+          "value": "yes",
+          "count": 109,
+          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dyes?uselang=sv",
+          "directUrl": null
+        },
+        {
+          "value": "no",
+          "count": 78,
+          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dno?uselang=sv",
+          "directUrl": null
+        },
+        {
+          "value": "limited",
+          "count": 4,
+          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dlimited?uselang=sv",
+          "directUrl": null
+        },
+        {
+          "value": "y",
+          "count": 2,
+          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dy?uselang=sv",
+          "directUrl": null
+        }
+      ]
+    },
+    {
       "key": "bicycle",
       "count": 161,
       "percent": 20.9,
@@ -805,32 +837,6 @@
           "value": "40",
           "count": 2,
           "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:maxspeed%3D40?uselang=sv",
-          "directUrl": null
-        }
-      ]
-    },
-    {
-      "key": "wheelchair",
-      "count": 109,
-      "percent": 14.1,
-      "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:wheelchair?uselang=sv",
-      "topValues": [
-        {
-          "value": "no",
-          "count": 59,
-          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dno?uselang=sv",
-          "directUrl": null
-        },
-        {
-          "value": "yes",
-          "count": 49,
-          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dyes?uselang=sv",
-          "directUrl": null
-        },
-        {
-          "value": "limited",
-          "count": 1,
-          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dlimited?uselang=sv",
           "directUrl": null
         }
       ]
@@ -2366,9 +2372,23 @@
           "directUrl": null
         }
       ]
+    },
+    {
+      "key": "wholesale",
+      "count": 1,
+      "percent": 0.1,
+      "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:wholesale?uselang=sv",
+      "topValues": [
+        {
+          "value": "limited",
+          "count": 1,
+          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wholesale%3Dlimited?uselang=sv",
+          "directUrl": null
+        }
+      ]
     }
   ],
-  "uniqueTagKeys": 91,
+  "uniqueTagKeys": 92,
   "sections": [
     {
       "order": 1,
@@ -2906,6 +2926,32 @@
           ]
         },
         {
+          "key": "wheelchair",
+          "count": 30,
+          "percent": 54.5,
+          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:wheelchair?uselang=sv",
+          "topValues": [
+            {
+              "value": "yes",
+              "count": 21,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dyes?uselang=sv",
+              "directUrl": null
+            },
+            {
+              "value": "no",
+              "count": 8,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dno?uselang=sv",
+              "directUrl": null
+            },
+            {
+              "value": "y",
+              "count": 1,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dy?uselang=sv",
+              "directUrl": null
+            }
+          ]
+        },
+        {
           "key": "width",
           "count": 25,
           "percent": 45.5,
@@ -3321,7 +3367,8 @@
             "sac_scale": "hiking",
             "smoothness": "good",
             "surface": "compacted",
-            "trail_visibility": "intermediate"
+            "trail_visibility": "intermediate",
+            "wheelchair": "yes"
           }
         },
         {
@@ -3353,7 +3400,8 @@
             "mapillary": "1353852259000494",
             "sac_scale": "hiking",
             "surface": "gravel",
-            "trail_visibility": "intermediate"
+            "trail_visibility": "intermediate",
+            "wheelchair": "y"
           }
         },
         {
@@ -3372,7 +3420,8 @@
             "sac_scale": "hiking",
             "service": "port",
             "surface": "concrete",
-            "trail_visibility": "good"
+            "trail_visibility": "good",
+            "wheelchair": "yes"
           }
         },
         {
@@ -3410,7 +3459,8 @@
             "sac_scale": "hiking",
             "smoothness": "good",
             "surface": "cement",
-            "trail_visibility": "good"
+            "trail_visibility": "good",
+            "wheelchair": "yes"
           }
         },
         {
@@ -3429,6 +3479,7 @@
             "source": "survey;mapillary",
             "surface": "gravel",
             "trail_visibility": "intermediate",
+            "wheelchair": "yes",
             "width": "2"
           }
         },
@@ -3449,6 +3500,7 @@
             "smoothness": "good",
             "surface": "compacted",
             "trail_visibility": "excellent",
+            "wheelchair": "yes",
             "width": "3"
           }
         },
@@ -3469,6 +3521,7 @@
             "smoothness": "good",
             "surface": "compacted",
             "trail_visibility": "excellent",
+            "wheelchair": "yes",
             "width": "3"
           }
         },
@@ -3807,6 +3860,7 @@
             "source:step_count": "Mapillary",
             "step_count": "7",
             "trail_visibility": "intermediate",
+            "wheelchair": "no",
             "width": "0.8"
           }
         },
@@ -3825,6 +3879,7 @@
             "mapillary": "1470097933976933",
             "source": "survey;mapillary",
             "trail_visibility": "intermediate",
+            "wheelchair": "no",
             "width": "0.8"
           }
         },
@@ -3844,6 +3899,7 @@
             "source": "survey;mapillary",
             "surface": "gravel",
             "trail_visibility": "intermediate",
+            "wheelchair": "yes",
             "width": "2"
           }
         },
@@ -3882,6 +3938,7 @@
             "smoothness": "intermediate",
             "surface": "ground",
             "trail_visibility": "good",
+            "wheelchair": "no",
             "width": "2"
           }
         },
@@ -3900,7 +3957,8 @@
             "sac_scale": "mountain_hiking",
             "smoothness": "intermediate",
             "surface": "rock",
-            "trail_visibility": "intermediate"
+            "trail_visibility": "intermediate",
+            "wheelchair": "no"
           }
         },
         {
@@ -4052,7 +4110,8 @@
             "sac_scale": "hiking",
             "smoothness": "intermediate",
             "surface": "rock",
-            "trail_visibility": "intermediate"
+            "trail_visibility": "intermediate",
+            "wheelchair": "no"
           }
         },
         {
@@ -4069,7 +4128,8 @@
             "sac_scale": "hiking",
             "smoothness": "intermediate",
             "surface": "rock",
-            "trail_visibility": "intermediate"
+            "trail_visibility": "intermediate",
+            "wheelchair": "no"
           }
         },
         {
@@ -4089,7 +4149,8 @@
             "shoreline": "yes",
             "smoothness": "bad",
             "surface": "pebblestone",
-            "trail_visibility": "intermediate"
+            "trail_visibility": "intermediate",
+            "wheelchair": "no"
           }
         },
         {
@@ -4109,7 +4170,8 @@
             "shoreline": "yes",
             "smoothness": "intermediate",
             "surface": "rock",
-            "trail_visibility": "intermediate"
+            "trail_visibility": "intermediate",
+            "wheelchair": "no"
           }
         },
         {
@@ -4126,7 +4188,8 @@
             "mapillary": "697341892943672",
             "sac_scale": "hiking",
             "smoothness": "intermediate",
-            "trail_visibility": "intermediate"
+            "trail_visibility": "intermediate",
+            "wheelchair": "yes"
           }
         },
         {
@@ -4146,7 +4209,8 @@
             "sac_scale": "hiking",
             "smoothness": "good",
             "surface": "compacted",
-            "tracktype": "grade2"
+            "tracktype": "grade2",
+            "wheelchair": "yes"
           }
         },
         {
@@ -4166,7 +4230,8 @@
             "sac_scale": "hiking",
             "smoothness": "good",
             "surface": "compacted",
-            "tracktype": "grade2"
+            "tracktype": "grade2",
+            "wheelchair": "yes"
           }
         },
         {
@@ -4186,7 +4251,8 @@
             "sac_scale": "hiking",
             "smoothness": "good",
             "surface": "compacted",
-            "tracktype": "grade2"
+            "tracktype": "grade2",
+            "wheelchair": "yes"
           }
         },
         {
@@ -4206,7 +4272,8 @@
             "sac_scale": "hiking",
             "smoothness": "good",
             "surface": "compacted",
-            "tracktype": "grade2"
+            "tracktype": "grade2",
+            "wheelchair": "yes"
           }
         },
         {
@@ -4226,7 +4293,8 @@
             "sac_scale": "hiking",
             "smoothness": "good",
             "surface": "compacted",
-            "tracktype": "grade2"
+            "tracktype": "grade2",
+            "wheelchair": "yes"
           }
         },
         {
@@ -4246,7 +4314,8 @@
             "sac_scale": "hiking",
             "smoothness": "good",
             "surface": "compacted",
-            "tracktype": "grade2"
+            "tracktype": "grade2",
+            "wheelchair": "yes"
           }
         },
         {
@@ -4266,7 +4335,8 @@
             "sac_scale": "hiking",
             "smoothness": "good",
             "surface": "compacted",
-            "tracktype": "grade2"
+            "tracktype": "grade2",
+            "wheelchair": "yes"
           }
         },
         {
@@ -4286,7 +4356,8 @@
             "sac_scale": "hiking",
             "smoothness": "good",
             "surface": "compacted",
-            "tracktype": "grade2"
+            "tracktype": "grade2",
+            "wheelchair": "yes"
           }
         },
         {
@@ -4306,7 +4377,8 @@
             "sac_scale": "hiking",
             "smoothness": "good",
             "surface": "compacted",
-            "tracktype": "grade2"
+            "tracktype": "grade2",
+            "wheelchair": "yes"
           }
         },
         {
@@ -4326,7 +4398,8 @@
             "sac_scale": "hiking",
             "smoothness": "good",
             "surface": "compacted",
-            "tracktype": "grade2"
+            "tracktype": "grade2",
+            "wheelchair": "yes"
           }
         },
         {
@@ -4346,7 +4419,8 @@
             "sac_scale": "hiking",
             "smoothness": "good",
             "surface": "compacted",
-            "tracktype": "grade2"
+            "tracktype": "grade2",
+            "wheelchair": "yes"
           }
         },
         {
@@ -4366,7 +4440,8 @@
             "sac_scale": "hiking",
             "smoothness": "good",
             "surface": "compacted",
-            "tracktype": "grade2"
+            "tracktype": "grade2",
+            "wheelchair": "yes"
           }
         },
         {
@@ -4386,6 +4461,7 @@
             "smoothness": "good",
             "surface": "compacted",
             "trail_visibility": "excellent",
+            "wheelchair": "yes",
             "width": "3"
           }
         }
@@ -4707,6 +4783,32 @@
           ]
         },
         {
+          "key": "wheelchair",
+          "count": 57,
+          "percent": 96.6,
+          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:wheelchair?uselang=sv",
+          "topValues": [
+            {
+              "value": "yes",
+              "count": 33,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dyes?uselang=sv",
+              "directUrl": null
+            },
+            {
+              "value": "no",
+              "count": 23,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dno?uselang=sv",
+              "directUrl": null
+            },
+            {
+              "value": "y",
+              "count": 1,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dy?uselang=sv",
+              "directUrl": null
+            }
+          ]
+        },
+        {
           "key": "foot",
           "count": 55,
           "percent": 93.2,
@@ -4972,26 +5074,6 @@
               "value": "1",
               "count": 20,
               "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:lanes%3D1?uselang=sv",
-              "directUrl": null
-            }
-          ]
-        },
-        {
-          "key": "wheelchair",
-          "count": 20,
-          "percent": 33.9,
-          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:wheelchair?uselang=sv",
-          "topValues": [
-            {
-              "value": "no",
-              "count": 19,
-              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dno?uselang=sv",
-              "directUrl": null
-            },
-            {
-              "value": "yes",
-              "count": 1,
-              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dyes?uselang=sv",
               "directUrl": null
             }
           ]
@@ -5268,7 +5350,8 @@
             "sac_scale": "hiking",
             "surface": "gravel",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "yes"
           }
         },
         {
@@ -5286,7 +5369,8 @@
             "reg_ref": "1167",
             "sac_scale": "hiking",
             "surface": "gravel",
-            "trail_visibility": "good"
+            "trail_visibility": "good",
+            "wheelchair": "yes"
           }
         },
         {
@@ -5309,6 +5393,7 @@
             "surface": "compacted",
             "trail_visibility": "good",
             "trailblazed": "symbols",
+            "wheelchair": "y",
             "width": "2"
           }
         },
@@ -5332,6 +5417,7 @@
             "tracktype": "grade3",
             "trail_visibility": "good",
             "trailblazed": "symbols",
+            "wheelchair": "yes",
             "width": "3"
           }
         },
@@ -5355,6 +5441,7 @@
             "tracktype": "grade3",
             "trail_visibility": "good",
             "trailblazed": "symbols",
+            "wheelchair": "yes",
             "width": "3"
           }
         },
@@ -5373,6 +5460,7 @@
             "tracktype": "grade3",
             "trail_visibility": "good",
             "trailblazed": "symbols",
+            "wheelchair": "yes",
             "width": "3"
           }
         },
@@ -5390,6 +5478,7 @@
             "surface": "gravel",
             "trail_visibility": "good",
             "trailblazed": "symbols",
+            "wheelchair": "no",
             "width": "2.5"
           }
         },
@@ -5408,6 +5497,7 @@
             "surface": "gravel",
             "trail_visibility": "intermediate",
             "trailblazed": "symbols",
+            "wheelchair": "no",
             "width": "2"
           }
         },
@@ -5426,6 +5516,7 @@
             "surface": "gravel",
             "trail_visibility": "intermediate",
             "trailblazed": "symbols",
+            "wheelchair": "no",
             "width": "2.5"
           }
         },
@@ -5443,6 +5534,7 @@
             "surface": "gravel",
             "trail_visibility": "intermediate",
             "trailblazed": "symbols",
+            "wheelchair": "yes",
             "width": "2"
           }
         },
@@ -5461,6 +5553,7 @@
             "tracktype": "grade3",
             "trail_visibility": "good",
             "trailblazed": "symbols",
+            "wheelchair": "yes",
             "width": "3"
           }
         },
@@ -5496,6 +5589,7 @@
             "tracktype": "grade3",
             "trail_visibility": "good",
             "trailblazed": "symbols",
+            "wheelchair": "yes",
             "width": "3"
           }
         },
@@ -5519,6 +5613,7 @@
             "tracktype": "grade3",
             "trail_visibility": "good",
             "trailblazed": "symbols",
+            "wheelchair": "yes",
             "width": "3"
           }
         },
@@ -5577,6 +5672,7 @@
             "surface": "ground",
             "trail_visibility": "good",
             "trailblazed": "symbols",
+            "wheelchair": "no",
             "width": "1.2"
           }
         },
@@ -5653,7 +5749,7 @@
             "surface": "ground",
             "trail_visibility": "good",
             "trailblazed": "symbols",
-            "wheelchair": "no",
+            "wheelchair": "yes",
             "width": "1"
           }
         },
@@ -5708,7 +5804,8 @@
             "scenic": "yes",
             "surface": "sand",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "no"
           }
         },
         {
@@ -5762,6 +5859,7 @@
             "sac_scale": "hiking",
             "surface": "grass",
             "trail_visibility": "good",
+            "wheelchair": "yes",
             "width": "1"
           }
         },
@@ -5780,6 +5878,7 @@
             "tracktype": "grade3",
             "trail_visibility": "good",
             "trailblazed": "symbols",
+            "wheelchair": "yes",
             "width": "1.5"
           }
         },
@@ -5799,7 +5898,8 @@
             "smoothness": "intermediate",
             "surface": "gravel",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "yes"
           }
         },
         {
@@ -5821,7 +5921,8 @@
             "source": "GPS",
             "surface": "gravel",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "yes"
           }
         },
         {
@@ -5863,6 +5964,7 @@
             "smoothness": "intermediate",
             "surface": "gravel",
             "trail_visibility": "bad",
+            "wheelchair": "yes",
             "width": "3"
           }
         },
@@ -5885,7 +5987,8 @@
             "smoothness": "intermediate",
             "surface": "gravel",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "yes"
           }
         },
         {
@@ -5908,7 +6011,8 @@
             "smoothness": "intermediate",
             "surface": "gravel",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "yes"
           }
         },
         {
@@ -5927,7 +6031,8 @@
             "smoothness": "intermediate",
             "surface": "gravel",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "yes"
           }
         },
         {
@@ -5946,7 +6051,8 @@
             "smoothness": "intermediate",
             "surface": "gravel",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "yes"
           }
         },
         {
@@ -5963,7 +6069,8 @@
             "sac_scale": "hiking",
             "smoothness": "intermediate",
             "surface": "gravel",
-            "trail_visibility": "good"
+            "trail_visibility": "good",
+            "wheelchair": "yes"
           }
         },
         {
@@ -5981,7 +6088,8 @@
             "smoothness": "intermediate",
             "surface": "gravel",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "yes"
           }
         },
         {
@@ -5999,7 +6107,8 @@
             "smoothness": "intermediate",
             "surface": "gravel",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "yes"
           }
         },
         {
@@ -6016,7 +6125,8 @@
             "sac_scale": "hiking",
             "smoothness": "intermediate",
             "surface": "gravel",
-            "trail_visibility": "good"
+            "trail_visibility": "good",
+            "wheelchair": "yes"
           }
         },
         {
@@ -6035,7 +6145,8 @@
             "smoothness": "intermediate",
             "surface": "gravel",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "yes"
           }
         },
         {
@@ -6054,7 +6165,8 @@
             "smoothness": "intermediate",
             "surface": "gravel",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "yes"
           }
         },
         {
@@ -6077,7 +6189,8 @@
             "smoothness": "intermediate",
             "surface": "gravel",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "yes"
           }
         },
         {
@@ -6099,7 +6212,8 @@
             "smoothness": "intermediate",
             "surface": "gravel",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "yes"
           }
         },
         {
@@ -6121,7 +6235,8 @@
             "smoothness": "intermediate",
             "surface": "gravel",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "yes"
           }
         },
         {
@@ -6158,7 +6273,8 @@
             "sac_scale": "hiking",
             "surface": "gravel",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "yes"
           }
         },
         {
@@ -6336,7 +6452,8 @@
             "sac_scale": "hiking",
             "surface": "gravel",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "yes"
           }
         },
         {
@@ -6354,7 +6471,8 @@
             "reg_ref": "1167",
             "sac_scale": "hiking",
             "surface": "gravel",
-            "trail_visibility": "good"
+            "trail_visibility": "good",
+            "wheelchair": "yes"
           }
         },
         {
@@ -6369,7 +6487,8 @@
             "sac_scale": "hiking",
             "surface": "gravel",
             "trail_visibility": "good",
-            "trailblazed": "symbols"
+            "trailblazed": "symbols",
+            "wheelchair": "yes"
           }
         }
       ]
@@ -8454,6 +8573,20 @@
           ]
         },
         {
+          "key": "wheelchair",
+          "count": 5,
+          "percent": 25.0,
+          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:wheelchair?uselang=sv",
+          "topValues": [
+            {
+              "value": "yes",
+              "count": 5,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dyes?uselang=sv",
+              "directUrl": null
+            }
+          ]
+        },
+        {
           "key": "mtb:scale",
           "count": 4,
           "percent": 20.0,
@@ -8809,7 +8942,8 @@
             "smoothness": "intermediate",
             "surface": "gravel",
             "tracktype": "grade3",
-            "trail_visibility": "excellent"
+            "trail_visibility": "excellent",
+            "wheelchair": "yes"
           }
         },
         {
@@ -8830,7 +8964,8 @@
             "name": "Storstrandvägen",
             "sac_scale": "hiking",
             "smoothness": "intermediate",
-            "surface": "gravel"
+            "surface": "gravel",
+            "wheelchair": "yes"
           }
         },
         {
@@ -8846,7 +8981,8 @@
             "motor_vehicle": "yes",
             "name": "Storstrandvägen",
             "smoothness": "bad",
-            "surface": "gravel"
+            "surface": "gravel",
+            "wheelchair": "yes"
           }
         },
         {
@@ -8858,7 +8994,8 @@
             "access": "yes",
             "bicycle": "yes",
             "highway": "unclassified",
-            "surface": "gravel"
+            "surface": "gravel",
+            "wheelchair": "yes"
           }
         },
         {
@@ -8878,7 +9015,8 @@
             "sac_scale": "hiking",
             "smoothness": "intermediate",
             "surface": "gravel",
-            "trail_visibility": "intermediate"
+            "trail_visibility": "intermediate",
+            "wheelchair": "yes"
           }
         },
         {
@@ -15074,16 +15212,22 @@
               "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/SAT_Furusund_2025_april_boule.jpg"
             },
             {
-              "value": "https://upload.wikimedia.org/wikipedia/commons/3/33/SAT_Furusund_vandringsled.jpg",
-              "count": 3,
-              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F3%2F33%2FSAT_Furusund_vandringsled.jpg?uselang=sv",
-              "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/SAT_Furusund_vandringsled.jpg"
-            },
-            {
               "value": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_%2829%29.jpg",
               "count": 2,
               "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FFile%3ASAT_Furusund_%252829%2529.jpg?uselang=sv",
               "directUrl": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_%2829%29.jpg"
+            },
+            {
+              "value": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_vandringsled.jpg",
+              "count": 2,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FFile%3ASAT_Furusund_vandringsled.jpg?uselang=sv",
+              "directUrl": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_vandringsled.jpg"
+            },
+            {
+              "value": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_2025_april_Furusunds_strandv%C3%A4g.jpg",
+              "count": 2,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FFile%3ASAT_Furusund_2025_april_Furusunds_strandv%25C3%25A4g.jpg?uselang=sv",
+              "directUrl": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_2025_april_Furusunds_strandv%C3%A4g.jpg"
             },
             {
               "value": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_grillplats_Myrudden.jpg",
@@ -15108,12 +15252,6 @@
               "count": 1,
               "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fcommons.wikimedia.org%2Fwiki%2FFile%3ASAT_Furusund_%2827%29.jpg?uselang=sv",
               "directUrl": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(27).jpg"
-            },
-            {
-              "value": "https://upload.wikimedia.org/wikipedia/commons/b/b1/SAT_Furusund_%2823%29.jpg",
-              "count": 1,
-              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:image%3Dhttps%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fb%2Fb1%2FSAT_Furusund_%252823%2529.jpg?uselang=sv",
-              "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/SAT_Furusund_%2823%29.jpg"
             }
           ]
         },
@@ -15167,6 +15305,32 @@
               "value": "hiking",
               "count": 37,
               "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:sac_scale%3Dhiking?uselang=sv",
+              "directUrl": null
+            }
+          ]
+        },
+        {
+          "key": "wheelchair",
+          "count": 31,
+          "percent": 67.4,
+          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:wheelchair?uselang=sv",
+          "topValues": [
+            {
+              "value": "yes",
+              "count": 19,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dyes?uselang=sv",
+              "directUrl": null
+            },
+            {
+              "value": "no",
+              "count": 9,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dno?uselang=sv",
+              "directUrl": null
+            },
+            {
+              "value": "limited",
+              "count": 3,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dlimited?uselang=sv",
               "directUrl": null
             }
           ]
@@ -15313,26 +15477,6 @@
               "value": "40",
               "count": 2,
               "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:maxspeed%3D40?uselang=sv",
-              "directUrl": null
-            }
-          ]
-        },
-        {
-          "key": "wheelchair",
-          "count": 8,
-          "percent": 17.4,
-          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:wheelchair?uselang=sv",
-          "topValues": [
-            {
-              "value": "yes",
-              "count": 6,
-              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dyes?uselang=sv",
-              "directUrl": null
-            },
-            {
-              "value": "no",
-              "count": 2,
-              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dno?uselang=sv",
               "directUrl": null
             }
           ]
@@ -15600,6 +15744,20 @@
               "directUrl": null
             }
           ]
+        },
+        {
+          "key": "wholesale",
+          "count": 1,
+          "percent": 2.2,
+          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:wholesale?uselang=sv",
+          "topValues": [
+            {
+              "value": "limited",
+              "count": 1,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wholesale%3Dlimited?uselang=sv",
+              "directUrl": null
+            }
+          ]
         }
       ],
       "members": [
@@ -15733,12 +15891,13 @@
           "tags": {
             "foot": "designated",
             "highway": "path",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/3/33/SAT_Furusund_vandringsled.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_vandringsled.jpg",
             "image:license": "CC-0",
             "name": "Röd slinga",
             "surface": "compacted",
             "trail_visibility": "goof",
             "trailblazed": "no",
+            "wheelchair": "no",
             "width": "0.3"
           }
         },
@@ -15750,7 +15909,7 @@
           "tags": {
             "foot": "designated",
             "highway": "path",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/3/33/SAT_Furusund_vandringsled.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_vandringsled.jpg",
             "image:license": "CC-0",
             "name": "Röd slinga",
             "sac_scale": "hiking",
@@ -15758,6 +15917,7 @@
             "surface": "ground",
             "trail_visibility": "good",
             "trailblazed": "red",
+            "wheelchair": "no",
             "width": "0.3"
           }
         },
@@ -15769,12 +15929,13 @@
           "tags": {
             "foot": "designated",
             "highway": "path",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/b/b1/SAT_Furusund_%2823%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(23).jpg",
             "image:license": "CC-0",
             "name": "Röd slinga",
             "sac_scale": "hiking",
             "surface": "dirt",
             "trail_visibility": "good",
+            "wheelchair": "no",
             "width": "0.5"
           }
         },
@@ -15803,13 +15964,14 @@
           "role": "",
           "tags": {
             "highway": "service",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/e/e8/SAT_Furusund_%2815%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(15).jpg",
             "image:license": "CC-0",
             "name": "Zorns väg",
             "sac_scale": "hiking",
             "surface": "compacted",
             "trail_visibility": "good",
-            "trailblazed": "no"
+            "trailblazed": "no",
+            "wheelchair": "yes"
           }
         },
         {
@@ -15820,12 +15982,13 @@
           "tags": {
             "foot": "designated",
             "highway": "path",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/3/34/SAT_Furusund_%2812%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(12).jpg",
             "image:license": "CC-0",
             "sac_scale": "hiking",
             "surface": "ground",
             "trail_visibility": "intermediate",
             "trailblazed": "no",
+            "wheelchair": "limited",
             "width": "0.8"
           }
         },
@@ -15855,12 +16018,13 @@
           "tags": {
             "foot": "designated",
             "highway": "path",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/3/32/SAT_Furusund_%289%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(9).jpg",
             "image:license": "CC0",
             "sac_scale": "hiking",
             "surface": "compacted",
             "trail_visibility": "good",
-            "trailblazed": "no"
+            "trailblazed": "no",
+            "wheelchair": "no"
           }
         },
         {
@@ -15949,12 +16113,13 @@
             "foot": "designated",
             "handrail": "yes",
             "highway": "steps",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/2/20/SAT_Furusund_%282%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(2).jpg",
             "image:license": "CC0",
             "sac_scale": "hiking",
             "surface": "compacted",
             "trail_visibility": "good",
             "trailblazed": "no",
+            "wheelchair": "yes",
             "width": "1"
           }
         },
@@ -15967,13 +16132,14 @@
             "bicycle": "yes",
             "foot": "designated",
             "highway": "path",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/7/7f/SAT_Furusund_%283%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(3).jpg",
             "image:license": "CC-0",
             "name": "Karlavägen",
             "sac_scale": "hiking",
             "smoothness": "good",
             "surface": "grass",
-            "trail_visibility": "no"
+            "trail_visibility": "no",
+            "wheelchair": "yes"
           }
         },
         {
@@ -16003,7 +16169,7 @@
           "tags": {
             "bridge": "yes",
             "highway": "residential",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/4/40/SAT_Furusund_Furusunds_strandv%C3%A4g_utloppet_fr%C3%A5n_Maren.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_Furusunds_strandv%C3%A4g_utloppet_fr%C3%A5n_Maren.jpg",
             "image:license": "CC0",
             "layer": "1",
             "maxspeed": "70",
@@ -16013,7 +16179,8 @@
             "sac_scale": "hiking",
             "surface": "compacted",
             "trail_visibility": "good",
-            "trailblazed": "no"
+            "trailblazed": "no",
+            "wheelchair": "yes"
           }
         },
         {
@@ -16023,7 +16190,7 @@
           "role": "",
           "tags": {
             "highway": "residential",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/9/95/SAT_Furusund_2025_april_Furusunds_strandv%C3%A4g.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_2025_april_Furusunds_strandv%C3%A4g.jpg",
             "image:license": "CC0",
             "maxspeed": "70",
             "name": "Furusunds strandväg",
@@ -16032,6 +16199,7 @@
             "surface": "gravel",
             "trail_visibility": "good",
             "trailblazed": "no",
+            "wheelchair": "yes",
             "width": "2"
           }
         },
@@ -16146,13 +16314,14 @@
           "tags": {
             "foot": "designated",
             "highway": "path",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/1/16/SAT_Furusund_2025_april_%2830%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_2025_april_(30).jpg",
             "image:license": "CC0",
             "incline": "up/down",
             "sac_scale": "hiking",
             "surface": "gravel",
             "trail_visibility": "good",
             "trailblazed": "no",
+            "wheelchair": "yes",
             "width": "1"
           }
         },
@@ -16167,7 +16336,8 @@
             "image:license": "CC0",
             "sac_scale": "hiking",
             "trail_visibility": "good",
-            "trailblazed": "no"
+            "trailblazed": "no",
+            "wheelchair": "no"
           }
         },
         {
@@ -16183,7 +16353,8 @@
             "sac_scale": "hiking",
             "surface": "grass",
             "trail_visibility": "good",
-            "trailblazed": "no"
+            "trailblazed": "no",
+            "wheelchair": "no"
           }
         },
         {
@@ -16198,7 +16369,8 @@
             "sac_scale": "hiking",
             "surface": "compacted",
             "trail_visibility": "good",
-            "trailblazed": "no"
+            "trailblazed": "no",
+            "wheelchair": "yes"
           }
         },
         {
@@ -16218,7 +16390,8 @@
             "sac_scale": "hiking",
             "surface": "asphalt",
             "trail_visibility": "good",
-            "trailblazed": "no"
+            "trailblazed": "no",
+            "wheelchair": "yes"
           }
         },
         {
@@ -16236,6 +16409,7 @@
             "surface": "compacted",
             "trail_visibility": "good",
             "trailblazed": "no",
+            "wheelchair": "yes",
             "width": "2.5"
           }
         },
@@ -16254,6 +16428,7 @@
             "surface": "asphalt",
             "trail_visibility": "good",
             "trailblazed": "no",
+            "wheelchair": "yes",
             "width": "2.5"
           }
         },
@@ -16264,7 +16439,7 @@
           "role": "",
           "tags": {
             "highway": "residential",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/e/e9/SAT_Furusund_2025_april_%2819%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_2025_april_(19).jpg",
             "image:license": "CC-0",
             "lane_markings": "no",
             "name": "Varvsvägen",
@@ -16272,6 +16447,7 @@
             "surface": "asphalt",
             "trail_visibility": "good",
             "trailblazed": "no",
+            "wheelchair": "yes",
             "width": "3"
           }
         },
@@ -16283,7 +16459,7 @@
           "tags": {
             "foot": "designated",
             "highway": "residential",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/4/49/SAT_Furusund_2025_april_%2818%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_2025_april_(18).jpg",
             "image:license": "CC0",
             "lane_markings": "no",
             "maxspeed": "70",
@@ -16292,6 +16468,7 @@
             "surface": "asphalt",
             "trail_visibility": "good",
             "trailblazed": "no",
+            "wheelchair": "yes",
             "width": "2"
           }
         },
@@ -16303,12 +16480,14 @@
           "tags": {
             "foot": "designated",
             "highway": "path",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/c/cc/SAT_Furusund_2025_april_%2814%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_2025_april_(14).jpg",
             "image:license": "CC0",
             "sac_scale": "hiking",
             "surface": "dirt",
             "trail_visibility": "good",
             "trailblazed": "no",
+            "wheelchair": "limited",
+            "wholesale": "limited",
             "width": "0.4"
           }
         },
@@ -16326,6 +16505,7 @@
             "surface": "compacted",
             "trail_visibility": "good",
             "trailblazed": "no",
+            "wheelchair": "no",
             "width": "0.5"
           }
         },
@@ -16337,11 +16517,12 @@
           "tags": {
             "foot": "designated",
             "highway": "path",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/1/19/SAT_Furusund_2025_april_%289%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_2025_april_(9).jpg",
             "image:license": "CC0",
             "surface": "dirt",
             "trail_visibility": "good",
             "trailblazed": "no",
+            "wheelchair": "limited",
             "width": "0.5"
           }
         },
@@ -16353,11 +16534,12 @@
           "tags": {
             "foot": "designated",
             "highway": "path",
-            "image": "https://upload.wikimedia.org/wikipedia/commons/7/75/SAT_Furusund_2025_april_%285%29.jpg",
+            "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_2025_april_(5).jpg",
             "image:license": "CC0",
             "surface": "dirt",
             "trail_visibility": "good",
             "trailblazed": "no",
+            "wheelchair": "yes",
             "width": "0.5"
           }
         },
@@ -31127,7 +31309,8 @@
         "sac_scale": "hiking",
         "smoothness": "good",
         "surface": "compacted",
-        "trail_visibility": "intermediate"
+        "trail_visibility": "intermediate",
+        "wheelchair": "yes"
       }
     },
     {
@@ -31163,7 +31346,8 @@
         "mapillary": "1353852259000494",
         "sac_scale": "hiking",
         "surface": "gravel",
-        "trail_visibility": "intermediate"
+        "trail_visibility": "intermediate",
+        "wheelchair": "y"
       }
     },
     {
@@ -31184,7 +31368,8 @@
         "sac_scale": "hiking",
         "service": "port",
         "surface": "concrete",
-        "trail_visibility": "good"
+        "trail_visibility": "good",
+        "wheelchair": "yes"
       }
     },
     {
@@ -31226,7 +31411,8 @@
         "sac_scale": "hiking",
         "smoothness": "good",
         "surface": "cement",
-        "trail_visibility": "good"
+        "trail_visibility": "good",
+        "wheelchair": "yes"
       }
     },
     {
@@ -31248,6 +31434,7 @@
         "source": "survey;mapillary",
         "surface": "gravel",
         "trail_visibility": "intermediate",
+        "wheelchair": "yes",
         "width": "2"
       }
     },
@@ -31270,6 +31457,7 @@
         "smoothness": "good",
         "surface": "compacted",
         "trail_visibility": "excellent",
+        "wheelchair": "yes",
         "width": "3"
       }
     },
@@ -31292,6 +31480,7 @@
         "smoothness": "good",
         "surface": "compacted",
         "trail_visibility": "excellent",
+        "wheelchair": "yes",
         "width": "3"
       }
     },
@@ -31662,6 +31851,7 @@
         "source:step_count": "Mapillary",
         "step_count": "7",
         "trail_visibility": "intermediate",
+        "wheelchair": "no",
         "width": "0.8"
       }
     },
@@ -31682,6 +31872,7 @@
         "mapillary": "1470097933976933",
         "source": "survey;mapillary",
         "trail_visibility": "intermediate",
+        "wheelchair": "no",
         "width": "0.8"
       }
     },
@@ -31724,6 +31915,7 @@
         "smoothness": "intermediate",
         "surface": "ground",
         "trail_visibility": "good",
+        "wheelchair": "no",
         "width": "2"
       }
     },
@@ -31744,7 +31936,8 @@
         "sac_scale": "mountain_hiking",
         "smoothness": "intermediate",
         "surface": "rock",
-        "trail_visibility": "intermediate"
+        "trail_visibility": "intermediate",
+        "wheelchair": "no"
       }
     },
     {
@@ -31912,7 +32105,8 @@
         "sac_scale": "hiking",
         "smoothness": "intermediate",
         "surface": "rock",
-        "trail_visibility": "intermediate"
+        "trail_visibility": "intermediate",
+        "wheelchair": "no"
       }
     },
     {
@@ -31931,7 +32125,8 @@
         "sac_scale": "hiking",
         "smoothness": "intermediate",
         "surface": "rock",
-        "trail_visibility": "intermediate"
+        "trail_visibility": "intermediate",
+        "wheelchair": "no"
       }
     },
     {
@@ -31953,7 +32148,8 @@
         "shoreline": "yes",
         "smoothness": "bad",
         "surface": "pebblestone",
-        "trail_visibility": "intermediate"
+        "trail_visibility": "intermediate",
+        "wheelchair": "no"
       }
     },
     {
@@ -31975,7 +32171,8 @@
         "shoreline": "yes",
         "smoothness": "intermediate",
         "surface": "rock",
-        "trail_visibility": "intermediate"
+        "trail_visibility": "intermediate",
+        "wheelchair": "no"
       }
     },
     {
@@ -31994,7 +32191,8 @@
         "mapillary": "697341892943672",
         "sac_scale": "hiking",
         "smoothness": "intermediate",
-        "trail_visibility": "intermediate"
+        "trail_visibility": "intermediate",
+        "wheelchair": "yes"
       }
     },
     {
@@ -32016,7 +32214,8 @@
         "sac_scale": "hiking",
         "smoothness": "good",
         "surface": "compacted",
-        "tracktype": "grade2"
+        "tracktype": "grade2",
+        "wheelchair": "yes"
       }
     },
     {
@@ -32038,7 +32237,8 @@
         "sac_scale": "hiking",
         "smoothness": "good",
         "surface": "compacted",
-        "tracktype": "grade2"
+        "tracktype": "grade2",
+        "wheelchair": "yes"
       }
     },
     {
@@ -32060,7 +32260,8 @@
         "sac_scale": "hiking",
         "smoothness": "good",
         "surface": "compacted",
-        "tracktype": "grade2"
+        "tracktype": "grade2",
+        "wheelchair": "yes"
       }
     },
     {
@@ -32082,7 +32283,8 @@
         "sac_scale": "hiking",
         "smoothness": "good",
         "surface": "compacted",
-        "tracktype": "grade2"
+        "tracktype": "grade2",
+        "wheelchair": "yes"
       }
     },
     {
@@ -32104,7 +32306,8 @@
         "sac_scale": "hiking",
         "smoothness": "good",
         "surface": "compacted",
-        "tracktype": "grade2"
+        "tracktype": "grade2",
+        "wheelchair": "yes"
       }
     },
     {
@@ -32126,7 +32329,8 @@
         "sac_scale": "hiking",
         "smoothness": "good",
         "surface": "compacted",
-        "tracktype": "grade2"
+        "tracktype": "grade2",
+        "wheelchair": "yes"
       }
     },
     {
@@ -32148,7 +32352,8 @@
         "sac_scale": "hiking",
         "smoothness": "good",
         "surface": "compacted",
-        "tracktype": "grade2"
+        "tracktype": "grade2",
+        "wheelchair": "yes"
       }
     },
     {
@@ -32170,7 +32375,8 @@
         "sac_scale": "hiking",
         "smoothness": "good",
         "surface": "compacted",
-        "tracktype": "grade2"
+        "tracktype": "grade2",
+        "wheelchair": "yes"
       }
     },
     {
@@ -32192,7 +32398,8 @@
         "sac_scale": "hiking",
         "smoothness": "good",
         "surface": "compacted",
-        "tracktype": "grade2"
+        "tracktype": "grade2",
+        "wheelchair": "yes"
       }
     },
     {
@@ -32214,7 +32421,8 @@
         "sac_scale": "hiking",
         "smoothness": "good",
         "surface": "compacted",
-        "tracktype": "grade2"
+        "tracktype": "grade2",
+        "wheelchair": "yes"
       }
     },
     {
@@ -32236,7 +32444,8 @@
         "sac_scale": "hiking",
         "smoothness": "good",
         "surface": "compacted",
-        "tracktype": "grade2"
+        "tracktype": "grade2",
+        "wheelchair": "yes"
       }
     },
     {
@@ -32258,7 +32467,8 @@
         "sac_scale": "hiking",
         "smoothness": "good",
         "surface": "compacted",
-        "tracktype": "grade2"
+        "tracktype": "grade2",
+        "wheelchair": "yes"
       }
     },
     {
@@ -32280,6 +32490,7 @@
         "smoothness": "good",
         "surface": "compacted",
         "trail_visibility": "excellent",
+        "wheelchair": "yes",
         "width": "3"
       }
     },
@@ -32298,7 +32509,8 @@
         "sac_scale": "hiking",
         "surface": "gravel",
         "trail_visibility": "good",
-        "trailblazed": "symbols"
+        "trailblazed": "symbols",
+        "wheelchair": "yes"
       }
     },
     {
@@ -32319,7 +32531,8 @@
         "reg_ref": "1167",
         "sac_scale": "hiking",
         "surface": "gravel",
-        "trail_visibility": "good"
+        "trail_visibility": "good",
+        "wheelchair": "yes"
       }
     },
     {
@@ -32344,6 +32557,7 @@
         "surface": "compacted",
         "trail_visibility": "good",
         "trailblazed": "symbols",
+        "wheelchair": "y",
         "width": "2"
       }
     },
@@ -32369,6 +32583,7 @@
         "tracktype": "grade3",
         "trail_visibility": "good",
         "trailblazed": "symbols",
+        "wheelchair": "yes",
         "width": "3"
       }
     },
@@ -32395,6 +32610,7 @@
         "tracktype": "grade3",
         "trail_visibility": "good",
         "trailblazed": "symbols",
+        "wheelchair": "yes",
         "width": "3"
       }
     },
@@ -32416,6 +32632,7 @@
         "tracktype": "grade3",
         "trail_visibility": "good",
         "trailblazed": "symbols",
+        "wheelchair": "yes",
         "width": "3"
       }
     },
@@ -32435,6 +32652,7 @@
         "surface": "gravel",
         "trail_visibility": "good",
         "trailblazed": "symbols",
+        "wheelchair": "no",
         "width": "2.5"
       }
     },
@@ -32455,6 +32673,7 @@
         "surface": "gravel",
         "trail_visibility": "intermediate",
         "trailblazed": "symbols",
+        "wheelchair": "no",
         "width": "2"
       }
     },
@@ -32475,6 +32694,7 @@
         "surface": "gravel",
         "trail_visibility": "intermediate",
         "trailblazed": "symbols",
+        "wheelchair": "no",
         "width": "2.5"
       }
     },
@@ -32494,6 +32714,7 @@
         "surface": "gravel",
         "trail_visibility": "intermediate",
         "trailblazed": "symbols",
+        "wheelchair": "yes",
         "width": "2"
       }
     },
@@ -32514,6 +32735,7 @@
         "tracktype": "grade3",
         "trail_visibility": "good",
         "trailblazed": "symbols",
+        "wheelchair": "yes",
         "width": "3"
       }
     },
@@ -32597,6 +32819,7 @@
         "surface": "ground",
         "trail_visibility": "good",
         "trailblazed": "symbols",
+        "wheelchair": "no",
         "width": "1.2"
       }
     },
@@ -32681,7 +32904,7 @@
         "surface": "ground",
         "trail_visibility": "good",
         "trailblazed": "symbols",
-        "wheelchair": "no",
+        "wheelchair": "yes",
         "width": "1"
       }
     },
@@ -32742,7 +32965,8 @@
         "scenic": "yes",
         "surface": "sand",
         "trail_visibility": "good",
-        "trailblazed": "symbols"
+        "trailblazed": "symbols",
+        "wheelchair": "no"
       }
     },
     {
@@ -32802,6 +33026,7 @@
         "sac_scale": "hiking",
         "surface": "grass",
         "trail_visibility": "good",
+        "wheelchair": "yes",
         "width": "1"
       }
     },
@@ -32822,6 +33047,7 @@
         "tracktype": "grade3",
         "trail_visibility": "good",
         "trailblazed": "symbols",
+        "wheelchair": "yes",
         "width": "1.5"
       }
     },
@@ -32843,7 +33069,8 @@
         "smoothness": "intermediate",
         "surface": "gravel",
         "trail_visibility": "good",
-        "trailblazed": "symbols"
+        "trailblazed": "symbols",
+        "wheelchair": "yes"
       }
     },
     {
@@ -32867,7 +33094,8 @@
         "source": "GPS",
         "surface": "gravel",
         "trail_visibility": "good",
-        "trailblazed": "symbols"
+        "trailblazed": "symbols",
+        "wheelchair": "yes"
       }
     },
     {
@@ -32913,6 +33141,7 @@
         "smoothness": "intermediate",
         "surface": "gravel",
         "trail_visibility": "bad",
+        "wheelchair": "yes",
         "width": "3"
       }
     },
@@ -32938,7 +33167,8 @@
         "smoothness": "intermediate",
         "surface": "gravel",
         "trail_visibility": "good",
-        "trailblazed": "symbols"
+        "trailblazed": "symbols",
+        "wheelchair": "yes"
       }
     },
     {
@@ -32964,7 +33194,8 @@
         "smoothness": "intermediate",
         "surface": "gravel",
         "trail_visibility": "good",
-        "trailblazed": "symbols"
+        "trailblazed": "symbols",
+        "wheelchair": "yes"
       }
     },
     {
@@ -32986,7 +33217,8 @@
         "smoothness": "intermediate",
         "surface": "gravel",
         "trail_visibility": "good",
-        "trailblazed": "symbols"
+        "trailblazed": "symbols",
+        "wheelchair": "yes"
       }
     },
     {
@@ -33008,7 +33240,8 @@
         "smoothness": "intermediate",
         "surface": "gravel",
         "trail_visibility": "good",
-        "trailblazed": "symbols"
+        "trailblazed": "symbols",
+        "wheelchair": "yes"
       }
     },
     {
@@ -33028,7 +33261,8 @@
         "sac_scale": "hiking",
         "smoothness": "intermediate",
         "surface": "gravel",
-        "trail_visibility": "good"
+        "trail_visibility": "good",
+        "wheelchair": "yes"
       }
     },
     {
@@ -33049,7 +33283,8 @@
         "smoothness": "intermediate",
         "surface": "gravel",
         "trail_visibility": "good",
-        "trailblazed": "symbols"
+        "trailblazed": "symbols",
+        "wheelchair": "yes"
       }
     },
     {
@@ -33073,7 +33308,8 @@
         "smoothness": "intermediate",
         "surface": "gravel",
         "trail_visibility": "good",
-        "trailblazed": "symbols"
+        "trailblazed": "symbols",
+        "wheelchair": "yes"
       }
     },
     {
@@ -33114,7 +33350,8 @@
         "sac_scale": "hiking",
         "surface": "gravel",
         "trail_visibility": "good",
-        "trailblazed": "symbols"
+        "trailblazed": "symbols",
+        "wheelchair": "yes"
       }
     },
     {
@@ -33312,7 +33549,8 @@
         "sac_scale": "hiking",
         "surface": "gravel",
         "trail_visibility": "good",
-        "trailblazed": "symbols"
+        "trailblazed": "symbols",
+        "wheelchair": "yes"
       }
     },
     {
@@ -34378,7 +34616,8 @@
         "smoothness": "intermediate",
         "surface": "gravel",
         "tracktype": "grade3",
-        "trail_visibility": "excellent"
+        "trail_visibility": "excellent",
+        "wheelchair": "yes"
       }
     },
     {
@@ -34401,7 +34640,8 @@
         "name": "Storstrandvägen",
         "sac_scale": "hiking",
         "smoothness": "intermediate",
-        "surface": "gravel"
+        "surface": "gravel",
+        "wheelchair": "yes"
       }
     },
     {
@@ -34419,7 +34659,8 @@
         "motor_vehicle": "yes",
         "name": "Storstrandvägen",
         "smoothness": "bad",
-        "surface": "gravel"
+        "surface": "gravel",
+        "wheelchair": "yes"
       }
     },
     {
@@ -34433,7 +34674,8 @@
         "access": "yes",
         "bicycle": "yes",
         "highway": "unclassified",
-        "surface": "gravel"
+        "surface": "gravel",
+        "wheelchair": "yes"
       }
     },
     {
@@ -34455,7 +34697,8 @@
         "sac_scale": "hiking",
         "smoothness": "intermediate",
         "surface": "gravel",
-        "trail_visibility": "intermediate"
+        "trail_visibility": "intermediate",
+        "wheelchair": "yes"
       }
     },
     {
@@ -37450,12 +37693,13 @@
       "tags": {
         "foot": "designated",
         "highway": "path",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/3/33/SAT_Furusund_vandringsled.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_vandringsled.jpg",
         "image:license": "CC-0",
         "name": "Röd slinga",
         "surface": "compacted",
         "trail_visibility": "goof",
         "trailblazed": "no",
+        "wheelchair": "no",
         "width": "0.3"
       }
     },
@@ -37469,7 +37713,7 @@
       "tags": {
         "foot": "designated",
         "highway": "path",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/3/33/SAT_Furusund_vandringsled.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_vandringsled.jpg",
         "image:license": "CC-0",
         "name": "Röd slinga",
         "sac_scale": "hiking",
@@ -37477,6 +37721,7 @@
         "surface": "ground",
         "trail_visibility": "good",
         "trailblazed": "red",
+        "wheelchair": "no",
         "width": "0.3"
       }
     },
@@ -37490,12 +37735,13 @@
       "tags": {
         "foot": "designated",
         "highway": "path",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/b/b1/SAT_Furusund_%2823%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(23).jpg",
         "image:license": "CC-0",
         "name": "Röd slinga",
         "sac_scale": "hiking",
         "surface": "dirt",
         "trail_visibility": "good",
+        "wheelchair": "no",
         "width": "0.5"
       }
     },
@@ -37528,13 +37774,14 @@
       ],
       "tags": {
         "highway": "service",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/e/e8/SAT_Furusund_%2815%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(15).jpg",
         "image:license": "CC-0",
         "name": "Zorns väg",
         "sac_scale": "hiking",
         "surface": "compacted",
         "trail_visibility": "good",
-        "trailblazed": "no"
+        "trailblazed": "no",
+        "wheelchair": "yes"
       }
     },
     {
@@ -37547,12 +37794,13 @@
       "tags": {
         "foot": "designated",
         "highway": "path",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/3/34/SAT_Furusund_%2812%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(12).jpg",
         "image:license": "CC-0",
         "sac_scale": "hiking",
         "surface": "ground",
         "trail_visibility": "intermediate",
         "trailblazed": "no",
+        "wheelchair": "limited",
         "width": "0.8"
       }
     },
@@ -37586,12 +37834,13 @@
       "tags": {
         "foot": "designated",
         "highway": "path",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/3/32/SAT_Furusund_%289%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(9).jpg",
         "image:license": "CC0",
         "sac_scale": "hiking",
         "surface": "compacted",
         "trail_visibility": "good",
-        "trailblazed": "no"
+        "trailblazed": "no",
+        "wheelchair": "no"
       }
     },
     {
@@ -37690,12 +37939,13 @@
         "foot": "designated",
         "handrail": "yes",
         "highway": "steps",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/2/20/SAT_Furusund_%282%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(2).jpg",
         "image:license": "CC0",
         "sac_scale": "hiking",
         "surface": "compacted",
         "trail_visibility": "good",
         "trailblazed": "no",
+        "wheelchair": "yes",
         "width": "1"
       }
     },
@@ -37710,13 +37960,14 @@
         "bicycle": "yes",
         "foot": "designated",
         "highway": "path",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/7/7f/SAT_Furusund_%283%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_(3).jpg",
         "image:license": "CC-0",
         "name": "Karlavägen",
         "sac_scale": "hiking",
         "smoothness": "good",
         "surface": "grass",
-        "trail_visibility": "no"
+        "trail_visibility": "no",
+        "wheelchair": "yes"
       }
     },
     {
@@ -37750,7 +38001,7 @@
       "tags": {
         "bridge": "yes",
         "highway": "residential",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/4/40/SAT_Furusund_Furusunds_strandv%C3%A4g_utloppet_fr%C3%A5n_Maren.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_Furusunds_strandv%C3%A4g_utloppet_fr%C3%A5n_Maren.jpg",
         "image:license": "CC0",
         "layer": "1",
         "maxspeed": "70",
@@ -37760,7 +38011,8 @@
         "sac_scale": "hiking",
         "surface": "compacted",
         "trail_visibility": "good",
-        "trailblazed": "no"
+        "trailblazed": "no",
+        "wheelchair": "yes"
       }
     },
     {
@@ -37772,7 +38024,7 @@
       ],
       "tags": {
         "highway": "residential",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/9/95/SAT_Furusund_2025_april_Furusunds_strandv%C3%A4g.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_2025_april_Furusunds_strandv%C3%A4g.jpg",
         "image:license": "CC0",
         "maxspeed": "70",
         "name": "Furusunds strandväg",
@@ -37781,6 +38033,7 @@
         "surface": "gravel",
         "trail_visibility": "good",
         "trailblazed": "no",
+        "wheelchair": "yes",
         "width": "2"
       }
     },
@@ -37909,13 +38162,14 @@
       "tags": {
         "foot": "designated",
         "highway": "path",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/1/16/SAT_Furusund_2025_april_%2830%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_2025_april_(30).jpg",
         "image:license": "CC0",
         "incline": "up/down",
         "sac_scale": "hiking",
         "surface": "gravel",
         "trail_visibility": "good",
         "trailblazed": "no",
+        "wheelchair": "yes",
         "width": "1"
       }
     },
@@ -37932,7 +38186,8 @@
         "image:license": "CC0",
         "sac_scale": "hiking",
         "trail_visibility": "good",
-        "trailblazed": "no"
+        "trailblazed": "no",
+        "wheelchair": "no"
       }
     },
     {
@@ -37950,7 +38205,8 @@
         "sac_scale": "hiking",
         "surface": "grass",
         "trail_visibility": "good",
-        "trailblazed": "no"
+        "trailblazed": "no",
+        "wheelchair": "no"
       }
     },
     {
@@ -37967,7 +38223,8 @@
         "sac_scale": "hiking",
         "surface": "compacted",
         "trail_visibility": "good",
-        "trailblazed": "no"
+        "trailblazed": "no",
+        "wheelchair": "yes"
       }
     },
     {
@@ -37989,7 +38246,8 @@
         "sac_scale": "hiking",
         "surface": "asphalt",
         "trail_visibility": "good",
-        "trailblazed": "no"
+        "trailblazed": "no",
+        "wheelchair": "yes"
       }
     },
     {
@@ -38009,6 +38267,7 @@
         "surface": "compacted",
         "trail_visibility": "good",
         "trailblazed": "no",
+        "wheelchair": "yes",
         "width": "2.5"
       }
     },
@@ -38029,6 +38288,7 @@
         "surface": "asphalt",
         "trail_visibility": "good",
         "trailblazed": "no",
+        "wheelchair": "yes",
         "width": "2.5"
       }
     },
@@ -38041,7 +38301,7 @@
       ],
       "tags": {
         "highway": "residential",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/e/e9/SAT_Furusund_2025_april_%2819%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_2025_april_(19).jpg",
         "image:license": "CC-0",
         "lane_markings": "no",
         "name": "Varvsvägen",
@@ -38049,6 +38309,7 @@
         "surface": "asphalt",
         "trail_visibility": "good",
         "trailblazed": "no",
+        "wheelchair": "yes",
         "width": "3"
       }
     },
@@ -38062,7 +38323,7 @@
       "tags": {
         "foot": "designated",
         "highway": "residential",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/4/49/SAT_Furusund_2025_april_%2818%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_2025_april_(18).jpg",
         "image:license": "CC0",
         "lane_markings": "no",
         "maxspeed": "70",
@@ -38071,6 +38332,7 @@
         "surface": "asphalt",
         "trail_visibility": "good",
         "trailblazed": "no",
+        "wheelchair": "yes",
         "width": "2"
       }
     },
@@ -38084,12 +38346,14 @@
       "tags": {
         "foot": "designated",
         "highway": "path",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/c/cc/SAT_Furusund_2025_april_%2814%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_2025_april_(14).jpg",
         "image:license": "CC0",
         "sac_scale": "hiking",
         "surface": "dirt",
         "trail_visibility": "good",
         "trailblazed": "no",
+        "wheelchair": "limited",
+        "wholesale": "limited",
         "width": "0.4"
       }
     },
@@ -38109,6 +38373,7 @@
         "surface": "compacted",
         "trail_visibility": "good",
         "trailblazed": "no",
+        "wheelchair": "no",
         "width": "0.5"
       }
     },
@@ -38122,11 +38387,12 @@
       "tags": {
         "foot": "designated",
         "highway": "path",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/1/19/SAT_Furusund_2025_april_%289%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_2025_april_(9).jpg",
         "image:license": "CC0",
         "surface": "dirt",
         "trail_visibility": "good",
         "trailblazed": "no",
+        "wheelchair": "limited",
         "width": "0.5"
       }
     },
@@ -38140,11 +38406,12 @@
       "tags": {
         "foot": "designated",
         "highway": "path",
-        "image": "https://upload.wikimedia.org/wikipedia/commons/7/75/SAT_Furusund_2025_april_%285%29.jpg",
+        "image": "https://commons.wikimedia.org/wiki/File:SAT_Furusund_2025_april_(5).jpg",
         "image:license": "CC0",
         "surface": "dirt",
         "trail_visibility": "good",
         "trailblazed": "no",
+        "wheelchair": "yes",
         "width": "0.5"
       }
     },

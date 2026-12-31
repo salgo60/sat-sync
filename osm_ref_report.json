@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T04:30:12.701569Z",
+  "generatedAt": "2026-12-31T04:32:22.018088Z",
   "source": "https://overpass-api.de/api/interpreter",
   "query": "[out:json][timeout:180];nwr[\"ref:stockholmarchipelagotrail\"];out tags center;",
   "overpassTurboUrl": "https://overpass-turbo.eu/?Q=%5Bout%3Ajson%5D%5Btimeout%3A180%5D%3Bnwr%5B%22ref%3Astockholmarchipelagotrail%22%5D%3Bout%20tags%20center%3B",
@@ -17102,6 +17102,32 @@
           ]
         },
         {
+          "key": "wheelchair",
+          "count": 6,
+          "percent": 7.3,
+          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:wheelchair?uselang=sv",
+          "topValues": [
+            {
+              "value": "no",
+              "count": 4,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dno?uselang=sv",
+              "directUrl": null
+            },
+            {
+              "value": "yes",
+              "count": 1,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dyes?uselang=sv",
+              "directUrl": null
+            },
+            {
+              "value": "limited",
+              "count": 1,
+              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dlimited?uselang=sv",
+              "directUrl": null
+            }
+          ]
+        },
+        {
           "key": "drinking_water",
           "count": 5,
           "percent": 6.1,
@@ -17145,26 +17171,6 @@
               "value": "no",
               "count": 5,
               "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:toilets%3Dno?uselang=sv",
-              "directUrl": null
-            }
-          ]
-        },
-        {
-          "key": "wheelchair",
-          "count": 5,
-          "percent": 6.1,
-          "wikiUrl": "https://wiki.openstreetmap.org/wiki/Key:wheelchair?uselang=sv",
-          "topValues": [
-            {
-              "value": "no",
-              "count": 4,
-              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dno?uselang=sv",
-              "directUrl": null
-            },
-            {
-              "value": "limited",
-              "count": 1,
-              "wikiUrl": "https://wiki.openstreetmap.org/wiki/Tag:wheelchair%3Dlimited?uselang=sv",
               "directUrl": null
             }
           ]
@@ -51313,6 +51319,7 @@
         "name": "Badplats",
         "natural": "beach",
         "ref:stockholmarchipelagotrail": "sat:poi:n3trh",
+        "wheelchair": "yes",
         "wikimedia_commons": "Category:Strand_Arholma_nordöstra"
       },
       "tagValueUrls": {
