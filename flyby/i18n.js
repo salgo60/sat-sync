@@ -1,11 +1,21 @@
 // SAT FlyBy v1.6.0 — local UI translations, no external translation service.
 // English keys are the existing source strings; Swedish stays in T() call sites.
 // Values below use this order: de, fr, fi, no (Bokmål), nl, zh (Simplified).
-const FLYBY_VERSION='1.7.6'
+const FLYBY_VERSION='1.7.7'
 const RELEASE_NOTES='https://github.com/salgo60/Stockholm_Archipelago_Trail/issues/535'
 const LANGS={en:{name:'English',locale:'en-GB',wiki:'en'},sv:{name:'Svenska',locale:'sv-SE',wiki:'sv'},de:{name:'Deutsch',locale:'de-DE',wiki:'de'},fr:{name:'Français',locale:'fr-FR',wiki:'fr'},fi:{name:'Suomi',locale:'fi-FI',wiki:'fi'},no:{name:'Norsk bokmål',locale:'nb-NO',wiki:'no'},nl:{name:'Nederlands',locale:'nl-NL',wiki:'nl'},zh:{name:'简体中文',locale:'zh-CN',wiki:'zh'}}
 const LOCALE_COLUMNS=['de','fr','fi','no','nl','zh']
 const LANG_TEXT={
+"Not saved. Try again.":["Nicht gespeichert. Erneut versuchen.","Non enregistré. Réessayez.","Ei tallennettu. Yritä uudelleen.","Ikke lagret. Prøv igjen.","Niet opgeslagen. Probeer opnieuw.","未保存，请重试。"],
+"Saved entries could not be read.":["Gespeicherte Einträge konnten nicht gelesen werden.","Impossible de lire les contributions enregistrées.","Tallennettuja tietoja ei voitu lukea.","Lagrede bidrag kunne ikke leses.","Opgeslagen bijdragen konden niet worden gelezen.","无法读取已保存的记录。"],
+"Your unsaved entry is still in this tab.":["Der ungespeicherte Eintrag bleibt in diesem Tab.","Votre contribution non enregistrée reste dans cet onglet.","Tallentamaton merkintä on yhä tässä välilehdessä.","Det ulagrede bidraget er fortsatt i denne fanen.","Je niet-opgeslagen bijdrage staat nog in dit tabblad.","未保存的记录仍保留在此标签页。"],
+"Download unsaved entry":["Ungespeicherten Eintrag herunterladen","Télécharger la contribution non enregistrée","Lataa tallentamaton merkintä","Last ned ulagret bidrag","Niet-opgeslagen bijdrage downloaden","下载未保存的记录"],
+"Comments and ratings":["Kommentare und Bewertungen","Commentaires et notes","Kommentit ja arviot","Kommentarer og vurderinger","Reacties en beoordelingen","评论和评分"],
+"No comments or ratings for this place yet.":["Noch keine Kommentare oder Bewertungen für diesen Ort.","Aucun commentaire ni note pour ce lieu.","Ei vielä kommentteja tai arvioita tästä paikasta.","Ingen kommentarer eller vurderinger for dette stedet ennå.","Nog geen reacties of beoordelingen voor deze plaats.","此地点暂无评论或评分。"],
+"Newest first · creation or rating update. Only this browser and opened shared links.":["Neueste zuerst · erstellt oder Bewertung aktualisiert. Nur dieser Browser und geöffnete Freigabelinks.","Les plus récents · création ou mise à jour de la note. Ce navigateur et liens partagés ouverts uniquement.","Uusimmat ensin · luonti tai arviointipäivitys. Vain tämä selain ja avatut jaetut linkit.","Nyeste først · opprettet eller vurdering oppdatert. Bare denne nettleseren og åpne delte lenker.","Nieuwste eerst · aangemaakt of beoordeling bijgewerkt. Alleen deze browser en geopende gedeelde links.","最新优先 · 创建或评分更新。仅此浏览器及已打开的分享链接。"],
+"Add a comment or rating":["Kommentar oder Bewertung hinzufügen","Ajoutez un commentaire ou une note","Lisää kommentti tai arvio","Legg til en kommentar eller vurdering","Voeg een reactie of beoordeling toe","添加评论或评分"],
+"Discard draft":["Entwurf verwerfen","Abandonner le brouillon","Hylkää luonnos","Forkast utkast","Concept verwijderen","丢弃草稿"],
+
 "Reverse":["Rückwärts","Arrière","Taaksepäin","Bakover","Achteruit","反向"],
 "Forward":["Vorwärts","Avant","Eteenpäin","Forover","Vooruit","正向"],
 "Reverse walking direction":["Wanderrichtung umkehren","Inverser le sens de marche","Vaihda kulkusuunta","Snu vandreretningen","Wandelrichting omkeren","反转徒步方向"],
